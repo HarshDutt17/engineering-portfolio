@@ -66,6 +66,16 @@
   color: var(--fg);
 }
 
+.finale {
+  /* The crew's last scene, beside the availability note. */
+  grid-column: 9 / 13;
+  align-self: end;
+  justify-self: end;
+  width: 100%;
+  max-width: 19rem;
+  margin: 0;
+}
+
 .available {
   grid-column: 3 / 9;
   display: flex;
@@ -229,5 +239,14 @@
 
   .footRight {
     justify-content: flex-start;
+  }
+}
+
+@media (max-width: 760px) {
+  .finale {
+    grid-column: 1 / -1;
+    justify-self: start;
+    max-width: 17rem;
+    margin-top: 1.5rem;
   }
 }

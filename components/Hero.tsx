@@ -3,6 +3,7 @@ import { chapters, site } from '@/content/site';
 import portrait from '@/public/images/harsh-dutt-portrait.jpg';
 import { LocalClock } from './LocalClock';
 import { Sculpture } from './Sculpture';
+import { HeroCrew } from './crew/Scenes';
 import styles from './Hero.module.css';
 
 // The headline, set line by line; each word rises from behind its line's mask.
@@ -40,6 +41,7 @@ export function Hero() {
         </h1>
 
         <Sculpture className={styles.sculpture} />
+        <HeroCrew className={styles.crew} />
 
         <figure className={styles.portrait}>
           <div className={styles.frame}>

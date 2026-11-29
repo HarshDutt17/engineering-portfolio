@@ -20,12 +20,15 @@ const CX = 260;
 const CY = 240;
 const R = 132;
 const TAU = Math.PI * 2;
+// Coordinates are rounded so server and browser print identical markup
+// (unrounded trig results can differ in the last digit and break hydration).
+const r2 = (n: number) => Math.round(n * 100) / 100;
 const at = (i: number, r = R): [number, number] => {
   const a = -Math.PI / 2 + (TAU * i) / STAGES.length;
-  return [CX + r * Math.cos(a), CY + r * Math.sin(a)];
+  return [r2(CX + r * Math.cos(a)), r2(CY + r * Math.sin(a))];
 };
 const ring = `M ${CX} ${CY - R} A ${R} ${R} 0 1 1 ${CX - 0.01} ${CY - R}`;
-const CIRC = TAU * R;
+const CIRC = r2(TAU * R);
 
 export function IncidentCycle({ className }: { className?: string }) {
   const fig = useRef<HTMLElement>(null);
@@ -113,15 +116,15 @@ export function IncidentCycle({ className }: { className?: string }) {
         <g className={styles.construct} aria-hidden="true">
           {Array.from({ length: 72 }, (_, i) => {
             const a = (TAU * i) / 72;
-            const r1 = R + 26;
-            const r2 = R + (i % 6 === 0 ? 34 : 30);
+            const ri = R + 26;
+            const ro = R + (i % 6 === 0 ? 34 : 30);
             return (
               <line
                 key={i}
-                x1={CX + r1 * Math.cos(a)}
-                y1={CY + r1 * Math.sin(a)}
-                x2={CX + r2 * Math.cos(a)}
-                y2={CY + r2 * Math.sin(a)}
+                x1={r2(CX + ri * Math.cos(a))}
+                y1={r2(CY + ri * Math.sin(a))}
+                x2={r2(CX + ro * Math.cos(a))}
+                y2={r2(CY + ro * Math.sin(a))}
               />
             );
           })}

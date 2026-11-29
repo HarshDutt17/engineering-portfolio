@@ -1,5 +1,6 @@
 import { chapterNo, links, site, vscodeEdition } from '@/content/site';
 import { CopyEmail } from './CopyEmail';
+import { FinaleScene } from './crew/Scenes';
 import { Lines } from './Lines';
 import { LocalClock } from './LocalClock';
 import styles from './Contact.module.css';
@@ -37,6 +38,8 @@ export function Contact() {
           <span className={styles.dot} aria-hidden="true" />
           {site.availability}
         </p>
+
+        <FinaleScene className={styles.finale} />
 
         <ul className={styles.links} data-reveal>
           {links.map((l) => (

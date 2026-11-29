@@ -42,6 +42,13 @@
   margin-top: clamp(4rem, 8vw, 7rem);
 }
 
+.repair {
+  grid-column: 1 / 6;
+  width: 100%;
+  max-width: 25rem;
+  margin-top: clamp(2.5rem, 5vw, 4rem);
+}
+
 .copy {
   grid-column: 7 / 13;
   margin-top: clamp(4rem, 8vw, 7rem);
@@ -258,6 +265,11 @@
 }
 
 @media (max-width: 760px) {
+  .repair {
+    grid-column: 1 / -1;
+    max-width: 21rem;
+  }
+
   .title {
     font-size: clamp(3.2rem, 15vw, 5.5rem);
   }

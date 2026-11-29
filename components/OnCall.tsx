@@ -1,6 +1,7 @@
 import { chapterNo } from '@/content/site';
 import { reliability } from '@/content/profile';
 import { IncidentCycle } from './IncidentCycle';
+import { RepairScene } from './crew/Scenes';
 import { Lines } from './Lines';
 import { Rich } from './Rich';
 import styles from './OnCall.module.css';
@@ -43,6 +44,8 @@ export function OnCall() {
             ))}
           </dl>
         </div>
+
+        <RepairScene className={styles.repair} />
 
         <div className={styles.sequence}>
           <p className="label" data-reveal>
