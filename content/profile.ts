@@ -120,9 +120,9 @@ export const education = {
 };
 
 export const reliability = {
-  lede: 'Reliability is the part of the job nobody sees until it fails. Over three years I’ve helped respond to and resolve more than 150 P0 and P1 incidents. I treat each one as two jobs: recover now, then change the system so it can’t fail the same way again.',
+  lede: 'Reliability is the part of the job nobody sees until it fails. I’ve led investigations into more than 150 P0 and P1 production incidents, keeping mean time to recovery under 30 minutes. I treat each one as two jobs: recover now, then change the system so it can’t fail the same way again.',
   figures: [
-    { value: '150+', label: 'P0/P1 incidents over three years' },
+    { value: '150+', label: 'P0/P1 incidents investigated' },
     { value: '< 30 min', label: 'MTTR' },
     { value: '−35%', label: 'recurring incidents' },
   ],
