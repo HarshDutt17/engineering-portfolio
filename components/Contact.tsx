@@ -1,0 +1,81 @@
+import { chapterNo, links, site, vscodeEdition } from '@/content/site';
+import { CopyEmail } from './CopyEmail';
+import { Lines } from './Lines';
+import { LocalClock } from './LocalClock';
+import styles from './Contact.module.css';
+
+export function Contact() {
+  const year = new Date().getFullYear();
+  return (
+    <section id="contact" className={`tone-night ${styles.section}`} data-tone="night" aria-labelledby="contact-title">
+      <div className="wrap grid">
+        <p className={`label ${styles.chapter}`} data-reveal>
+          <span className="num">{chapterNo('contact')}</span> Contact
+        </p>
+
+        <Lines
+          as="h2"
+          id="contact-title"
+          className={`display ${styles.title}`}
+          lines={[
+            'Let’s build',
+            <>
+              something <em>durable.</em>
+            </>,
+          ]}
+        />
+
+        <div className={styles.mail} data-reveal>
+          <a href={`mailto:${site.email}`} className={`display ${styles.address}`}>
+            {site.email}
+          </a>
+          <CopyEmail email={site.email} className={styles.copy} />
+        </div>
+
+        <p className={styles.available} data-reveal>
+          <span className={styles.dot} aria-hidden="true" />
+          {site.availability}
+        </p>
+
+        <ul className={styles.links} data-reveal>
+          {links.map((l) => (
+            <li key={l.label}>
+              <a
+                href={l.href}
+                {...(l.href.startsWith('http') ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+              >
+                <span className={styles.linkLabel}>{l.label}</span>
+                <span className={styles.linkHandle}>{l.handle}</span>
+                <span className={styles.arrow} aria-hidden="true">
+                  ↗
+                </span>
+                {l.href.startsWith('http') && <span className="sr-only">(opens in a new tab)</span>}
+              </a>
+            </li>
+          ))}
+        </ul>
+
+        <p className={styles.alt} data-reveal>
+          Prefer an IDE?{' '}
+          <a href={vscodeEdition.href} target="_blank" rel="noopener noreferrer" className="link-line">
+            Open the {vscodeEdition.label}
+            <span className="sr-only"> (opens in a new tab)</span>
+          </a>{' '}
+          <span aria-hidden="true">↗</span>
+          <span className={styles.altNote}>{vscodeEdition.note}</span>
+        </p>
+
+        <footer className={styles.footer}>
+          <p>© {year} {site.name}</p>
+          <p className={styles.footMid}>Set in Newsreader &amp; Instrument Sans</p>
+          <p className={styles.footRight}>
+            Gurugram <LocalClock />
+            <a href="#top" className="link-line">
+              Back to top
+            </a>
+          </p>
+        </footer>
+      </div>
+    </section>
+  );
+}

@@ -1,0 +1,172 @@
+// Experience, reliability, about and personal content.
+// Sources: résumé (Nov 2026) and the refined questionnaire answers (Nov 2026).
+// {{braces}} = unconfirmed draft copy (see work.ts).
+
+export type Role = {
+  title: string;
+  start: string;
+  end: string;
+  startISO: string;
+  endISO?: string;
+  scope: string;
+  points: string[];
+};
+
+export type Employer = {
+  company: string;
+  note?: string;
+  location: string;
+  roles: Role[];
+};
+
+export const experience: Employer[] = [
+  {
+    company: 'Arcesium',
+    note: 'D.E. Shaw Group spin-off',
+    location: 'Gurugram',
+    roles: [
+      {
+        title: 'Software Engineer II',
+        start: 'Jul 2026',
+        end: 'Present',
+        startISO: '2026-07',
+        scope: 'Vendor integrations, credential security and market-data ingestion. Mentors engineers and leads cross-team designs.',
+        points: [
+          'Designed and delivered the integration of vendor credentials with a central secrets platform: immutable versions, envelope encryption, connection-test-gated activation and one-step rollback. Rolled out in phases across 88 production namespaces and 13 credential groups with no credential-fetch errors.',
+          'Contributed to an asynchronous market-data ingestion framework: vendor polling and retry configuration, schedule validation, metrics and alerting, and the production release. Concurrent task execution cut data-loading time by 65% in the measured workload.',
+          'Mentored 2 junior engineers through onboarding, production debugging and design reviews. Led technical design of cross-team platform initiatives from design to rollout.',
+        ],
+      },
+      {
+        title: 'Software Engineer',
+        start: 'Jul 2024',
+        end: 'Jul 2026',
+        startISO: '2024-07',
+        endISO: '2026-07',
+        scope: 'Job scheduling, LLM-assisted operations and production reliability.',
+        points: [
+          'Built migration tooling, presets, validation and role-based permissions for a multi-tenant job scheduling platform. Migrated 2,200+ legacy jobs with zero downtime; BAU tickets from existing clients fell 42% year on year.',
+          'Built an LLM-assisted workflow with Claude and MCP that prepares routine changes for engineer review and gathers evidence for investigations. Adopted by 7 teams, returning 15+ hours a week per team.',
+          'Helped respond to and resolve 150+ P0/P1 incidents with mean time to recovery under 30 minutes, pairing each recovery with a preventative fix.',
+          'Migrated legacy feeds to Bloomberg Data License Plus with feature-flagged traffic shifting and client-level rollback, with zero production downtime.',
+        ],
+      },
+    ],
+  },
+  {
+    company: 'STGI Technologies',
+    location: 'Panchkula',
+    roles: [
+      {
+        title: 'Software Engineer Intern',
+        start: 'Jul 2023',
+        end: 'Apr 2024',
+        startISO: '2023-07',
+        endISO: '2024-04',
+        scope: 'Applied machine learning for a US SBA loan origination system.',
+        points: [
+          'Engineered an automated document classification pipeline (YOLO + SVM) with scalable inference endpoints on AWS SageMaker, eliminating 1,250+ hours a year of manual document processing.',
+        ],
+      },
+    ],
+  },
+  {
+    company: 'Arcesium',
+    note: 'Internship',
+    location: 'Gurugram',
+    roles: [
+      {
+        title: 'Software Engineer Intern',
+        start: 'May 2023',
+        end: 'Jul 2023',
+        startISO: '2023-05',
+        endISO: '2023-07',
+        scope: 'Caching and database performance for a high-throughput financial rules engine.',
+        points: [
+          'Built a distributed look-aside cache on Hazelcast with partitioned cluster lookups, cutting API latency by 64% (200 ms to under 90 ms) at 160+ TPS peak load.',
+          'Eliminated N+1 query amplification and introduced transactional batching, reducing peak PostgreSQL CPU by 21% without scaling out.',
+        ],
+      },
+    ],
+  },
+];
+
+export const education = {
+  school: 'Punjab Engineering College',
+  degree: 'B.Tech, Computer Science and Engineering',
+  location: 'Chandigarh',
+  detail: 'CGPA 8.79 / 10',
+  end: 'May 2024',
+};
+
+export const reliability = {
+  lede: 'Reliability is the part of the job nobody sees until it fails. Over three years I’ve helped respond to and resolve more than 150 P0 and P1 incidents. I treat each one as two jobs: recover now, then change the system so it can’t fail the same way again.',
+  figures: [
+    { value: '150+', label: 'P0/P1 incidents over three years' },
+    { value: '< 30 min', label: 'mean time to recovery' },
+    { value: '56', label: 'service-disruption restorations in 2026, out of 123 service tickets' },
+  ],
+  incidents: [
+    {
+      title: 'Retries that made the throttling worse',
+      symptom:
+        'A vendor rate-limit event delayed a client’s reference-data load by several hours. Our authentication path retried without backoff and re-authenticated on every attempt, adding traffic while the vendor was already throttling us.',
+      recovery:
+        'Recovered the batch with the platform reliability team once the vendor came back, and told the client when it was safe to resume so they wouldn’t hit the limit again straight away.',
+      prevention: 'Token caching and retry backoff, so retries stop compounding a vendor-side throttle.',
+    },
+    {
+      title: 'Five hours instead of twenty-five minutes',
+      symptom:
+        'Monitoring flagged slow scheduled jobs in two environments. In one, an undersized worker pool had stretched a set of jobs from about 25 minutes to about five hours. The second alert turned out to be unrelated.',
+      recovery: 'Separated the two problems, and used the execution evidence to justify a worker-pool increase.',
+      prevention: 'Fixed the unrelated alert’s condition so it stopped paging falsely and only fired for what it was meant to catch.',
+    },
+    {
+      title: 'The wrong credential, undone in one step',
+      symptom: 'A vendor connection failed after an incorrect credential was activated for a client.',
+      recovery:
+        'Because credential versions are immutable, I reactivated the previous known-good version through the rollback path. Nobody had to edit the secret store by hand.',
+      prevention: 'A connection-test gate, so no credential becomes active until the vendor connection is verified.',
+    },
+  ],
+  safeguards: [
+    'Feature-flagged rollouts, off by default, enabled one environment at a time',
+    'Reconciliation mode that compares old and new values and alerts per environment',
+    'Startup self-checks for required keys and secrets',
+    'API-side schedule validation that rejects bad input with a clear 4xx',
+    'Vendor connection tests before credential activation',
+    'Retry policies with backoff, and monitoring on vendor interactions',
+    'Monitoring defined as code and back-tested against historical data',
+  ],
+  migration:
+    'The same discipline shaped the move from legacy feed pipelines to Bloomberg Data License Plus: feature-flagged traffic shifting, rollback for each client, and zero production downtime across every tenant.',
+};
+
+export const about = {
+  lede: 'I’m a software engineer at Arcesium, a D.E. Shaw Group spin-off. I work on the market and reference data systems that investment managers rely on: vendor integrations, credentials, ingestion, and the scheduling that keeps recurring data workflows running.',
+  body: [
+    'I try to understand how a system can fail before deciding how it should work in the happy path. That usually means validation at the boundary, rollouts that can be reversed, and retries and recovery that are safe to run. When an operational workflow keeps repeating, I look for ways to automate the routine path and give people enough self-service control that they don’t need an engineer for every change.',
+    'I like to own a problem through production: understand the operational pain, make the change, watch how it behaves under real conditions, and close the loop with the safeguards or tooling that stop it coming back.',
+    'Before Arcesium I studied computer science at Punjab Engineering College, and spent a good share of it on competitive programming¹ and hackathons².',
+  ],
+  workingSet:
+    'Java, Python, C++, JavaScript and SQL. Spring Boot, PostgreSQL, Redis, Kafka, Hazelcast and Elasticsearch/OpenSearch. AWS, GCP, Docker and Linux. React and Vue when the interface matters.',
+  notes: [
+    'LeetCode Knight (peak rating 1969). Global Rank 1 of 20,000+ in the CodeChef May Long Challenge.',
+    'First place, J.P. Morgan Chase Code for Good 2023. Winner, Codeblooded 4.0 (24-hour hackathon). Finalist, Smart India Hackathon.',
+  ],
+};
+
+// Off the Clock: interests confirmed by Harsh. Photographs live in content/photos.ts.
+export const offTheClock = {
+  intro: 'Mountains, beaches and scenic islands whenever I can get to them. Music, the gym and running the rest of the time.',
+  items: [
+    { word: 'Mountains', meta: 'Hiking', align: 'start' },
+    { word: 'Beaches', meta: 'Travel', align: 'end' },
+    { word: 'Islands', meta: 'Travel, the scenic kind', align: 'centre' },
+    { word: 'Music', meta: '', align: 'start' },
+    { word: 'Running', meta: 'Endurance', align: 'end' },
+    { word: 'The gym', meta: 'Strength', align: 'centre' },
+  ] as const,
+};

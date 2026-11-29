@@ -1,0 +1,326 @@
+.section {
+  /* Generous lead-in: the tone shift happens in this empty space. */
+  padding-top: clamp(14rem, 45vh, 28rem);
+  padding-bottom: clamp(10rem, 30vh, 20rem);
+  margin-top: var(--section);
+}
+
+.chapter {
+  grid-column: 1 / -1;
+  display: flex;
+  gap: 0.9rem;
+  margin-bottom: clamp(1.5rem, 3vw, 2.5rem);
+}
+
+.chapter span {
+  color: var(--accent);
+}
+
+.title {
+  grid-column: 1 / -1;
+  font-size: var(--step-6);
+  font-weight: 280;
+  line-height: 0.9;
+  letter-spacing: -0.045em;
+  font-variation-settings: 'opsz' 72;
+}
+
+.title :global(.ln):nth-child(2) > span {
+  padding-left: 1.1em;
+}
+
+.title :global(.ln):nth-child(3) > span {
+  padding-left: 2.2em;
+}
+
+.time {
+  color: var(--accent);
+}
+
+.plate {
+  grid-column: 1 / 5;
+  margin-top: clamp(4rem, 8vw, 7rem);
+}
+
+.plateFrame {
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+}
+
+.plateImg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 45% 0%;
+  filter: saturate(0.78);
+}
+
+.caption {
+  display: flex;
+  gap: 0.75rem;
+  margin-top: 0.75rem;
+  font-size: var(--step--1);
+  color: var(--fg-muted);
+}
+
+.caption span {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--fg);
+  padding-top: 0.1rem;
+  white-space: nowrap;
+}
+
+.copy {
+  grid-column: 7 / 13;
+  margin-top: clamp(4rem, 8vw, 7rem);
+  align-self: end;
+  display: grid;
+  gap: clamp(2.5rem, 5vw, 4rem);
+}
+
+.lede {
+  font-size: var(--step-1);
+  line-height: 1.5;
+  max-width: 36ch;
+}
+
+.figures {
+  border-top: 1px solid var(--fg);
+}
+
+.figures > div {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  align-items: baseline;
+  gap: var(--col-gap);
+  padding: 1.1rem 0;
+  border-bottom: 1px solid var(--rule);
+}
+
+.value {
+  font-size: var(--step-4);
+  font-weight: 280;
+  line-height: 1;
+  letter-spacing: -0.035em;
+  white-space: nowrap;
+}
+
+.figures dd {
+  color: var(--fg-muted);
+  font-size: var(--step--1);
+}
+
+/* --- Incident sequence ----------------------------------------------------- */
+
+.sequence {
+  grid-column: 1 / -1;
+  margin-top: clamp(6rem, 12vw, 10rem);
+  display: grid;
+  gap: 2rem;
+}
+
+.track {
+  position: relative;
+}
+
+.trackLine {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0.45rem;
+  height: 1px;
+  background: var(--accent);
+}
+
+.track ol {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(2rem, 4vw, 3.5rem);
+}
+
+.track li {
+  position: relative;
+  display: grid;
+  align-content: start;
+  gap: 0.5rem;
+  padding-top: 2rem;
+}
+
+.track li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.2rem;
+  width: 0.55rem;
+  height: 0.55rem;
+  border-radius: 50%;
+  background: var(--bg);
+  box-shadow: inset 0 0 0 1px var(--accent);
+}
+
+.track li:first-child::before {
+  background: var(--accent);
+}
+
+.stepNo {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--fg-muted);
+}
+
+.stepTitle {
+  font-family: var(--font-display);
+  font-size: var(--step-2);
+  font-weight: 340;
+  line-height: 1.1;
+  letter-spacing: -0.015em;
+}
+
+.stepTitle {
+  max-width: 16ch;
+}
+
+.incident {
+  display: grid;
+  gap: 1rem;
+  margin-top: 0.75rem;
+}
+
+.incident dt {
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 0.25rem;
+}
+
+.incident dd {
+  font-size: var(--step--1);
+  line-height: 1.6;
+  color: var(--fg-muted);
+}
+
+.incident div:last-child dd {
+  color: var(--fg);
+}
+
+.safeguards {
+  grid-column: 3 / -1;
+  margin-top: clamp(5rem, 10vw, 8rem);
+  display: grid;
+  gap: 1.25rem;
+}
+
+.safeguards ul {
+  columns: 2;
+  column-gap: var(--col-gap);
+  border-top: 1px solid var(--rule);
+  padding-top: 0.5rem;
+}
+
+.safeguards li {
+  break-inside: avoid;
+  padding: 0.7rem 0 0.7rem 1.4rem;
+  position: relative;
+  font-size: var(--step--1);
+  border-bottom: 1px solid var(--rule);
+}
+
+.safeguards li::before {
+  content: '—';
+  position: absolute;
+  left: 0;
+  color: var(--accent);
+}
+
+.migration {
+  grid-column: 3 / 11;
+  margin-top: clamp(6rem, 12vw, 10rem);
+  font-size: var(--step-2);
+  font-weight: 320;
+  line-height: 1.3;
+  letter-spacing: -0.012em;
+  text-wrap: pretty;
+}
+
+@media (max-width: 1100px) {
+  .plate {
+    grid-column: 1 / 6;
+  }
+
+  .copy {
+    grid-column: 7 / 13;
+  }
+
+  .track ol {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 3rem;
+  }
+
+  .trackLine {
+    display: none;
+  }
+
+  .track li {
+    padding: 0 0 0 2rem;
+    border-left: 1px solid var(--accent);
+  }
+
+  .track li::before {
+    left: -0.3rem;
+    top: 0.3rem;
+  }
+
+  .incident {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--col-gap);
+  }
+
+  .safeguards {
+    grid-column: 1 / -1;
+  }
+
+  .migration {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 760px) {
+  .title {
+    font-size: clamp(3.2rem, 15vw, 5.5rem);
+  }
+
+  .title :global(.ln):nth-child(2) > span {
+    padding-left: 0.6em;
+  }
+
+  .title :global(.ln):nth-child(3) > span {
+    padding-left: 1.2em;
+  }
+
+  .plate {
+    grid-column: 1 / 10;
+  }
+
+  .copy {
+    grid-column: 1 / -1;
+  }
+
+  .track ol {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2.75rem;
+  }
+
+  .track li {
+    padding: 0 0 0 1.5rem;
+  }
+
+  .incident {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .safeguards ul {
+    columns: 1;
+  }
+}

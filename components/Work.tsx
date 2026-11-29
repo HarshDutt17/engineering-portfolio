@@ -1,0 +1,71 @@
+import { chapterNo } from '@/content/site';
+import { work, type CaseStudy as CaseStudyData } from '@/content/work';
+import { CaseStudy } from './CaseStudy';
+import { Lines } from './Lines';
+import styles from './Work.module.css';
+
+/** A tiny, text-free schematic of a case study's diagram, used as the index hover preview. */
+function Schematic({ cs }: { cs: CaseStudyData }) {
+  const d = cs.diagram;
+  return (
+    <svg viewBox={`-10 -10 ${d.width + 20} ${d.height + 20}`} className={styles.schematic} aria-hidden="true">
+      {d.nodes.map((n) => (
+        <rect
+          key={n.id}
+          x={n.x}
+          y={n.y}
+          width={n.w ?? 168}
+          height={72}
+          className={n.tone === 'accent' ? styles.schAccent : n.tone === 'muted' ? styles.schMuted : undefined}
+        />
+      ))}
+    </svg>
+  );
+}
+
+export function Work() {
+  return (
+    <section id="work" className={styles.section} aria-labelledby="work-title">
+      <div className="wrap grid">
+        <p className={`label ${styles.chapter}`} data-reveal>
+          <span className="num">{chapterNo('work')}</span> Selected Work
+        </p>
+        <Lines
+          as="h2"
+          id="work-title"
+          className={`display ${styles.title}`}
+          lines={[
+            'Four systems,',
+            <>
+              told <em>properly.</em>
+            </>,
+          ]}
+        />
+        <p className={styles.intro} data-reveal style={{ ['--i' as string]: 2 }}>
+          Most engineering work disappears into a bullet point. These are the longer versions: what was
+          broken, what I built, the decisions that mattered, and what changed.
+        </p>
+
+        <ol className={styles.index} aria-label="Case studies">
+          {work.map((cs, i) => (
+            <li key={cs.id} data-reveal style={{ ['--i' as string]: i }}>
+              <a href={`#${cs.id}`} className={styles.row}>
+                <span className={`num ${styles.rowNo}`}>{cs.no}</span>
+                <span className={styles.rowTitle}>{cs.short}</span>
+                <span className={styles.rowKicker}>{cs.kicker}</span>
+                <span className={`num ${styles.rowPeriod}`}>{cs.period.split(',')[0]}</span>
+                <span className={styles.preview}>
+                  <Schematic cs={cs} />
+                </span>
+              </a>
+            </li>
+          ))}
+        </ol>
+      </div>
+
+      {work.map((cs) => (
+        <CaseStudy key={cs.id} cs={cs} />
+      ))}
+    </section>
+  );
+}

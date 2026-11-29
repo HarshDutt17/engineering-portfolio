@@ -1,0 +1,87 @@
+import { chapterNo } from '@/content/site';
+import { education, experience } from '@/content/profile';
+import { Lines } from './Lines';
+import styles from './Ledger.module.css';
+
+export function Ledger() {
+  return (
+    <section id="ledger" className={styles.section} aria-labelledby="ledger-title">
+      <div className="wrap grid">
+        <p className={`label ${styles.chapter}`} data-reveal>
+          <span className="num">{chapterNo('ledger')}</span> Ledger
+        </p>
+        <Lines
+          as="h2"
+          id="ledger-title"
+          className={`display ${styles.title}`}
+          lines={[
+            'Experience,',
+            <>
+              <em>most recent</em> first.
+            </>,
+          ]}
+        />
+        <p className={styles.note} data-reveal>
+          Four roles since 2023, three of them at Arcesium. Open any entry for the detail, or read the longer stories in Selected Work.
+        </p>
+
+        <div className={styles.table}>
+          <div className={styles.headRow} aria-hidden="true">
+            <span>Period</span>
+            <span>Role</span>
+            <span>Scope</span>
+            <span>Place</span>
+          </div>
+
+          {experience.map((emp, ei) => (
+            <div key={`${emp.company}-${ei}`} className={styles.employer} data-reveal>
+              <h3 className={styles.company}>
+                <span className="display">{emp.company}</span>
+                {emp.note && <span className={styles.companyNote}>{emp.note}</span>}
+              </h3>
+              {emp.roles.map((r, ri) => (
+                <details key={r.title + r.start} className={styles.entry} open={ei === 0 && ri === 0}>
+                  <summary className={styles.summary}>
+                    <span className={`num ${styles.period}`}>
+                      <time dateTime={r.startISO}>{r.start}</time>
+                      <span aria-hidden="true"> – </span>
+                      <span className="sr-only"> to </span>
+                      {r.endISO ? <time dateTime={r.endISO}>{r.end}</time> : <span>{r.end}</span>}
+                    </span>
+                    <span className={styles.role}>{r.title}</span>
+                    <span className={styles.scope}>{r.scope}</span>
+                    <span className={styles.place}>{emp.location}</span>
+                    <span className={styles.toggle} aria-hidden="true" />
+                  </summary>
+                  <div className={styles.pointsRow}>
+                    <ul className={styles.points}>
+                      {r.points.map((p) => (
+                        <li key={p}>{p}</li>
+                      ))}
+                    </ul>
+                  </div>
+                </details>
+              ))}
+            </div>
+          ))}
+
+          <div className={styles.employer} data-reveal>
+            <h3 className={styles.company}>
+              <span className="display">Education</span>
+            </h3>
+            <div className={`${styles.summary} ${styles.static}`}>
+              <span className={`num ${styles.period}`}>
+                Graduated <time dateTime="2024-05">{education.end}</time>
+              </span>
+              <span className={styles.role}>{education.degree}</span>
+              <span className={styles.scope}>
+                {education.school}. {education.detail}.
+              </span>
+              <span className={styles.place}>{education.location}</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
