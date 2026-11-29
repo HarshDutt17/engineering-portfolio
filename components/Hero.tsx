@@ -72,6 +72,8 @@ export function Hero() {
                     </span>
                   ))}
                 </span>
+                {/* Keeps a space between lines in copied and announced text. */}
+                {li < statement.length - 1 ? ' ' : null}
               </span>
             ))}
           </p>

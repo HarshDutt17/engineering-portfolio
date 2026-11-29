@@ -37,7 +37,7 @@ export const vscodeEdition = {
 } as const;
 
 export const chapters = [
-  { id: 'ledger', no: '01', label: 'Ledger' },
+  { id: 'ledger', no: '01', label: 'Experience' },
   { id: 'work', no: '02', label: 'Selected Work' },
   { id: 'on-call', no: '03', label: 'On Call' },
   { id: 'about', no: '04', label: 'About' },

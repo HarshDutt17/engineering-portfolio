@@ -8,7 +8,7 @@ export function Ledger() {
     <section id="ledger" className={styles.section} aria-labelledby="ledger-title">
       <div className="wrap grid">
         <p className={`label ${styles.chapter}`} data-reveal="label">
-          <span className="num">{chapterNo('ledger')}</span> Ledger
+          <span className="num">{chapterNo('ledger')}</span> Experience
         </p>
         <Lines
           as="h2"
@@ -36,19 +36,17 @@ export function Ledger() {
                 {emp.note && <span className={styles.companyNote}>{emp.note}</span>}
               </h3>
               {emp.roles.map((r, ri) => (
-                <details key={r.title + r.start} className={styles.entry} open>
-                  <summary className={styles.summary}>
+                <div key={r.title + r.start} className={styles.entry}>
+                  <div className={styles.summary}>
                     <span className={`num ${styles.period}`}>
                       <time dateTime={r.startISO}>{r.start}</time>
-                      <span aria-hidden="true"> – </span>
-                      <span className="sr-only"> to </span>
+                      {' – '}
                       {r.endISO ? <time dateTime={r.endISO}>{r.end}</time> : <span>{r.end}</span>}
                     </span>
                     <span className={styles.role}>{r.title}</span>
                     <span className={styles.scope}>{r.scope}</span>
                     <span className={styles.place}>{emp.location}</span>
-                    <span className={styles.toggle} aria-hidden="true" />
-                  </summary>
+                  </div>
                   <div className={styles.pointsRow}>
                     <ul className={styles.points}>
                       {r.points.map((p) => (
@@ -67,7 +65,7 @@ export function Ledger() {
                       ))}
                     </ul>
                   </div>
-                </details>
+                </div>
               ))}
             </div>
           ))}

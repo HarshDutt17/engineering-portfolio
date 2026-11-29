@@ -95,12 +95,6 @@
 
 .summary {
   padding: 1.15rem 0;
-  list-style: none;
-  cursor: pointer;
-}
-
-.summary::-webkit-details-marker {
-  display: none;
 }
 
 .static {
@@ -132,44 +126,6 @@
 .place {
   font-size: var(--step--1);
   color: var(--fg-muted);
-}
-
-.toggle {
-  position: relative;
-  width: 0.85rem;
-  height: 0.85rem;
-  justify-self: end;
-  align-self: center;
-}
-
-.toggle::before,
-.toggle::after {
-  content: '';
-  position: absolute;
-  left: 0;
-  right: 0;
-  top: 50%;
-  height: 1px;
-  background: currentColor;
-  transition: transform var(--dur-2) var(--ease-out);
-}
-
-.toggle::after {
-  transform: rotate(90deg);
-}
-
-.entry[open] .toggle::after {
-  transform: rotate(0deg);
-}
-
-@media (hover: hover) {
-  .summary:not(.static):hover .role {
-    font-style: italic;
-  }
-
-  .summary:not(.static):hover .toggle {
-    color: var(--accent);
-  }
 }
 
 .pointsRow {
@@ -240,11 +196,6 @@
   .scope,
   .place {
     grid-column: 1;
-  }
-
-  .toggle {
-    grid-column: 2;
-    grid-row: 1 / span 2;
   }
 
   .place {
