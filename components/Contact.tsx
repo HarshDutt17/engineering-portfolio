@@ -26,7 +26,7 @@ export function Contact() {
           ]}
         />
 
-        <div className={styles.mail} data-reveal>
+        <div className={styles.mail} data-reveal data-thread-end>
           <a href={`mailto:${site.email}`} className={`display ${styles.address}`}>
             {site.email}
           </a>

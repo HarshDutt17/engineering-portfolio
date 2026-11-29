@@ -146,7 +146,7 @@ export function Sculpture({ className }: { className?: string }) {
   }, []);
 
   return (
-    <div ref={box} className={`${styles.sculpture} ${className ?? ''}`} aria-hidden="true">
+    <div ref={box} className={`${styles.sculpture} ${className ?? ''}`} aria-hidden="true" data-sculpture>
       <div ref={body} className={styles.body}>
         <span className={styles.shadow} />
         <span className={styles.poster} />

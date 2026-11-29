@@ -1,0 +1,110 @@
+/* The Kinetic Thread. One layer over the homepage; never takes pointer events. */
+.thread {
+  --thread: #a48e6a;
+  --thread-light: #e2d3b4;
+  --thread-deep: #6f5d43;
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 3;
+  pointer-events: none;
+  overflow: visible;
+}
+
+:global(html[data-theme='dark']) .thread,
+:global(html[data-tone='night']) .thread {
+  --thread: #b59f7b;
+  --thread-light: #efe2c6;
+  --thread-deep: #7d6a4d;
+}
+
+@media (max-width: 899px) {
+  .thread {
+    display: none;
+  }
+}
+
+.stopBase {
+  stop-color: var(--thread);
+}
+
+.stopLight {
+  stop-color: var(--thread-light);
+}
+
+.stopDeep {
+  stop-color: var(--thread-deep);
+}
+
+.line,
+.strand {
+  fill: none;
+  stroke: url(#thread-sheen);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.line {
+  stroke-width: 1px;
+}
+
+.strand {
+  stroke-width: 0.6px;
+  opacity: 0.8;
+}
+
+/* Chapter marks: a short tick across the line and the chapter number. */
+.marker line {
+  stroke: var(--thread);
+  stroke-width: 1px;
+}
+
+.marker text {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.04em;
+  fill: var(--fg-muted);
+}
+
+.marker,
+.node,
+.end {
+  opacity: 0;
+  transition: opacity var(--dur-3) var(--ease-out);
+}
+
+.marker[data-on],
+.node[data-on],
+.end[data-on] {
+  opacity: 1;
+}
+
+/* On Call: a signal node on the straight run. */
+.node circle {
+  fill: var(--accent);
+}
+
+.node .pulse {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 1px;
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+:global(html.motion) .node[data-on] .pulse {
+  animation: pulse 2.8s var(--ease-out) infinite;
+}
+
+@keyframes pulse {
+  0% {
+    opacity: 0.7;
+    transform: scale(0.35);
+  }
+  70%,
+  100% {
+    opacity: 0;
+    transform: scale(1.4);
+  }
+}

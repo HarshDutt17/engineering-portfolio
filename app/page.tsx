@@ -4,6 +4,7 @@ import { Hero } from '@/components/Hero';
 import { Intro } from '@/components/Intro';
 import { Ledger } from '@/components/Ledger';
 import { OnCall } from '@/components/OnCall';
+import { Thread } from '@/components/Thread';
 import { Work } from '@/components/Work';
 import { homeJsonLd, jsonLdScript } from '@/lib/seo';
 
@@ -18,6 +19,7 @@ export default function Home() {
       <OnCall />
       <About />
       <Contact />
+      <Thread />
     </main>
   );
 }

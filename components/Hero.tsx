@@ -16,7 +16,7 @@ export function Hero() {
         <p>
           {site.role}, <span className={styles.metaStrong}>{site.company}</span>
         </p>
-        <p className={styles.metaMid}>
+        <p className={styles.metaMid} data-meta-mid>
           {site.location}
         </p>
         <p className={styles.metaClock}>
@@ -59,7 +59,7 @@ export function Hero() {
         </figure>
 
         <div className={styles.copy}>
-          <p className={`display ${styles.statement}`}>
+          <p className={`display ${styles.statement}`} data-statement>
             {statement.map((words, li) => (
               <span className="ln" key={li}>
                 <span>
