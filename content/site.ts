@@ -5,7 +5,6 @@ export const site = {
   name: 'Harsh Dutt',
   role: 'Software Engineer II',
   company: 'Arcesium',
-  companyNote: 'a D.E. Shaw Group spin-off',
   location: 'Gurugram, India',
   timeZone: 'Asia/Kolkata',
   // Production URL (override with NEXT_PUBLIC_SITE_URL for previews).

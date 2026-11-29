@@ -23,7 +23,6 @@ export type Employer = {
 export const experience: Employer[] = [
   {
     company: 'Arcesium',
-    note: 'D.E. Shaw Group spin-off',
     location: 'Gurugram',
     roles: [
       {
@@ -116,6 +115,7 @@ export const education = {
   degree: 'B.Tech, Computer Science and Engineering',
   location: 'Chandigarh',
   detail: 'CGPA 8.79 / 10',
+  start: 'Dec 2020',
   end: 'May 2024',
 };
 
@@ -162,7 +162,7 @@ export const reliability = {
 };
 
 export const about = {
-  lede: 'I’m a software engineer at Arcesium, a D.E. Shaw Group spin-off. I work on the market and reference data systems that investment managers rely on: vendor integrations, credentials, ingestion, and the scheduling that keeps recurring data workflows running.',
+  lede: 'I’m a software engineer at Arcesium. I work on the market and reference data systems that investment managers rely on: vendor integrations, credentials, ingestion, and the scheduling that keeps recurring data workflows running.',
   body: [
     'In practice that means validation at the boundary, rollouts that can be reversed, and retries and recovery that are safe to run. When an operational workflow keeps repeating, I look for ways to automate the routine path and give people enough self-service control that they don’t need an engineer for every change.',
     'I like to own a problem through production: understand the operational pain, make the change, watch how it behaves under real conditions, and close the loop with the safeguards or tooling that stop it coming back.',

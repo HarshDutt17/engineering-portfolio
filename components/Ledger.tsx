@@ -76,6 +76,8 @@ export function Ledger() {
             </h3>
             <div className={`${styles.summary} ${styles.static}`}>
               <span className={`num ${styles.period}`}>
+                <time dateTime="2020-12">{education.start}</time>
+                {' – '}
                 <time dateTime="2024-05">{education.end}</time>
               </span>
               <span className={styles.role}>{education.degree}</span>
