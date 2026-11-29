@@ -52,6 +52,13 @@
 }
 
 .rowTitle {
+  display: block;
+  /* Vertical mask for the reveal; sideways the italic hover shift stays free. */
+  overflow-x: visible;
+  overflow-y: clip;
+  overflow-clip-margin: 0.1em;
+  padding-bottom: 0.08em;
+  margin-bottom: -0.08em;
   font-family: var(--font-display);
   font-size: var(--step-3);
   font-weight: 340;
@@ -62,10 +69,57 @@
     color var(--dur-1) ease;
 }
 
+.rowTitleText {
+  display: inline-block;
+}
+
+.rowArrow {
+  display: inline-block;
+  margin-left: 0.45em;
+  font-family: var(--font-body);
+  font-size: 0.5em;
+  font-style: normal;
+  vertical-align: 0.35em;
+  color: var(--accent);
+  opacity: 0;
+  transform: translate3d(0, -0.6em, 0);
+  transition:
+    opacity var(--dur-1) ease,
+    transform var(--dur-2) var(--ease-expo);
+}
+
 .rowKicker,
 .rowPeriod {
   font-size: var(--step--1);
   color: var(--fg-muted);
+  transition: clip-path var(--dur-2) var(--ease-out);
+}
+
+/* Reveal: metadata arrives first, then the title rises through its mask. */
+:global(html.motion) [data-reveal='row'] {
+  opacity: 1;
+  transform: none;
+}
+
+:global(html.motion) [data-reveal='row'] .rowTitleText {
+  transform: translate3d(0, 125%, 0);
+  transition: transform var(--dur-4) var(--ease-expo);
+  transition-delay: calc(var(--i, 0) * var(--stagger) + 160ms);
+}
+
+:global(html.motion) [data-reveal='row'] :is(.rowNo, .rowKicker, .rowPeriod) {
+  opacity: 0;
+  transition:
+    opacity var(--dur-3) var(--ease-out) calc(var(--i, 0) * var(--stagger)),
+    clip-path var(--dur-2) var(--ease-out);
+}
+
+:global(html.motion) [data-reveal='row']:global(.is-in) .rowTitleText {
+  transform: none;
+}
+
+:global(html.motion) [data-reveal='row']:global(.is-in) :is(.rowNo, .rowKicker, .rowPeriod) {
+  opacity: 1;
 }
 
 .rowPeriod {
@@ -92,6 +146,8 @@
 .schematic {
   width: 100%;
   height: auto;
+  transform: scale(1.05);
+  transition: transform var(--dur-3) var(--ease-expo);
 }
 
 .schematic rect {
@@ -128,9 +184,21 @@
     clip-path: inset(0 0 0 0);
   }
 
+  .row:hover .schematic,
+  .row:focus-visible .schematic {
+    transform: none;
+  }
+
+  .row:hover .rowArrow,
+  .row:focus-visible .rowArrow {
+    opacity: 1;
+    transform: none;
+  }
+
+  /* The metadata wipes away as the preview wipes in. */
   .row:hover .rowKicker,
   .row:hover .rowPeriod {
-    opacity: 0;
+    clip-path: inset(0 0 0 100%);
   }
 }
 

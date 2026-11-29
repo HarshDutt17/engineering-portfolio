@@ -70,14 +70,16 @@ export function CaseStudy({ cs, variant = 'summary' }: Props) {
           <p className="label" data-reveal>
             {full ? `Case study ${cs.no} · ${cs.kicker}` : cs.kicker}
           </p>
-          <Title id={titleId} className={`display ${styles.title}`} data-reveal style={{ ['--i' as string]: 1 }}>
-            {full ? (
-              cs.title
-            ) : (
-              <a href={href} className={styles.titleLink}>
-                {cs.title}
-              </a>
-            )}
+          <Title id={titleId} className={`display ${styles.title}`} data-reveal="title" style={{ ['--i' as string]: 1 }}>
+            <span>
+              {full ? (
+                cs.title
+              ) : (
+                <a href={href} className={styles.titleLink} data-cursor="View ↗">
+                  {cs.title}
+                </a>
+              )}
+            </span>
           </Title>
           <p className={styles.thesis} data-reveal style={{ ['--i' as string]: 2 }}>
             <Rich text={cs.thesis} />
@@ -179,7 +181,7 @@ export function CaseStudy({ cs, variant = 'summary' }: Props) {
 
         {!full && (
           <p className={styles.more} data-reveal>
-            <a href={href}>
+            <a href={href} data-cursor="Read ↗">
               <span className="label">Full case study</span>
               <span className={styles.moreText}>
                 Architecture, decisions and the hardest problem: <em>{cs.short}</em>

@@ -293,9 +293,17 @@
   transition: transform var(--dur-2) var(--ease-out);
 }
 
+.moreText {
+  transition: transform var(--dur-2) var(--ease-out);
+}
+
 @media (hover: hover) {
   .more a:hover .moreArrow {
     transform: translateX(0.5rem);
+  }
+
+  .more a:hover .moreText {
+    transform: translateX(0.2rem);
   }
 }
 

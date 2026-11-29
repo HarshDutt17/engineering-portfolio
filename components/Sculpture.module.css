@@ -1,0 +1,77 @@
+.sculpture {
+  position: relative;
+  aspect-ratio: 1;
+  pointer-events: none;
+}
+
+.body {
+  position: absolute;
+  inset: 0;
+}
+
+/* Leaves the composition as the hero scrolls away: up, a little right, smaller.
+   Motion only; --sp (0..1) is set from the scroll position. */
+:global(html.motion) .body {
+  transform: translate3d(calc(var(--sp, 0) * 8%), calc(var(--sp, 0) * -22%), 0) scale(calc(1 - var(--sp, 0) * 0.14));
+  opacity: calc(1 - var(--sp, 0) * 0.75);
+  will-change: transform, opacity;
+}
+
+.poster,
+.canvas,
+.shadow {
+  position: absolute;
+}
+
+.poster,
+.canvas {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.poster {
+  background: image-set(url('/images/sculpture/interlock-light-520.webp') 1x, url('/images/sculpture/interlock-light-1040.webp') 2x)
+    center / contain no-repeat;
+}
+
+:global(html[data-theme='dark']) .poster {
+  background-image: image-set(url('/images/sculpture/interlock-dark-520.webp') 1x, url('/images/sculpture/interlock-dark-1040.webp') 2x);
+}
+
+/* With WebGL the poster is never shown (or downloaded); the live scene fades in. */
+:global(html.gl) .poster {
+  display: none;
+}
+
+.canvas {
+  display: none;
+  opacity: 0;
+  transform: scale(0.96);
+  transition:
+    opacity 1.8s var(--ease-out),
+    transform 2.4s var(--ease-out);
+}
+
+:global(html.gl) .canvas {
+  display: block;
+}
+
+.sculpture[data-state='ready'] .canvas {
+  opacity: 1;
+  transform: none;
+}
+
+/* A soft contact shadow on the page: the object occupies space, it doesn't float on glass. */
+.shadow {
+  left: 22%;
+  right: 22%;
+  bottom: 3%;
+  height: 8%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgb(29 27 24 / 0.13), rgb(29 27 24 / 0));
+}
+
+:global(html[data-theme='dark']) .shadow {
+  background: radial-gradient(closest-side, rgb(0 0 0 / 0.42), rgb(0 0 0 / 0));
+}

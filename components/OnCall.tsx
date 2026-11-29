@@ -10,11 +10,12 @@ export function OnCall() {
   return (
     <section id="on-call" className={`tone-night ${styles.section}`} data-tone="night" aria-labelledby="oncall-title">
       <div className="wrap grid">
-        <p className={`label ${styles.chapter}`} data-reveal>
+        <p className={`label ${styles.chapter}`} data-reveal="label">
           <span className="num">{chapterNo('on-call')}</span> On Call
         </p>
 
         <Lines
+          variant="wipe"
           as="h2"
           id="oncall-title"
           className={`display ${styles.title}`}
@@ -28,7 +29,7 @@ export function OnCall() {
         />
 
         <figure className={styles.plate} data-reveal="image">
-          <div className={styles.plateFrame}>
+          <div className={styles.plateFrame} data-parallax>
             <Image
               src={minar}
               alt="The Qutub Minar lit up at night above dark trees"

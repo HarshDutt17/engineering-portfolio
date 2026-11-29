@@ -14,10 +14,10 @@ export function Intro() {
 
       <div className={styles.side} data-reveal style={{ ['--i' as string]: 1 }}>
         <div className={styles.actions}>
-          <a href="#work" className={styles.primary}>
+          <a href="#work" className={styles.primary} data-magnetic>
             Explore selected work <span aria-hidden="true">→</span>
           </a>
-          <a href={site.resume} download="Harsh-Dutt-Resume.pdf" className={styles.secondary}>
+          <a href={site.resume} download="Harsh-Dutt-Resume.pdf" className={styles.secondary} data-magnetic>
             Download résumé <span aria-hidden="true">↓</span>
             <span className="sr-only"> (PDF)</span>
           </a>

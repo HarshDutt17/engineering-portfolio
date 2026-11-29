@@ -9,7 +9,48 @@ export function Nav() {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   const [motion, setMotion] = useState(true);
+  const [active, setActive] = useState<string | null>(null);
+  const [mark, setMark] = useState<{ x: number; w: number } | null>(null);
   const menuButton = useRef<HTMLButtonElement>(null);
+  const list = useRef<HTMLUListElement>(null);
+
+  // Which chapter is being read: the section crossing a line just above the middle
+  // of the viewport. On a case-study page, Work stays marked.
+  useEffect(() => {
+    if (location.pathname.startsWith('/work/')) {
+      setActive('work');
+      return;
+    }
+    if (location.pathname !== '/') return;
+    const ids = navLinks.map((l) => l.id);
+    const seen = new Set<string>();
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const e of entries) {
+          if (e.isIntersecting) seen.add(e.target.id);
+          else seen.delete(e.target.id);
+        }
+        setActive(ids.find((id) => seen.has(id)) ?? null);
+      },
+      { rootMargin: '-42% 0px -57% 0px' },
+    );
+    ids.forEach((id) => {
+      const el = document.getElementById(id);
+      if (el) io.observe(el);
+    });
+    return () => io.disconnect();
+  }, []);
+
+  // Slide one hairline under the active link instead of toggling separate underlines.
+  useEffect(() => {
+    const place = () => {
+      const a = active ? list.current?.querySelector<HTMLAnchorElement>(`a[href="/#${active}"]`) : null;
+      setMark(a ? { x: a.offsetLeft, w: a.offsetWidth } : null);
+    };
+    place();
+    window.addEventListener('resize', place);
+    return () => window.removeEventListener('resize', place);
+  }, [active]);
 
   useEffect(() => {
     setMotion(document.documentElement.dataset.motion !== 'off');
@@ -95,14 +136,24 @@ export function Nav() {
 
         <div className={styles.right}>
           <div className={styles.panel} id="primary-menu" data-open={open ? '' : undefined}>
-            <ul className={styles.links}>
-              {navLinks.map((l) => (
-                <li key={l.id}>
-                  <a href={`/#${l.id}`} onClick={() => setOpen(false)}>
+            <ul className={styles.links} ref={list}>
+              {navLinks.map((l, i) => (
+                <li key={l.id} style={{ ['--i' as string]: i }}>
+                  <a
+                    href={`/#${l.id}`}
+                    onClick={() => setOpen(false)}
+                    aria-current={active === l.id ? 'location' : undefined}
+                  >
                     {l.label}
                   </a>
                 </li>
               ))}
+              <li
+                className={styles.activeMark}
+                aria-hidden="true"
+                data-on={mark ? '' : undefined}
+                style={mark ? { ['--x' as string]: `${mark.x}px`, ['--w' as string]: mark.w } : undefined}
+              />
             </ul>
             <div className={styles.prefs}>
               <button type="button" className={styles.pref} onClick={toggleTheme}>

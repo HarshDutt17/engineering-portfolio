@@ -63,8 +63,34 @@
 }
 
 .links {
+  position: relative;
   display: flex;
   gap: 1.75rem;
+}
+
+/* Active chapter: one hairline that slides between links. */
+.activeMark {
+  position: absolute;
+  left: 0;
+  bottom: 0.1rem;
+  width: 1px;
+  height: 1px;
+  background: var(--accent);
+  opacity: 0;
+  transform: translateX(var(--x, 0)) scaleX(var(--w, 0));
+  transform-origin: left center;
+  transition:
+    transform var(--dur-3) var(--ease-expo),
+    opacity var(--dur-2) ease;
+  pointer-events: none;
+}
+
+.activeMark[data-on] {
+  opacity: 1;
+}
+
+.links a[aria-current] {
+  color: var(--fg);
 }
 
 .links a {
@@ -196,8 +222,24 @@
     letter-spacing: -0.02em;
   }
 
-  .links a::after {
+  .links a::after,
+  .activeMark {
     display: none;
+  }
+
+  /* Menu links follow the panel in, one after another. */
+  :global(html.motion) .links li {
+    opacity: 0;
+    transform: translate3d(0, 0.75rem, 0);
+    transition:
+      opacity var(--dur-1) ease,
+      transform var(--dur-2) var(--ease-expo);
+  }
+
+  :global(html.motion) .panel[data-open] .links li {
+    opacity: 1;
+    transform: none;
+    transition-delay: calc(60ms + var(--i, 0) * 55ms);
   }
 
   .prefs {

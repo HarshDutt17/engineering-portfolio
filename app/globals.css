@@ -56,12 +56,17 @@
   --section: clamp(6rem, 4rem + 9vw, 12rem);
   --max: 1440px;
 
-  /* Motion */
+  /* Motion: one language everywhere. JS mirrors these in lib/motion.ts.
+     No bounce, no elastic: long, decelerating curves, like a camera settling. */
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
-  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
-  --dur-1: 240ms;
-  --dur-2: 700ms;
-  --dur-3: 1100ms;
+  --ease-expo: cubic-bezier(0.16, 1, 0.3, 1); /* titles and masks */
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1); /* wipes, curtains, rules */
+  --dur-1: 240ms; /* hovers, colour */
+  --dur-2: 700ms; /* small movement */
+  --dur-3: 1100ms; /* reveals */
+  --dur-4: 1500ms; /* masks and scene changes */
+  --stagger: 90ms; /* between items in a group */
+  --stagger-line: 120ms; /* between lines of a heading */
 }
 
 html[data-theme='dark'] {
@@ -292,11 +297,11 @@ html.js .tone-night {
 
 html.motion [data-reveal] {
   opacity: 0;
-  transform: translate3d(0, 1.5rem, 0);
+  transform: translate3d(0, 1.1rem, 0);
   transition:
     opacity var(--dur-3) var(--ease-out),
-    transform var(--dur-3) var(--ease-out);
-  transition-delay: calc(var(--i, 0) * 90ms);
+    transform var(--dur-3) var(--ease-expo);
+  transition-delay: calc(var(--i, 0) * var(--stagger));
 }
 
 html.motion [data-reveal].is-in {
@@ -323,9 +328,9 @@ html.motion [data-reveal='lines'] {
 }
 
 html.motion [data-reveal='lines'] .ln > span {
-  transform: translate3d(0, 105%, 0);
-  transition: transform var(--dur-3) var(--ease-out);
-  transition-delay: calc(var(--i, 0) * 110ms);
+  transform: translate3d(0, 125%, 0);
+  transition: transform var(--dur-4) var(--ease-expo);
+  transition-delay: calc(var(--i, 0) * var(--stagger-line) + 80ms);
 }
 
 html.motion [data-reveal='lines'].is-in .ln > span {
@@ -358,4 +363,298 @@ html.motion [data-reveal='image'] > :first-child {
 
 html.motion [data-reveal='image'].is-in > :first-child {
   clip-path: inset(0 0 0 0);
+}
+
+/* --- Reveal variants: one language, a different inflection per chapter ------ */
+
+/* Chapter labels slide in from the left, a beat before their heading. */
+html.motion [data-reveal='label'] {
+  transform: translate3d(-0.9rem, 0, 0);
+  transition:
+    opacity var(--dur-3) var(--ease-out),
+    transform var(--dur-3) var(--ease-expo);
+}
+
+/* Headings, "tilt": lines rise and settle from a slight angle, like type being set. */
+html.motion [data-reveal='lines'][data-variant='tilt'] .ln > span {
+  transform: translate3d(0, 125%, 0) rotate(2.5deg);
+  transform-origin: 0 100%;
+}
+
+html.motion [data-reveal='lines'][data-variant='tilt'].is-in .ln > span {
+  transform: none;
+}
+
+/* Headings, "wipe": each line is uncovered left to right (used in night chapters). */
+html.motion [data-reveal='lines'][data-variant='wipe'] .ln > span {
+  transform: translate3d(-0.25em, 0, 0);
+  clip-path: inset(-0.3em 100% -0.3em 0);
+  transition:
+    clip-path var(--dur-4) var(--ease-in-out),
+    transform var(--dur-4) var(--ease-expo);
+  transition-delay: calc(var(--i, 0) * 160ms + 120ms);
+}
+
+html.motion [data-reveal='lines'][data-variant='wipe'].is-in .ln > span {
+  transform: none;
+  clip-path: inset(-0.3em -0.3em -0.3em 0);
+}
+
+/* Titles that wrap freely (case studies): the whole block rises through a mask.
+   The mask sits on the inner span so the observed element is never clipped. */
+html.motion [data-reveal='title'] {
+  opacity: 1;
+  transform: none;
+}
+
+html.motion [data-reveal='title'] > span {
+  display: block;
+  padding-bottom: 0.12em;
+  margin-bottom: -0.12em;
+  clip-path: inset(0 0 100% 0);
+  transform: translate3d(0, 0.4em, 0);
+  transition:
+    clip-path var(--dur-4) var(--ease-expo),
+    transform var(--dur-4) var(--ease-expo);
+  transition-delay: calc(var(--i, 0) * var(--stagger) + 60ms);
+}
+
+html.motion [data-reveal='title'].is-in > span {
+  clip-path: inset(-0.3em -0.3em -0.2em -0.1em);
+  transform: none;
+}
+
+/* ==========================================================================
+   Scroll details
+   ========================================================================== */
+
+/* Hairline reading progress across the very top. */
+.progress {
+  position: fixed;
+  inset: 0 0 auto 0;
+  z-index: 60;
+  height: 2px;
+  background: var(--accent);
+  transform: scaleX(var(--progress, 0));
+  transform-origin: left center;
+  pointer-events: none;
+}
+
+/* Night chapters open like a screen: a dark panel, inset and softly rounded
+   while the chapter approaches, widening to full bleed as it arrives. The page
+   tone then turns with it, so the edges vanish. --open comes from ScrollEffects. */
+html.js.motion .tone-night {
+  position: relative;
+  isolation: isolate;
+}
+
+html.js.motion .tone-night::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--night-bg);
+  pointer-events: none;
+  clip-path: inset(
+    calc((1 - var(--open, 1)) * 6%) calc((1 - var(--open, 1)) * var(--gutter) * 0.8)
+      round calc((1 - var(--open, 1)) * 1.5rem)
+  );
+}
+
+/* Images inside [data-parallax] frames drift slightly against the scroll. */
+html.motion [data-parallax] > img {
+  transform: translate3d(0, calc(var(--plx, 0) * -4%), 0) scale(1.09);
+  will-change: transform;
+}
+
+/* ==========================================================================
+   Interaction language
+   ========================================================================== */
+
+/* Buttons lean toward the pointer (Cursor.tsx moves them) and settle back. */
+[data-magnetic] {
+  transition: transform var(--dur-2) var(--ease-out);
+}
+
+[data-magnetic]:active {
+  scale: 0.97;
+}
+
+/* --- Cursor (mouse and trackpad only, added by Cursor.tsx) ----------------- */
+
+html.has-cursor,
+html.has-cursor * {
+  cursor: none;
+}
+
+html.has-cursor :is(input, textarea, select, [contenteditable='true'], iframe) {
+  cursor: auto;
+}
+
+.cursor {
+  display: none;
+}
+
+html.has-cursor .cursor {
+  display: block;
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  pointer-events: none;
+  --c-dot: var(--fg);
+  --c-ring: var(--olive-text);
+  --c-label-bg: var(--fg);
+  --c-label-fg: var(--bg);
+  transition: opacity var(--dur-1) ease;
+}
+
+.cursor[data-night],
+.cursor[data-media] {
+  --c-dot: var(--bone);
+  --c-ring: var(--olive-night);
+  --c-label-bg: var(--bone);
+  --c-label-fg: var(--ink);
+}
+
+.cursor[data-hidden],
+.cursor[data-state='native'] {
+  opacity: 0;
+}
+
+.cursor-dot,
+.cursor-ring {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 0;
+  height: 0;
+  will-change: transform;
+}
+
+.cursor-dot > span:first-child,
+.cursor-ring > span {
+  position: absolute;
+  left: 0;
+  top: 0;
+  border-radius: 999px;
+  translate: -50% -50%;
+  transition:
+    width var(--dur-1) var(--ease-out),
+    height var(--dur-1) var(--ease-out),
+    transform var(--dur-2) var(--ease-expo),
+    opacity var(--dur-1) ease,
+    background-color var(--dur-1) ease,
+    border-color var(--dur-1) ease;
+}
+
+.cursor-dot > span:first-child {
+  width: 6px;
+  height: 6px;
+  background: var(--c-dot);
+}
+
+.cursor-ring > span {
+  width: 34px;
+  height: 34px;
+  border: 1px solid var(--c-ring);
+  opacity: 0.85;
+}
+
+/* Links: the ring opens a little. */
+.cursor[data-state='link'] .cursor-ring > span,
+.cursor[data-state='label'] .cursor-ring > span {
+  transform: scale(1.45);
+  opacity: 1;
+}
+
+.cursor[data-state='link'] .cursor-dot > span:first-child {
+  transform: scale(0.6);
+}
+
+/* CTAs: the ring steps aside so the button label stays clear; the dot warms. */
+.cursor[data-state='cta'] .cursor-ring > span {
+  transform: scale(0.4);
+  opacity: 0;
+}
+
+.cursor[data-state='cta'] .cursor-dot > span:first-child {
+  transform: scale(1.35);
+  background: var(--accent);
+}
+
+/* Text: the dot becomes a thin caret. */
+.cursor[data-state='text'] .cursor-dot > span:first-child {
+  width: 1.5px;
+  height: 1.2rem;
+  border-radius: 1px;
+}
+
+.cursor[data-state='text'] .cursor-ring > span {
+  transform: scale(0.5);
+  opacity: 0;
+}
+
+.cursor[data-press] .cursor-ring > span {
+  transform: scale(0.8);
+}
+
+.cursor-label {
+  position: absolute;
+  left: 16px;
+  top: 14px;
+  padding: 0.32rem 0.55rem 0.28rem;
+  font-family: var(--font-body);
+  font-size: 0.66rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  line-height: 1;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--c-label-fg);
+  background: var(--c-label-bg);
+  opacity: 0;
+  transform: translate3d(-4px, -2px, 0) scale(0.92);
+  transform-origin: 0 0;
+  transition:
+    opacity var(--dur-1) ease,
+    transform var(--dur-2) var(--ease-expo);
+}
+
+.cursor[data-label] .cursor-label {
+  opacity: 1;
+  transform: none;
+}
+
+/* ==========================================================================
+   Page transitions (cross-document view transitions; links are plain <a>).
+   A short fade out, a slightly longer rise in.
+   Skipped when motion is paused (see the boot script in layout.tsx).
+   ========================================================================== */
+
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+}
+
+::view-transition-old(root) {
+  animation: vt-out 220ms var(--ease-in-out) both;
+}
+
+::view-transition-new(root) {
+  animation: vt-in 640ms var(--ease-expo) both;
+}
+
+@keyframes vt-out {
+  to {
+    opacity: 0;
+    transform: translate3d(0, -0.5rem, 0);
+  }
+}
+
+@keyframes vt-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 1rem, 0);
+  }
 }

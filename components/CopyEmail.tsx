@@ -16,7 +16,7 @@ export function CopyEmail({ email, className }: { email: string; className?: str
   };
 
   return (
-    <button type="button" onClick={copy} className={className}>
+    <button type="button" onClick={copy} className={className} data-magnetic>
       <span aria-live="polite">{copied ? 'Copied to clipboard' : 'Copy address'}</span>
     </button>
   );

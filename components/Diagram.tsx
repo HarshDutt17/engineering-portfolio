@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { NODE_H, type Diagram as DiagramData, type DiagramEdge, type DiagramNode, type EdgeKind } from '@/content/diagrams';
 import styles from './Diagram.module.css';
 
@@ -93,6 +93,23 @@ export function Diagram({ data, id }: { data: DiagramData; id: string }) {
   const kinds = Array.from(new Set(data.edges.map((e) => e.kind ?? 'data')));
   const hasExternal = data.nodes.some((n) => n.tone === 'external');
 
+  // Hovering a component traces its connections: its edges and neighbours stay,
+  // everything else steps back.
+  const [focus, setFocus] = useState<string | null>(null);
+  const near = new Set<string>();
+  if (focus) {
+    near.add(focus);
+    for (const e of data.edges) {
+      if (e.from === focus) near.add(e.to);
+      if (e.to === focus) near.add(e.from);
+    }
+  }
+  const onOver = (ev: React.PointerEvent) => {
+    if (ev.pointerType !== 'mouse') return;
+    const n = (ev.target as Element).closest('[data-node]');
+    setFocus(n ? n.getAttribute('data-node') : null);
+  };
+
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
@@ -164,7 +181,13 @@ export function Diagram({ data, id }: { data: DiagramData; id: string }) {
 
   return (
     <figure className={styles.figure} ref={ref} aria-labelledby={titleId}>
-      <div className={styles.scroller} tabIndex={0} role="region" aria-label={`${data.caption}. Scrollable diagram`}>
+      <div
+        className={styles.scroller}
+        tabIndex={0}
+        role="region"
+        aria-label={`${data.caption}. Scrollable diagram`}
+        data-cursor="Explore"
+      >
         <div className={styles.canvas}>
           <svg
             viewBox={`-30 -6 ${data.width + 60} ${data.height + 26}`}
@@ -172,6 +195,9 @@ export function Diagram({ data, id }: { data: DiagramData; id: string }) {
             role="img"
             aria-labelledby={titleId}
             aria-describedby={descId}
+            data-focus={focus ? '' : undefined}
+            onPointerOver={onOver}
+            onPointerLeave={() => setFocus(null)}
           >
             <defs>
               {(['data', 'dependency', 'recovery'] as EdgeKind[]).map((k) => (
@@ -217,7 +243,13 @@ export function Diagram({ data, id }: { data: DiagramData; id: string }) {
               const kind = e.kind ?? 'data';
               const r = route(a, b, e);
               return (
-                <g key={i} data-edge={i} className={`${styles.edge} ${styles[`edge_${kind}`]}`}>
+                <g
+                  key={i}
+                  data-edge={i}
+                  className={`${styles.edge} ${styles[`edge_${kind}`]} ${
+                    focus ? (e.from === focus || e.to === focus ? styles.hot : styles.dim) : ''
+                  }`}
+                >
                   <path d={r.d} markerEnd={`url(#${marker(kind)})`} />
                   {e.label && (
                     <text x={r.label.x} y={r.label.y} textAnchor={r.label.anchor} className={styles.edgeLabel}>
@@ -231,7 +263,14 @@ export function Diagram({ data, id }: { data: DiagramData; id: string }) {
             {data.nodes.map((n) => {
               const w = n.w ?? DEFAULT_W;
               return (
-                <g key={n.id} data-node={n.id} className={`${styles.node} ${n.tone ? styles[n.tone] : ''}`}>
+                <g
+                  key={n.id}
+                  data-node={n.id}
+                  data-cursor=""
+                  className={`${styles.node} ${n.tone ? styles[n.tone] : ''} ${
+                    focus ? (n.id === focus ? styles.hot : near.has(n.id) ? '' : styles.dim) : ''
+                  }`}
+                >
                   <rect x={n.x} y={n.y} width={w} height={NODE_H} />
                   {n.tone === 'accent' && <rect x={n.x} y={n.y} width={4} height={NODE_H} className={styles.tick} />}
                   <text x={n.x + 16} y={n.y + (n.sub ? 30 : 41)} className={styles.nodeLabel}>

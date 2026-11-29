@@ -7,7 +7,7 @@ export function About() {
   return (
     <section id="about" className={styles.section} aria-labelledby="about-title">
       <div className="wrap grid">
-        <p className={`label ${styles.chapter}`} data-reveal>
+        <p className={`label ${styles.chapter}`} data-reveal="label">
           <span className="num">{chapterNo('about')}</span> About
         </p>
 

@@ -10,10 +10,11 @@ export function OffTheClock() {
   return (
     <section className={styles.section} aria-labelledby="otc-title">
       <div className="wrap grid">
-        <p className={`label ${styles.chapter}`} data-reveal>
+        <p className={`label ${styles.chapter}`} data-reveal="label">
           Off the Clock
         </p>
         <Lines
+          variant="tilt"
           as="h1"
           id="otc-title"
           className={`display ${styles.title}`}

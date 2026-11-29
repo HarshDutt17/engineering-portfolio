@@ -9,11 +9,12 @@ export function Contact() {
   return (
     <section id="contact" className={`tone-night ${styles.section}`} data-tone="night" aria-labelledby="contact-title">
       <div className="wrap grid">
-        <p className={`label ${styles.chapter}`} data-reveal>
+        <p className={`label ${styles.chapter}`} data-reveal="label">
           <span className="num">{chapterNo('contact')}</span> Contact
         </p>
 
         <Lines
+          variant="wipe"
           as="h2"
           id="contact-title"
           className={`display ${styles.title}`}

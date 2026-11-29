@@ -74,7 +74,7 @@ export default async function CaseStudyPage({ params }: { params: Promise<Params
         <h2 id="more-title" className="label">
           More case studies
         </h2>
-        <a href={workPath(next.id)} className={styles.next}>
+        <a href={workPath(next.id)} className={styles.next} data-cursor="Next ↗">
           <span className={`num ${styles.nextNo}`}>Next · {next.no}</span>
           <span className={`display ${styles.nextTitle}`}>{next.title}</span>
           <span className={styles.nextKicker}>{next.kicker}</span>
@@ -82,7 +82,7 @@ export default async function CaseStudyPage({ params }: { params: Promise<Params
         <ul className={styles.list}>
           {others.map((o) => (
             <li key={o.id}>
-              <a href={workPath(o.id)}>
+              <a href={workPath(o.id)} data-cursor="View ↗">
                 <span className={`num ${styles.listNo}`}>{o.no}</span>
                 <span className={styles.listTitle}>{o.short}</span>
                 <span className={styles.listKicker}>{o.kicker}</span>

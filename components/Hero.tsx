@@ -2,12 +2,17 @@ import Image from 'next/image';
 import { chapters, site } from '@/content/site';
 import portrait from '@/public/images/harsh-dutt-portrait.jpg';
 import { LocalClock } from './LocalClock';
+import { Sculpture } from './Sculpture';
 import styles from './Hero.module.css';
 
+// The headline, set line by line; each word rises from behind its line's mask.
+const statement: React.ReactNode[][] = [['Making', 'complex'], ['systems', 'work,'], [<em key="s">seamlessly.</em>]];
+
 export function Hero() {
+  let w = 0;
   return (
     <section className={styles.hero} id="top" aria-labelledby="hero-name">
-      <div className={`wrap ${styles.meta}`} data-intro style={{ ['--d' as string]: 900 }}>
+      <div className={`wrap ${styles.meta}`} data-intro style={{ ['--d' as string]: 60 }}>
         <p>
           {site.role}, <span className={styles.metaStrong}>{site.company}</span>
         </p>
@@ -23,16 +28,18 @@ export function Hero() {
       <div className={`wrap grid ${styles.stage}`}>
         <h1 className={`display ${styles.name}`} id="hero-name">
           <span className="ln">
-            <span className={styles.nameLine} style={{ ['--d' as string]: 150 }}>
+            <span className={styles.nameLine} style={{ ['--d' as string]: 220 }}>
               Harsh
             </span>
           </span>
           <span className="ln">
-            <span className={`${styles.nameLine} ${styles.nameIndent}`} style={{ ['--d' as string]: 300 }}>
+            <span className={`${styles.nameLine} ${styles.nameIndent}`} style={{ ['--d' as string]: 380 }}>
               Dutt<span className={styles.stop}>.</span>
             </span>
           </span>
         </h1>
+
+        <Sculpture className={styles.sculpture} />
 
         <figure className={styles.portrait}>
           <div className={styles.frame}>
@@ -46,19 +53,32 @@ export function Hero() {
               className={styles.photo}
             />
           </div>
-          <figcaption className={styles.caption} data-intro style={{ ['--d' as string]: 1200 }}>
+          <figcaption className={styles.caption} data-intro style={{ ['--d' as string]: 1300 }}>
             <span>Fig. 00</span> Mehrauli, Delhi. After close.
           </figcaption>
         </figure>
 
-        <div className={styles.copy} data-intro style={{ ['--d' as string]: 650 }}>
+        <div className={styles.copy}>
           <p className={`display ${styles.statement}`}>
-            Making complex systems work, <em>seamlessly.</em>
+            {statement.map((words, li) => (
+              <span className="ln" key={li}>
+                <span>
+                  {words.map((word, wi) => (
+                    <span key={wi}>
+                      <span className={styles.word} style={{ ['--d' as string]: 760 + w++ * 70 + li * 60 }}>
+                        {word}
+                      </span>
+                      {wi < words.length - 1 ? ' ' : null}
+                    </span>
+                  ))}
+                </span>
+              </span>
+            ))}
           </p>
         </div>
       </div>
 
-      <nav className={`wrap ${styles.contents}`} aria-label="Chapters" data-intro style={{ ['--d' as string]: 1100 }}>
+      <nav className={`wrap ${styles.contents}`} aria-label="Chapters" data-intro style={{ ['--d' as string]: 1400 }}>
         <p className="label">Contents</p>
         <ol className={styles.toc}>
           {chapters.map((c) => (

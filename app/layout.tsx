@@ -1,8 +1,10 @@
 import type { Metadata, Viewport } from 'next';
 import { Instrument_Sans, JetBrains_Mono, Newsreader } from 'next/font/google';
 import { site } from '@/content/site';
+import { Cursor } from '@/components/Cursor';
 import { MotionController } from '@/components/MotionController';
 import { Nav } from '@/components/Nav';
+import { ScrollEffects } from '@/components/ScrollEffects';
 import { isIndexable } from '@/lib/seo';
 import './globals.css';
 
@@ -87,11 +89,17 @@ export const viewport: Viewport = {
 // Runs before first paint: enables JS-only styles, applies the theme (saved choice,
 // else the OS preference), decides whether motion is allowed and skips the intro
 // on repeat visits. Nothing flashes the wrong theme.
+// 'fine' = a mouse or trackpad (custom cursor); 'gl' = desktop that gets the live
+// WebGL sculpture rather than its still image.
 const boot = `(function(){try{var d=document.documentElement;d.classList.add('js');
 var t=localStorage.getItem('theme');if(t!=='light'&&t!=='dark'){t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}d.dataset.theme=t;
 var off=localStorage.getItem('motion')==='off'||matchMedia('(prefers-reduced-motion: reduce)').matches;
 if(off){d.dataset.motion='off'}else{d.classList.add('motion')}
-if(sessionStorage.getItem('seen')){d.classList.add('seen')}else{sessionStorage.setItem('seen','1')}}catch(e){}})();`;
+var fine=matchMedia('(hover: hover) and (pointer: fine)').matches,c=navigator.connection;
+if(fine){d.classList.add('fine')}
+if(fine&&window.WebGL2RenderingContext&&!(c&&c.saveData)&&!((navigator.deviceMemory||8)<4)){d.classList.add('gl')}
+if(sessionStorage.getItem('seen')){d.classList.add('seen')}else{sessionStorage.setItem('seen','1')}
+var skip=function(e){if(e.viewTransition&&localStorage.getItem('motion')==='off')e.viewTransition.skipTransition()};addEventListener('pageswap',skip);addEventListener('pagereveal',skip)}catch(e){}})();`;
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
@@ -110,6 +118,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <Nav />
         {children}
         <MotionController />
+        <ScrollEffects />
+        <Cursor />
       </body>
     </html>
   );

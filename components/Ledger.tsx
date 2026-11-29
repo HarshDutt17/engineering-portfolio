@@ -7,7 +7,7 @@ export function Ledger() {
   return (
     <section id="ledger" className={styles.section} aria-labelledby="ledger-title">
       <div className="wrap grid">
-        <p className={`label ${styles.chapter}`} data-reveal>
+        <p className={`label ${styles.chapter}`} data-reveal="label">
           <span className="num">{chapterNo('ledger')}</span> Ledger
         </p>
         <Lines

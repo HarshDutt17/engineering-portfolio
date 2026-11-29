@@ -27,10 +27,11 @@ export function Work() {
   return (
     <section id="work" className={styles.section} aria-labelledby="work-title">
       <div className="wrap grid">
-        <p className={`label ${styles.chapter}`} data-reveal>
+        <p className={`label ${styles.chapter}`} data-reveal="label">
           <span className="num">{chapterNo('work')}</span> Selected Work
         </p>
         <Lines
+          variant="tilt"
           as="h2"
           id="work-title"
           className={`display ${styles.title}`}
@@ -48,10 +49,17 @@ export function Work() {
 
         <ol className={styles.index} aria-label="Case studies">
           {work.map((cs, i) => (
-            <li key={cs.id} data-reveal style={{ ['--i' as string]: i }}>
-              <a href={`#${cs.id}`} className={styles.row}>
+            <li key={cs.id} data-reveal="row" style={{ ['--i' as string]: i }}>
+              <a href={`#${cs.id}`} className={styles.row} data-cursor="View ↓">
                 <span className={`num ${styles.rowNo}`}>{cs.no}</span>
-                <span className={styles.rowTitle}>{cs.short}</span>
+                <span className={styles.rowTitle}>
+                  <span className={styles.rowTitleText}>
+                    {cs.short}
+                    <span className={styles.rowArrow} aria-hidden="true">
+                      ↓
+                    </span>
+                  </span>
+                </span>
                 <span className={styles.rowKicker}>{cs.kicker}</span>
                 <span className={`num ${styles.rowPeriod}`}>{cs.period.split(' · ')[0]}</span>
                 <span className={styles.preview}>
