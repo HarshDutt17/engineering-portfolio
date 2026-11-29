@@ -16,7 +16,7 @@ import styles from './Crew.module.css';
 
 export type Who = 'claude' | 'gemini' | 'chatgpt';
 export type Item = 'block' | 'roll' | 'part';
-export type Pose = 'stand' | 'walk' | 'run' | 'push' | 'sit' | 'wave' | 'signal';
+export type Pose = 'stand' | 'walk' | 'run' | 'push' | 'sit' | 'wave' | 'signal' | 'hammer' | 'hang' | 'climb';
 
 export const CREW_NAMES: Record<Who, string> = { claude: 'Claude', gemini: 'Gemini', chatgpt: 'ChatGPT' };
 
@@ -76,11 +76,13 @@ type Props = {
   pose?: Pose;
   item?: Item;
   carrying?: boolean;
+  /** A tool held in the front hand. */
+  tool?: 'hammer';
   /** Scene-specific handle, e.g. data-actor="a". */
   actor?: string;
 };
 
-export function Toy({ who, id, x, y, face = 'r', pose = 'stand', item, carrying = false, actor }: Props) {
+export function Toy({ who, id, x, y, face = 'r', pose = 'stand', item, carrying = false, tool, actor }: Props) {
   const { rx, ry } = SHAPE[who];
   const cy = -9 - ry;
   const hy = cy - ry - 6.5;
@@ -139,6 +141,12 @@ export function Toy({ who, id, x, y, face = 'r', pose = 'stand', item, carrying 
             {item && <ItemShape item={item} />}
           </g>
           <g className={`${styles.arm} ${styles.armA}`}>
+            {tool === 'hammer' && (
+              <g className={styles.hammer}>
+                <rect x={rx - 1.85} y={sy + 7} width="1.3" height="10.5" rx="0.6" className={styles.handle} />
+                <rect x={rx - 4.6} y={sy + 15.2} width="6.8" height="3.4" rx="0.7" className={styles.hammerHead} />
+              </g>
+            )}
             <rect x={rx - 3} y={sy} width="3.6" height="10" rx="1.8" fill={limb} />
           </g>
         </g>

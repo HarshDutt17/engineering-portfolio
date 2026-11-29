@@ -3,6 +3,8 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { chapters } from '@/content/site';
 import { clamp, motionAllowed, onMotionChange } from '@/lib/motion';
+import { CeramicDefs, Toy } from './crew/Toy';
+import crew from './crew/Crew.module.css';
 import styles from './Thread.module.css';
 
 /**
@@ -242,6 +244,7 @@ export function Thread() {
   const t0 = useRef(0);
   const tables = useRef<Table[]>([]);
   const raf = useRef(0);
+  const climbY = useRef<number | null>(null);
 
   const update = useCallback(() => {
     raf.current = 0;
@@ -263,6 +266,36 @@ export function Thread() {
     root.querySelectorAll<SVGGElement>('[data-at]').forEach((m) => {
       m.toggleAttribute('data-on', !live || Number(m.dataset.at) < tip);
     });
+
+    // The climber: Gemini lets itself down the thread as the page scrolls, a
+    // little behind the reader, and climbs back up when the reader goes back.
+    const climber = root.querySelector<SVGGElement>('[data-climber]');
+    const main = tables.current[0];
+    if (climber && main && g) {
+      const top = g.top + 70;
+      const bottom = g.end[1] - 70;
+      const max = document.documentElement.scrollHeight - innerHeight;
+      // Stays in view: from a quarter of the way down the screen at the top of
+      // the page to three quarters by the end, so it seems to make its way down.
+      const p = clamp(scrollY / Math.max(1, max), 0, 1);
+      const target = live ? clamp(scrollY + innerHeight * (0.24 + 0.5 * p), top, bottom) : top;
+      if (climbY.current === null || !live) climbY.current = target;
+      else climbY.current += (target - climbY.current) * 0.11;
+      // Never lag far enough to leave the screen.
+      climbY.current = clamp(climbY.current, scrollY + 96, scrollY + innerHeight * 0.8);
+      if (!live) climbY.current = target;
+      const y = climbY.current;
+      const len = drawnAt(main, y);
+      const a = main.el.getPointAtLength(len);
+      const b = main.el.getPointAtLength(Math.min(main.total, len + 6));
+      const tilt = clamp((-Math.atan2(b.x - a.x, b.y - a.y) * 180) / Math.PI, -12, 12);
+      climber.setAttribute('transform', `translate(${a.x.toFixed(1)} ${a.y.toFixed(1)}) rotate(${tilt.toFixed(1)})`);
+      climber.toggleAttribute('data-on', !live || y < tip - 20);
+      const moving = live && Math.abs(target - y) > 0.6;
+      const toy = climber.querySelector<SVGGElement>('[data-who]');
+      if (toy) toy.dataset.pose = moving ? 'climb' : 'hang';
+      if (moving && !raf.current) raf.current = requestAnimationFrame(update);
+    }
   }, [g]);
 
   const schedule = useCallback(() => {
@@ -310,6 +343,8 @@ export function Thread() {
       window.removeEventListener('scroll', schedule);
       off();
       cancelAnimationFrame(raf.current);
+      // Clear the handle too, or the next schedule() would think a frame is pending.
+      raf.current = 0;
     };
   }, [schedule]);
 
@@ -358,6 +393,13 @@ export function Thread() {
           <circle cx={g.node[0]} cy={g.node[1]} r={3} />
         </g>
       )}
+
+      <g className={`${crew.scene} ${styles.climber}`} data-climber="">
+        <CeramicDefs id="thread-climber" />
+        <g transform="scale(0.82)">
+          <Toy who="gemini" id="thread-climber" x={0} y={40} face="l" pose="hang" />
+        </g>
+      </g>
 
       <g className={styles.end} data-at={Math.round(g.end[1])}>
         <circle cx={g.end[0]} cy={g.end[1]} r={4} fill="url(#thread-point)" />

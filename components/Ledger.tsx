@@ -1,5 +1,6 @@
 import { chapterNo } from '@/content/site';
 import { education, experience } from '@/content/profile';
+import { ExperienceBuilder } from './crew/Scenes';
 import { Lines } from './Lines';
 import styles from './Ledger.module.css';
 
@@ -14,7 +15,12 @@ export function Ledger() {
           as="h2"
           id="ledger-title"
           className={`display ${styles.title}`}
-          lines={['Experience.']}
+          lines={[
+            <>
+              Experience<span className={styles.stop}>.</span>
+              <ExperienceBuilder />
+            </>,
+          ]}
         />
         <p className={styles.note} data-reveal>
           <span className={styles.noteLead}>Where I’ve worked, and what I’ve built.</span> A progression through

@@ -20,6 +20,10 @@
   letter-spacing: -0.035em;
 }
 
+.stop {
+  display: inline-block;
+}
+
 .note {
   grid-column: 1 / 4;
   grid-row: 2;

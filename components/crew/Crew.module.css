@@ -371,3 +371,100 @@
   -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
   mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
 }
+
+/* --- The builder on "Experience." --------------------------------------- */
+
+.handle {
+  fill: #9c7d5d;
+}
+
+.hammerHead {
+  fill: #8a8378;
+}
+
+/* Hammering: the tool held up over the work, the other arm braced. */
+.toy[data-pose='hammer'] .armA {
+  rotate: -112deg;
+}
+.toy[data-pose='hammer'] .armB {
+  rotate: -28deg;
+}
+.toy[data-pose='hammer'] .bob {
+  rotate: -4deg;
+}
+
+.builder {
+  display: inline-block;
+  width: 0.48em;
+  height: 0.48em;
+  margin-left: -0.16em;
+  vertical-align: baseline;
+  overflow: visible;
+}
+
+.dust line {
+  stroke: var(--fg-muted);
+  stroke-width: 0.9;
+  stroke-linecap: round;
+}
+
+.dust {
+  opacity: 0;
+}
+
+/* --- Hanging on, and climbing, the thread -------------------------------- */
+
+.toy[data-pose='hang'] .armA,
+.toy[data-pose='climb'] .armA {
+  rotate: 166deg;
+}
+.toy[data-pose='hang'] .armB,
+.toy[data-pose='climb'] .armB {
+  rotate: -166deg;
+}
+.toy[data-pose='hang'] .legA,
+.toy[data-pose='climb'] .legA {
+  rotate: 16deg;
+}
+.toy[data-pose='hang'] .legB,
+.toy[data-pose='climb'] .legB {
+  rotate: -10deg;
+}
+
+/* Hand over hand while moving. */
+:global(html.motion) .toy[data-pose='climb'] .armA {
+  animation: reachA 0.5s ease-in-out infinite alternate;
+}
+:global(html.motion) .toy[data-pose='climb'] .armB {
+  animation: reachB 0.5s ease-in-out infinite alternate;
+}
+:global(html.motion) .toy[data-pose='climb'] .legA {
+  animation: kickA 0.5s ease-in-out infinite alternate;
+}
+
+@keyframes reachA {
+  from {
+    rotate: 150deg;
+  }
+  to {
+    rotate: 178deg;
+  }
+}
+
+@keyframes reachB {
+  from {
+    rotate: -178deg;
+  }
+  to {
+    rotate: -150deg;
+  }
+}
+
+@keyframes kickA {
+  from {
+    rotate: 4deg;
+  }
+  to {
+    rotate: 26deg;
+  }
+}

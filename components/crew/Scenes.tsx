@@ -300,3 +300,74 @@ export function FinaleScene({ className }: { className?: string }) {
     </figure>
   );
 }
+
+/* ==========================================================================
+   Experience: Claude stands on the heading's baseline and hammers the full
+   stop home, like a rivet. A few short bursts when the heading arrives, then
+   the hammer rests, held over the work: still under construction.
+   Sized in em, so it scales with the heading.
+   ========================================================================== */
+
+export function ExperienceBuilder() {
+  const ref = useRef<SVGSVGElement>(null);
+
+  useScene(ref, {
+    threshold: 0.9,
+    delay: 1100,
+    prepare: () => {},
+    finish: (root) => pose($(root, '[data-actor="a"]'), 'hammer', { face: 'l', look: null }),
+    play: async (root, s) => {
+      const a = $(root, '[data-actor="a"]');
+      const arm = a?.querySelector(`.${styles.armA}`);
+      const dust = $(root, '[data-dust]');
+      const stop = root.previousElementSibling as HTMLElement | null;
+      if (!a || !arm) return;
+
+      const strike = async () => {
+        arm.animate(
+          [
+            { rotate: '-112deg', easing: 'cubic-bezier(0.22, 1, 0.36, 1)' },
+            { rotate: '-168deg', offset: 0.42, easing: 'cubic-bezier(0.55, 0, 0.9, 0.45)' },
+            { rotate: '-4deg', offset: 0.7 },
+            { rotate: '-4deg', offset: 0.8, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' },
+            { rotate: '-112deg' },
+          ],
+          { duration: 720 },
+        );
+        await s.wait(500);
+        // The blow lands: a puff of dust, and the full stop gives a little.
+        dust?.animate(
+          [
+            { opacity: 0, scale: '0.5' },
+            { opacity: 0.9, scale: '1', offset: 0.25 },
+            { opacity: 0, scale: '1.35' },
+          ],
+          { duration: 420, easing: 'ease-out' },
+        );
+        stop?.animate([{ translate: '0 0' }, { translate: '0 0.012em' }, { translate: '0 0' }], { duration: 170 });
+        await s.wait(220);
+      };
+
+      for (let burst = 0; burst < 3; burst++) {
+        pose(a, 'hammer', { look: null });
+        for (let k = 0; k < 3; k++) await strike();
+        // Step back, look the work over.
+        pose(a, 'hammer', { look: 'up' });
+        await s.wait(burst < 2 ? 1100 : 600);
+      }
+      pose(a, 'hammer', { look: null });
+    },
+  });
+
+  return (
+    <svg ref={ref} viewBox="-20 -60 60 60" className={`${styles.scene} ${styles.builder}`} aria-hidden="true">
+      <CeramicDefs id="crew-build" />
+      <g data-dust="" className={styles.dust} style={{ transformOrigin: '-13px -17px', transformBox: 'view-box' }}>
+        <line x1={-13} y1={-20} x2={-13} y2={-25} />
+        <line x1={-17} y1={-19} x2={-21} y2={-23} />
+        <line x1={-9} y1={-19} x2={-5} y2={-22.5} />
+      </g>
+      <Toy who="claude" id="crew-build" x={1} y={0} face="l" pose="hammer" tool="hammer" actor="a" />
+    </svg>
+  );
+}

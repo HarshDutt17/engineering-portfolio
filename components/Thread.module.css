@@ -108,3 +108,13 @@
     transform: scale(1.4);
   }
 }
+
+/* The climber, hanging on the thread. */
+.climber {
+  opacity: 0;
+  transition: opacity var(--dur-3) var(--ease-out);
+}
+
+.climber[data-on] {
+  opacity: 1;
+}
