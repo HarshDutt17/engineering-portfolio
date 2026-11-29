@@ -88,7 +88,7 @@ export function Nav() {
       data-scrolled={scrolled ? '' : undefined}
     >
       <nav className={`wrap ${styles.inner}`} aria-label="Primary">
-        <a href="#top" className={styles.brand}>
+        <a href="/" className={styles.brand}>
           <span className={styles.mark}>H</span>
           <span className={styles.brandName}>{site.name}</span>
         </a>
@@ -98,7 +98,7 @@ export function Nav() {
             <ul className={styles.links}>
               {navLinks.map((l) => (
                 <li key={l.id}>
-                  <a href={`#${l.id}`} onClick={() => setOpen(false)}>
+                  <a href={`/#${l.id}`} onClick={() => setOpen(false)}>
                     {l.label}
                   </a>
                 </li>

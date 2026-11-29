@@ -9,7 +9,8 @@ export type Role = {
   startISO: string;
   endISO?: string;
   scope: string;
-  points: string[];
+  /** Short, scannable contributions. `href` links to the fuller story (case study or chapter). */
+  points: { text: string; href?: string }[];
 };
 
 export type Employer = {
@@ -32,9 +33,17 @@ export const experience: Employer[] = [
         startISO: '2026-07',
         scope: 'Vendor integrations, credential security and market-data ingestion. Mentors engineers and leads cross-team designs.',
         points: [
-          'Designed and delivered the integration of vendor credentials with a central secrets platform: immutable versions, envelope encryption, connection-test-gated activation and one-step rollback. Rolled out in phases across 88 production namespaces and 13 credential groups with no credential-fetch errors.',
-          'Contributed to an asynchronous market-data ingestion framework: vendor polling and retry configuration, schedule validation, metrics and alerting, and the production release. Concurrent task execution cut data-loading time by 65% in the measured workload.',
-          'Mentored 2 junior engineers through onboarding, production debugging and design reviews. Led technical design of cross-team platform initiatives from design to rollout.',
+          {
+            text: 'Designed and engineered a centralized vendor credential management platform with envelope encryption, connection-test-gated activation and version rollback. Rolled out 13 credential groups across 62 production namespaces and 100+ vendor accounts with zero fetch errors.',
+            href: '/work/vendor-credential-platform',
+          },
+          {
+            text: 'Architected an asynchronous, event-driven market data ingestion pipeline in Java and Spring Boot across 6+ vendor feeds, processing 5M+ daily securities and corporate actions. Replaced synchronous polling with Kafka queues, reducing ingestion latency to sub-second, cutting batch recovery to under 5 minutes, and decreasing data tickets by 80%.',
+            href: '/work/asynchronous-ingestion',
+          },
+          {
+            text: 'Mentored 2 junior engineers through onboarding, production debugging and design reviews, and led the technical design of cross-team platform initiatives.',
+          },
         ],
       },
       {
@@ -45,10 +54,21 @@ export const experience: Employer[] = [
         endISO: '2026-07',
         scope: 'Job scheduling, LLM-assisted operations and production reliability.',
         points: [
-          'Built migration tooling, presets, validation and role-based permissions for a multi-tenant job scheduling platform. Migrated 2,200+ legacy jobs with zero downtime; BAU tickets from existing clients fell 42% year on year.',
-          'Built an LLM-assisted workflow with Claude and MCP that prepares routine changes for engineer review and gathers evidence for investigations. Adopted by 7 teams, returning 15+ hours a week per team.',
-          'Helped respond to and resolve 150+ P0/P1 incidents with mean time to recovery under 30 minutes, pairing each recovery with a preventative fix.',
-          'Migrated legacy feeds to Bloomberg Data License Plus with feature-flagged traffic shifting and client-level rollback, with zero production downtime.',
+          {
+            text: 'Designed and built a distributed, multi-tenant job orchestration platform with dynamic scheduling. Migrated 2,200+ production workflows with zero downtime, enabling clients to manage jobs independently and reducing engineering support tickets by 38%.',
+            href: '/work/job-scheduling',
+          },
+          {
+            text: 'Built an LLM-assisted operations workflow with Claude and MCP that prepares routine changes for review and triages investigations. Adopted by 7 teams.',
+            href: '/work/llm-assisted-operations',
+          },
+          {
+            text: 'Incident response and production reliability: recovering fast, then making the fix permanent.',
+            href: '/#on-call',
+          },
+          {
+            text: 'Migrated legacy feed pipelines to Bloomberg Data License Plus with feature-flagged traffic shifting and client-level rollback, with zero production downtime.',
+          },
         ],
       },
     ],
@@ -65,7 +85,7 @@ export const experience: Employer[] = [
         endISO: '2024-04',
         scope: 'Applied machine learning for a US SBA loan origination system.',
         points: [
-          'Engineered an automated document classification pipeline (YOLO + SVM) with scalable inference endpoints on AWS SageMaker, eliminating 1,250+ hours a year of manual document processing.',
+          { text: 'Engineered an automated document classification pipeline (YOLO + SVM) with scalable inference endpoints on AWS SageMaker, eliminating 1,250+ hours a year of manual document processing.' },
         ],
       },
     ],
@@ -83,8 +103,8 @@ export const experience: Employer[] = [
         endISO: '2023-07',
         scope: 'Caching and database performance for a high-throughput financial rules engine.',
         points: [
-          'Built a distributed look-aside cache on Hazelcast with partitioned cluster lookups, cutting API latency by 64% (200 ms to under 90 ms) at 160+ TPS peak load.',
-          'Eliminated N+1 query amplification and introduced transactional batching, reducing peak PostgreSQL CPU by 21% without scaling out.',
+          { text: 'Built a distributed look-aside cache on Hazelcast with partitioned cluster lookups, cutting API latency by 64% (200 ms to under 90 ms) at 160+ TPS peak load.' },
+          { text: 'Eliminated N+1 query amplification and introduced transactional batching, reducing peak PostgreSQL CPU by 21% without scaling out.' },
         ],
       },
     ],
@@ -103,8 +123,8 @@ export const reliability = {
   lede: 'Reliability is the part of the job nobody sees until it fails. Over three years I’ve helped respond to and resolve more than 150 P0 and P1 incidents. I treat each one as two jobs: recover now, then change the system so it can’t fail the same way again.',
   figures: [
     { value: '150+', label: 'P0/P1 incidents over three years' },
-    { value: '< 30 min', label: 'mean time to recovery' },
-    { value: '56', label: 'service-disruption restorations in 2026, out of 123 service tickets' },
+    { value: '< 30 min', label: 'MTTR' },
+    { value: '−35%', label: 'recurring incidents' },
   ],
   incidents: [
     {
@@ -139,14 +159,12 @@ export const reliability = {
     'Retry policies with backoff, and monitoring on vendor interactions',
     'Monitoring defined as code and back-tested against historical data',
   ],
-  migration:
-    'The same discipline shaped the move from legacy feed pipelines to Bloomberg Data License Plus: feature-flagged traffic shifting, rollback for each client, and zero production downtime across every tenant.',
 };
 
 export const about = {
   lede: 'I’m a software engineer at Arcesium, a D.E. Shaw Group spin-off. I work on the market and reference data systems that investment managers rely on: vendor integrations, credentials, ingestion, and the scheduling that keeps recurring data workflows running.',
   body: [
-    'I try to understand how a system can fail before deciding how it should work in the happy path. That usually means validation at the boundary, rollouts that can be reversed, and retries and recovery that are safe to run. When an operational workflow keeps repeating, I look for ways to automate the routine path and give people enough self-service control that they don’t need an engineer for every change.',
+    'In practice that means validation at the boundary, rollouts that can be reversed, and retries and recovery that are safe to run. When an operational workflow keeps repeating, I look for ways to automate the routine path and give people enough self-service control that they don’t need an engineer for every change.',
     'I like to own a problem through production: understand the operational pain, make the change, watch how it behaves under real conditions, and close the loop with the safeguards or tooling that stop it coming back.',
     'Before Arcesium I studied computer science at Punjab Engineering College, and spent a good share of it on competitive programming¹ and hackathons².',
   ],
@@ -160,6 +178,7 @@ export const about = {
 
 // Off the Clock: interests confirmed by Harsh. Photographs live in content/photos.ts.
 export const offTheClock = {
+  updated: '2026-11-29',
   intro: 'Mountains, beaches and scenic islands whenever I can get to them. Music, the gym and running the rest of the time.',
   items: [
     { word: 'Mountains', meta: 'Hiking', align: 'start' },

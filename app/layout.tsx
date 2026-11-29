@@ -3,6 +3,7 @@ import { Instrument_Sans, JetBrains_Mono, Newsreader } from 'next/font/google';
 import { site } from '@/content/site';
 import { MotionController } from '@/components/MotionController';
 import { Nav } from '@/components/Nav';
+import { isIndexable } from '@/lib/seo';
 import './globals.css';
 
 const newsreader = Newsreader({
@@ -26,29 +27,52 @@ const jetbrains = JetBrains_Mono({
   display: 'swap',
 });
 
+const googleVerification = process.env.GOOGLE_SITE_VERIFICATION;
+const bingVerification = process.env.BING_SITE_VERIFICATION;
+
+// Site-wide defaults. Pages override title, description, canonical and Open Graph.
+// Open Graph / Twitter images come from the opengraph-image / twitter-image files.
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: {
-    default: `${site.name}, Software Engineer`,
-    template: `%s · ${site.name}`,
+    default: site.title,
+    template: `%s | ${site.name}`,
   },
   description: site.description,
-  authors: [{ name: site.name }],
+  applicationName: site.name,
+  authors: [{ name: site.name, url: site.url }],
+  creator: site.name,
   alternates: { canonical: '/' },
   openGraph: {
     type: 'profile',
-    title: `${site.name}, Software Engineer`,
+    url: '/',
+    title: site.title,
     description: site.description,
     siteName: site.name,
     locale: 'en_IN',
-    images: [{ url: '/og.jpg', width: 1200, height: 630, alt: site.name }],
+    firstName: 'Harsh',
+    lastName: 'Dutt',
   },
   twitter: {
     card: 'summary_large_image',
-    title: `${site.name}, Software Engineer`,
+    title: site.title,
     description: site.description,
-    images: ['/og.jpg'],
   },
+  robots: isIndexable
+    ? {
+        index: true,
+        follow: true,
+        googleBot: { index: true, follow: true, 'max-image-preview': 'large', 'max-snippet': -1 },
+      }
+    : { index: false, follow: false },
+  ...(googleVerification || bingVerification
+    ? {
+        verification: {
+          ...(googleVerification ? { google: googleVerification } : {}),
+          ...(bingVerification ? { other: { 'msvalidate.01': bingVerification } } : {}),
+        },
+      }
+    : {}),
 };
 
 export const viewport: Viewport = {
@@ -69,18 +93,6 @@ var off=localStorage.getItem('motion')==='off'||matchMedia('(prefers-reduced-mot
 if(off){d.dataset.motion='off'}else{d.classList.add('motion')}
 if(sessionStorage.getItem('seen')){d.classList.add('seen')}else{sessionStorage.setItem('seen','1')}}catch(e){}})();`;
 
-const personJsonLd = {
-  '@context': 'https://schema.org',
-  '@type': 'Person',
-  name: site.name,
-  jobTitle: site.role,
-  worksFor: { '@type': 'Organization', name: site.company },
-  url: site.url,
-  sameAs: ['https://www.linkedin.com/in/harshdutt17/', 'https://github.com/HarshDutt17'],
-  alumniOf: 'Punjab Engineering College',
-  address: { '@type': 'PostalAddress', addressLocality: 'Gurugram', addressCountry: 'IN' },
-};
-
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html
@@ -90,10 +102,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: boot }} />
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
-        />
       </head>
       <body>
         <a className="skip" href="#main">

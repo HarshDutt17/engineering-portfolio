@@ -1,4 +1,3 @@
-import { chapterNo } from '@/content/site';
 import Image from 'next/image';
 import { plates } from '@/content/photos';
 import { offTheClock } from '@/content/profile';
@@ -6,15 +5,16 @@ import { Lines } from './Lines';
 import { Rich } from './Rich';
 import styles from './OffTheClock.module.css';
 
+/** The personal page (/off-the-clock): interests and photographs, kept off the homepage. */
 export function OffTheClock() {
   return (
-    <section id="off-the-clock" className={styles.section} aria-labelledby="otc-title">
+    <section className={styles.section} aria-labelledby="otc-title">
       <div className="wrap grid">
         <p className={`label ${styles.chapter}`} data-reveal>
-          <span className="num">{chapterNo('off-the-clock')}</span> Off the Clock
+          Off the Clock
         </p>
         <Lines
-          as="h2"
+          as="h1"
           id="otc-title"
           className={`display ${styles.title}`}
           lines={[
@@ -41,8 +41,8 @@ export function OffTheClock() {
           ))}
         </ul>
 
-        {/* Photos stay folded away until asked for; the full-size images only load once opened. */}
-        <details className={styles.album} data-reveal>
+        {/* Open on this page, but still foldable. */}
+        <details className={styles.album} data-reveal open>
           <summary className={styles.albumBar}>
             <span className={styles.albumTitle}>
               <span className="display">Photographs</span>

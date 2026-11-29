@@ -14,15 +14,11 @@ export function Ledger() {
           as="h2"
           id="ledger-title"
           className={`display ${styles.title}`}
-          lines={[
-            'Experience,',
-            <>
-              <em>most recent</em> first.
-            </>,
-          ]}
+          lines={['Experience.']}
         />
         <p className={styles.note} data-reveal>
-          Four roles since 2023, three of them at Arcesium. Open any entry for the detail, or read the longer stories in Selected Work.
+          <span className={styles.noteLead}>Where I’ve worked, and what I’ve built.</span> A progression through
+          backend engineering, platform development, and increasingly complex engineering challenges.
         </p>
 
         <div className={styles.table}>
@@ -40,7 +36,7 @@ export function Ledger() {
                 {emp.note && <span className={styles.companyNote}>{emp.note}</span>}
               </h3>
               {emp.roles.map((r, ri) => (
-                <details key={r.title + r.start} className={styles.entry} open={ei === 0 && ri === 0}>
+                <details key={r.title + r.start} className={styles.entry} open>
                   <summary className={styles.summary}>
                     <span className={`num ${styles.period}`}>
                       <time dateTime={r.startISO}>{r.start}</time>
@@ -56,7 +52,18 @@ export function Ledger() {
                   <div className={styles.pointsRow}>
                     <ul className={styles.points}>
                       {r.points.map((p) => (
-                        <li key={p}>{p}</li>
+                        <li key={p.text}>
+                          {p.text}
+                          {p.href && (
+                            <>
+                              {' '}
+                              <a href={p.href} className={styles.pointLink}>
+                                {p.href.startsWith('/work/') ? 'Case study' : 'On call'}
+                                <span aria-hidden="true"> →</span>
+                              </a>
+                            </>
+                          )}
+                        </li>
                       ))}
                     </ul>
                   </div>
@@ -71,7 +78,7 @@ export function Ledger() {
             </h3>
             <div className={`${styles.summary} ${styles.static}`}>
               <span className={`num ${styles.period}`}>
-                Graduated <time dateTime="2024-05">{education.end}</time>
+                <time dateTime="2024-05">{education.end}</time>
               </span>
               <span className={styles.role}>{education.degree}</span>
               <span className={styles.scope}>

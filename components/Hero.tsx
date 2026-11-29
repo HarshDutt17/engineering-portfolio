@@ -1,6 +1,6 @@
 import Image from 'next/image';
 import { chapters, site } from '@/content/site';
-import portrait from '@/public/images/harsh-portrait.jpg';
+import portrait from '@/public/images/harsh-dutt-portrait.jpg';
 import { LocalClock } from './LocalClock';
 import styles from './Hero.module.css';
 
@@ -12,7 +12,7 @@ export function Hero() {
           {site.role}, <span className={styles.metaStrong}>{site.company}</span>
         </p>
         <p className={styles.metaMid}>
-          {site.location} <span aria-hidden="true">·</span> {site.coordinates}
+          {site.location}
         </p>
         <p className={styles.metaClock}>
           <span className={styles.dot} aria-hidden="true" />
@@ -38,8 +38,9 @@ export function Hero() {
           <div className={styles.frame}>
             <Image
               src={portrait}
-              alt="Harsh Dutt on a terrace in Mehrauli, Delhi, at night"
-              priority
+              alt="Portrait of Harsh Dutt on a terrace in Mehrauli, Delhi, at night"
+              loading="eager"
+              fetchPriority="high"
               placeholder="blur"
               sizes="(max-width: 760px) 70vw, (max-width: 1100px) 38vw, 420px"
               className={styles.photo}
@@ -52,15 +53,7 @@ export function Hero() {
 
         <div className={styles.copy} data-intro style={{ ['--d' as string]: 650 }}>
           <p className={`display ${styles.statement}`}>
-            I build the <em>quiet</em> infrastructure markets run on.
-          </p>
-          <p className={styles.sub}>
-            Backend and distributed systems at {site.company}: asynchronous data pipelines,
-            multi-tenant platforms, and the tooling that keeps them reliable when nobody is watching.
-          </p>
-          <p className={styles.available}>
-            <span className={styles.dot} aria-hidden="true" />
-            {site.availability}
+            Making complex systems work, <em>seamlessly.</em>
           </p>
         </div>
       </div>

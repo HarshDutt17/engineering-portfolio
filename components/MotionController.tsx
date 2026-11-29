@@ -1,5 +1,6 @@
 'use client';
 
+import { usePathname } from 'next/navigation';
 import { useEffect } from 'react';
 
 /**
@@ -9,6 +10,8 @@ import { useEffect } from 'react';
  *    middle of the viewport, so the background shifts like a film cut, not a slide.
  */
 export function MotionController() {
+  const pathname = usePathname();
+
   useEffect(() => {
     const root = document.documentElement;
 
@@ -41,8 +44,9 @@ export function MotionController() {
     return () => {
       reveal.disconnect();
       tone.disconnect();
+      delete root.dataset.tone;
     };
-  }, []);
+  }, [pathname]);
 
   return null;
 }

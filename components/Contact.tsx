@@ -67,7 +67,13 @@ export function Contact() {
 
         <footer className={styles.footer}>
           <p>© {year} {site.name}</p>
-          <p className={styles.footMid}>Set in Newsreader &amp; Instrument Sans</p>
+          <p className={styles.footMid}>
+            <a href="/off-the-clock" className="link-line">
+              Off the clock
+            </a>
+            <span aria-hidden="true"> · </span>
+            Set in Newsreader &amp; Instrument Sans
+          </p>
           <p className={styles.footRight}>
             Gurugram <LocalClock />
             <a href="#top" className="link-line">

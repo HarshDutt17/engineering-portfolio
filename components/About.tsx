@@ -40,6 +40,15 @@ export function About() {
             <p className="label">Working set</p>
             <p className={styles.set}>{about.workingSet}</p>
           </div>
+          <div data-reveal>
+            <p className="label">Off the clock</p>
+            <p className={styles.set}>
+              Mountains, beaches, islands, music, running and the gym.{' '}
+              <a href="/off-the-clock" className="link-line">
+                Photographs and the rest
+              </a>
+            </p>
+          </div>
           <ol className={styles.notes} data-reveal style={{ ['--i' as string]: 1 }}>
             {about.notes.map((n, i) => (
               <li key={i}>

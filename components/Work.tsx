@@ -53,7 +53,7 @@ export function Work() {
                 <span className={`num ${styles.rowNo}`}>{cs.no}</span>
                 <span className={styles.rowTitle}>{cs.short}</span>
                 <span className={styles.rowKicker}>{cs.kicker}</span>
-                <span className={`num ${styles.rowPeriod}`}>{cs.period.split(',')[0]}</span>
+                <span className={`num ${styles.rowPeriod}`}>{cs.period.split(' · ')[0]}</span>
                 <span className={styles.preview}>
                   <Schematic cs={cs} />
                 </span>

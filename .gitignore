@@ -5,6 +5,7 @@ next-env.d.ts
 *.tsbuildinfo
 .env*.local
 .vercel
+
 assets/
 
 # Working notes (mention internal names; keep out of the public repo)

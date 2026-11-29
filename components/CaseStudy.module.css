@@ -112,6 +112,12 @@
 
 .diagram {
   grid-column: 1 / -1;
+  display: grid;
+  gap: 1.5rem;
+}
+
+.brief[data-count='2'] {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 
 .decisions {
@@ -144,7 +150,7 @@
   color: var(--accent);
 }
 
-.decisions h4 {
+.decisionTitle {
   font-family: var(--font-display);
   font-size: var(--step-2);
   font-weight: 380;
@@ -243,6 +249,62 @@
   gap: 1rem;
   align-items: baseline;
   font-size: var(--step--1);
+}
+
+.titleLink {
+  background: linear-gradient(currentColor, currentColor) 0 100% / 0% 1px no-repeat;
+  transition: background-size var(--dur-2) var(--ease-out);
+}
+
+@media (hover: hover) {
+  .titleLink:hover {
+    background-size: 100% 1px;
+  }
+}
+
+.more {
+  grid-column: 3 / -1;
+}
+
+.more a {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: baseline;
+  gap: var(--col-gap);
+  padding: 1.25rem 0;
+  border-top: 1px solid var(--fg);
+  border-bottom: 1px solid var(--rule);
+}
+
+.moreText {
+  font-family: var(--font-display);
+  font-size: var(--step-1);
+  line-height: 1.15;
+  letter-spacing: -0.015em;
+}
+
+.moreText em {
+  font-weight: 300;
+}
+
+.moreArrow {
+  font-size: var(--step-1);
+  color: var(--accent);
+  transition: transform var(--dur-2) var(--ease-out);
+}
+
+@media (hover: hover) {
+  .more a:hover .moreArrow {
+    transform: translateX(0.5rem);
+  }
+}
+
+.case[data-layout='right'] .more {
+  grid-column: 1 / 11;
+}
+
+.case[data-layout='centre'] .more {
+  grid-column: 2 / 12;
 }
 
 .pending {
@@ -432,7 +494,16 @@
   .case[data-layout] .approach,
   .case[data-layout] .decisions,
   .case[data-layout] .pending,
-  .case[data-layout] .hardest {
+  .case[data-layout] .hardest,
+  .case[data-layout] .more {
+    grid-column: 1 / -1;
+  }
+
+  .more a {
+    grid-template-columns: 1fr auto;
+  }
+
+  .more .label {
     grid-column: 1 / -1;
   }
 

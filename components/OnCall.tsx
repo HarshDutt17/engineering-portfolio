@@ -1,7 +1,7 @@
 import { chapterNo } from '@/content/site';
 import Image from 'next/image';
 import { reliability } from '@/content/profile';
-import minar from '@/public/images/minar-night.jpg';
+import minar from '@/public/images/qutub-minar-night.jpg';
 import { Lines } from './Lines';
 import { Rich } from './Rich';
 import styles from './OnCall.module.css';
@@ -99,9 +99,6 @@ export function OnCall() {
           </ul>
         </div>
 
-        <p className={`display ${styles.migration}`} data-reveal>
-          {reliability.migration}
-        </p>
       </div>
     </section>
   );

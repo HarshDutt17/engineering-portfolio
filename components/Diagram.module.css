@@ -1,10 +1,25 @@
 .figure {
   position: relative;
+  display: grid;
+  gap: 1.25rem;
+}
+
+/* On narrow screens the diagram keeps a readable scale and scrolls sideways
+   inside its own frame; the page itself never scrolls horizontally. */
+.scroller {
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scrollbar-width: thin;
+}
+
+.scroller:focus-visible {
+  outline-offset: 2px;
 }
 
 .canvas {
+  min-width: 760px;
   background: var(--surface);
-  padding: clamp(1.5rem, 3.5vw, 3.25rem) clamp(1.25rem, 3vw, 3rem);
+  padding: clamp(1.25rem, 3vw, 2.75rem) clamp(1rem, 2.5vw, 2.5rem);
   /* faint engineering grid, drawn not imported */
   background-image:
     linear-gradient(to right, color-mix(in srgb, var(--fg) 5%, transparent) 1px, transparent 1px),
@@ -19,6 +34,28 @@
   overflow: visible;
 }
 
+/* --- Boundaries --------------------------------------------------------- */
+
+.group rect {
+  fill: color-mix(in srgb, var(--bg) 35%, transparent);
+  stroke: var(--fg-muted);
+  stroke-width: 1;
+  stroke-dasharray: 1 4;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+}
+
+.group text {
+  font-family: var(--font-body);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  fill: var(--fg-muted);
+}
+
+/* --- Nodes -------------------------------------------------------------- */
+
 .node rect {
   fill: var(--bg);
   stroke: var(--fg);
@@ -31,8 +68,14 @@
   stroke: none;
 }
 
-.accent rect:first-child {
+.accent rect:first-of-type {
   stroke: var(--accent);
+}
+
+.external rect {
+  fill: transparent;
+  stroke: var(--fg);
+  stroke-dasharray: 5 4;
 }
 
 .muted rect {
@@ -60,43 +103,102 @@
   letter-spacing: 0.01em;
 }
 
-.edge path,
-.edgeMuted path {
+/* --- Edges -------------------------------------------------------------- */
+
+.edge path {
   fill: none;
-  stroke: var(--fg);
-  stroke-width: 1;
+  stroke-width: 1.15;
   vector-effect: non-scaling-stroke;
 }
 
-.edgeMuted path {
+.edge_data path {
+  stroke: var(--fg);
+}
+
+.edge_dependency path {
   stroke: var(--fg-muted);
-  stroke-dasharray: 3 5;
+  stroke-dasharray: 4 4;
+}
+
+.edge_recovery path {
+  stroke: var(--accent);
+  stroke-dasharray: 6 4;
 }
 
 .arrow {
   fill: none;
-  stroke: var(--fg);
   stroke-width: 1.4;
+}
+
+.arrow_data {
+  stroke: var(--fg);
+}
+
+.arrow_dependency {
+  stroke: var(--fg-muted);
+}
+
+.arrow_recovery {
+  stroke: var(--accent);
 }
 
 .edgeLabel {
   font-family: var(--font-mono);
   font-size: 11px;
-  fill: var(--olive-text);
   letter-spacing: 0.04em;
   text-transform: uppercase;
+  fill: var(--olive-text);
+  paint-order: stroke;
+  stroke: var(--surface);
+  stroke-width: 4px;
+  stroke-linejoin: round;
 }
 
+.edge_recovery .edgeLabel {
+  fill: var(--accent);
+}
+
+/* --- Legend, steps, caption -------------------------------------------- */
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem 1.75rem;
+  font-size: var(--step--1);
+  color: var(--fg-muted);
+}
+
+.legend li {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.legend .edge path {
+  stroke-width: 1.3;
+}
+
+.swatchExternal,
+.swatchGroup {
+  display: inline-block;
+  width: 1.4rem;
+  height: 0.85rem;
+}
+
+.swatchExternal {
+  border: 1px dashed var(--fg);
+}
+
+.swatchGroup {
+  border: 1px dotted var(--fg-muted);
+  border-radius: 2px;
+}
+
+/* The diagram's reading, in words: always visible, and what screen readers announce. */
 .steps {
-  /* The diagram's text equivalent: visible on small screens, read by screen readers everywhere. */
-  position: absolute;
-  left: 0;
-  top: 0;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip: rect(0 0 0 0);
-  white-space: nowrap;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: var(--col-gap);
 }
 
 .steps li {
@@ -105,35 +207,40 @@
   gap: 0.5rem;
   padding: 0.85rem 0;
   border-top: 1px solid var(--rule);
+  font-size: var(--step--1);
+  line-height: 1.6;
 }
 
 .stepNo {
   font-family: var(--font-mono);
   font-size: 0.72rem;
   color: var(--accent);
-  padding-top: 0.2rem;
+  padding-top: 0.15rem;
 }
 
 .caption {
-  margin-top: 0.85rem;
+  display: grid;
+  gap: 0.25rem;
   font-family: var(--font-mono);
   font-size: 0.72rem;
   letter-spacing: 0.02em;
   color: var(--fg-muted);
 }
 
-@media (max-width: 900px) {
-  .canvas {
-    display: none;
+.illustrative {
+  font-family: var(--font-body);
+  font-style: italic;
+  font-size: var(--step--1);
+  letter-spacing: 0;
+}
+
+@media (max-width: 760px) {
+  .steps {
+    grid-template-columns: minmax(0, 1fr);
   }
 
-  .steps {
-    position: static;
-    width: auto;
-    height: auto;
-    overflow: visible;
-    clip: auto;
-    white-space: normal;
-    border-bottom: 1px solid var(--rule);
+  /* Hint that the frame scrolls sideways. */
+  .scroller {
+    mask-image: linear-gradient(to right, #000 85%, transparent);
   }
 }

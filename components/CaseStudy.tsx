@@ -1,15 +1,65 @@
 import type { CaseStudy as CaseStudyData } from '@/content/work';
+import { workPath } from '@/lib/seo';
 import { Diagram } from './Diagram';
 import { Rich } from './Rich';
 import styles from './CaseStudy.module.css';
 
 const showPending = process.env.NODE_ENV !== 'production';
 
-export function CaseStudy({ cs }: { cs: CaseStudyData }) {
+type Props = {
+  cs: CaseStudyData;
+  /**
+   * summary: the homepage version (overview, diagram, outcome, link to the full page).
+   * full: the case-study page, with the approach, decisions and hardest problem.
+   */
+  variant?: 'summary' | 'full';
+};
+
+export function CaseStudy({ cs, variant = 'summary' }: Props) {
+  const full = variant === 'full';
   const titleId = `${cs.id}-title`;
+  // Heading levels: on the homepage the title sits under the "Selected Work" h2;
+  // on its own page the title is the h1 and each part is an h2.
+  const Title = full ? 'h1' : 'h3';
+  const Part = full ? 'h2' : 'h4';
+  const Item = full ? 'h3' : 'h5';
+  const href = workPath(cs.id);
+
+  // Results lead on the homepage; on the case-study page they close the story.
+  const outcomes = (
+    <section className={styles.outcomes} aria-labelledby={`${cs.id}-outcome`}>
+      <Part id={`${cs.id}-outcome`} className="label" data-reveal>
+        Outcome
+      </Part>
+      <dl>
+        {cs.outcomes.map((o, i) => (
+          <div key={o.label} data-reveal style={{ ['--i' as string]: i }}>
+            <dt className={`display num ${styles.value}`}>{o.value}</dt>
+            <dd>{o.label}</dd>
+          </div>
+        ))}
+      </dl>
+      {cs.outcomeNote && (
+        <p className={styles.outcomeNote} data-reveal>
+          <Rich text={cs.outcomeNote} />
+        </p>
+      )}
+      {full && (
+        <p className={styles.stack}>
+          <span className="label">Built with</span> {cs.stack.join(', ')}
+        </p>
+      )}
+    </section>
+  );
 
   return (
-    <article id={cs.id} className={`wrap ${styles.case}`} data-layout={cs.layout} aria-labelledby={titleId}>
+    <article
+      id={full ? undefined : cs.id}
+      className={`wrap ${styles.case}`}
+      data-layout={cs.layout}
+      data-variant={variant}
+      aria-labelledby={titleId}
+    >
       <span className={styles.rule} data-reveal="rule" aria-hidden="true" />
 
       <header className={styles.opener}>
@@ -18,11 +68,17 @@ export function CaseStudy({ cs }: { cs: CaseStudyData }) {
         </p>
         <div className={styles.head}>
           <p className="label" data-reveal>
-            {cs.kicker}
+            {full ? `Case study ${cs.no} · ${cs.kicker}` : cs.kicker}
           </p>
-          <h3 id={titleId} className={`display ${styles.title}`} data-reveal style={{ ['--i' as string]: 1 }}>
-            {cs.title}
-          </h3>
+          <Title id={titleId} className={`display ${styles.title}`} data-reveal style={{ ['--i' as string]: 1 }}>
+            {full ? (
+              cs.title
+            ) : (
+              <a href={href} className={styles.titleLink}>
+                {cs.title}
+              </a>
+            )}
+          </Title>
           <p className={styles.thesis} data-reveal style={{ ['--i' as string]: 2 }}>
             <Rich text={cs.thesis} />
           </p>
@@ -33,12 +89,20 @@ export function CaseStudy({ cs }: { cs: CaseStudyData }) {
       </header>
 
       <div className={styles.body}>
-        <dl className={styles.brief}>
-          {[
-            ['The problem', cs.problem],
-            ['Why it mattered', cs.stakes],
-            ['My role', cs.role],
-          ].map(([k, v], i) => (
+        {!full && outcomes}
+
+        <dl className={styles.brief} data-count={full ? 3 : 2}>
+          {(full
+            ? [
+                ['The problem', cs.problem],
+                ['Why it mattered', cs.stakes],
+                ['My role', cs.role],
+              ]
+            : [
+                ['The problem', cs.problem],
+                ['My role', cs.role],
+              ]
+          ).map(([k, v], i) => (
             <div key={k} data-reveal style={{ ['--i' as string]: i }}>
               <dt className="label">{k}</dt>
               <dd>
@@ -48,50 +112,59 @@ export function CaseStudy({ cs }: { cs: CaseStudyData }) {
           ))}
         </dl>
 
-        <div className={styles.approach}>
-          <p className="label" data-reveal>
-            The approach
-          </p>
-          <div className={styles.approachText}>
-            {cs.approach.map((p, i) => (
-              <p key={i} data-reveal style={{ ['--i' as string]: i + 1 }}>
-                <Rich text={p} />
-              </p>
-            ))}
-          </div>
-        </div>
-
-        <div className={styles.diagram}>
-          <Diagram data={cs.diagram} id={cs.id} />
-        </div>
-
-        <div className={styles.decisions}>
-          <p className="label" data-reveal>
-            Decisions
-          </p>
-          <ol>
-            {cs.decisions.map((d, i) => (
-              <li key={d.title} data-reveal style={{ ['--i' as string]: i }}>
-                <span className={styles.letter} aria-hidden="true">
-                  {String.fromCharCode(97 + i)}.
-                </span>
-                <h4>{d.title}</h4>
-                <p>
-                  <Rich text={d.body} />
+        {full && (
+          <section className={styles.approach} aria-labelledby={`${cs.id}-approach`}>
+            <Part id={`${cs.id}-approach`} className="label" data-reveal>
+              The approach
+            </Part>
+            <div className={styles.approachText}>
+              {cs.approach.map((p, i) => (
+                <p key={i} data-reveal style={{ ['--i' as string]: i + 1 }}>
+                  <Rich text={p} />
                 </p>
-              </li>
-            ))}
-          </ol>
-        </div>
+              ))}
+            </div>
+          </section>
+        )}
 
-        {cs.hardest && (
-          <div className={styles.hardest}>
-            <p className="label" data-reveal>
+        {full && (
+          <section className={styles.diagram} aria-labelledby={`${cs.id}-architecture`}>
+            <Part id={`${cs.id}-architecture`} className="label" data-reveal>
+              Architecture
+            </Part>
+            <Diagram data={cs.diagram} id={cs.id} />
+          </section>
+        )}
+
+        {full && (
+          <section className={styles.decisions} aria-labelledby={`${cs.id}-decisions`}>
+            <Part id={`${cs.id}-decisions`} className="label" data-reveal>
+              Decisions
+            </Part>
+            <ol>
+              {cs.decisions.map((d, i) => (
+                <li key={d.title} data-reveal style={{ ['--i' as string]: i }}>
+                  <span className={styles.letter} aria-hidden="true">
+                    {String.fromCharCode(97 + i)}.
+                  </span>
+                  <Item className={styles.decisionTitle}>{d.title}</Item>
+                  <p>
+                    <Rich text={d.body} />
+                  </p>
+                </li>
+              ))}
+            </ol>
+          </section>
+        )}
+
+        {full && cs.hardest && (
+          <section className={styles.hardest} aria-labelledby={`${cs.id}-hardest`}>
+            <Part id={`${cs.id}-hardest`} className="label" data-reveal>
               The hardest part
-            </p>
-            <h4 className={`display ${styles.hardTitle}`} data-reveal>
+            </Part>
+            <Item className={`display ${styles.hardTitle}`} data-reveal>
               {cs.hardest.title}
-            </h4>
+            </Item>
             <div className={styles.hardBody}>
               {cs.hardest.body.map((p, i) => (
                 <p key={i} data-reveal style={{ ['--i' as string]: i }}>
@@ -99,30 +172,24 @@ export function CaseStudy({ cs }: { cs: CaseStudyData }) {
                 </p>
               ))}
             </div>
-          </div>
+          </section>
         )}
 
-        <div className={styles.outcomes}>
-          <p className="label" data-reveal>
-            Outcome
+        {full && outcomes}
+
+        {!full && (
+          <p className={styles.more} data-reveal>
+            <a href={href}>
+              <span className="label">Full case study</span>
+              <span className={styles.moreText}>
+                Architecture, decisions and the hardest problem: <em>{cs.short}</em>
+              </span>
+              <span className={styles.moreArrow} aria-hidden="true">
+                →
+              </span>
+            </a>
           </p>
-          <dl>
-            {cs.outcomes.map((o, i) => (
-              <div key={o.label} data-reveal style={{ ['--i' as string]: i }}>
-                <dt className={`display num ${styles.value}`}>{o.value}</dt>
-                <dd>{o.label}</dd>
-              </div>
-            ))}
-          </dl>
-          {cs.outcomeNote && (
-            <p className={styles.outcomeNote} data-reveal>
-              <Rich text={cs.outcomeNote} />
-            </p>
-          )}
-          <p className={styles.stack}>
-            <span className="label">Built with</span> {cs.stack.join(', ')}
-          </p>
-        </div>
+        )}
 
         {showPending && cs.pending.length > 0 && (
           <aside className={styles.pending} aria-label="Draft notes (development only)">

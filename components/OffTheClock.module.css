@@ -1,5 +1,6 @@
 .section {
-  padding-top: var(--section);
+  padding-top: clamp(2rem, 5vw, 4rem);
+  padding-bottom: var(--section);
 }
 
 .chapter {

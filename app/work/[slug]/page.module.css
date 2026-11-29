@@ -1,0 +1,128 @@
+.page {
+  padding-top: 4.25rem;
+}
+
+.crumbs {
+  padding-top: clamp(1.5rem, 3vw, 2.5rem);
+}
+
+.crumbs ol {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 0;
+  font-size: var(--step--1);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--fg-muted);
+}
+
+.crumbs li + li::before {
+  content: '/';
+  margin: 0 0.75rem;
+  color: var(--rule);
+}
+
+.crumbs a {
+  color: var(--fg);
+}
+
+@media (hover: hover) {
+  .crumbs a:hover {
+    color: var(--accent);
+  }
+}
+
+/* The case study starts lower on its own page: the breadcrumb already opens it. */
+.page article {
+  padding-top: clamp(2rem, 5vw, 4rem);
+}
+
+.more {
+  display: grid;
+  gap: 2rem;
+  padding-top: var(--section);
+}
+
+.next {
+  display: grid;
+  gap: 0.5rem;
+  padding: clamp(1.5rem, 3vw, 2.25rem) 0;
+  border-top: 1px solid var(--fg);
+  border-bottom: 1px solid var(--rule);
+}
+
+.nextNo {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--accent);
+}
+
+.nextTitle {
+  font-size: var(--step-3);
+  font-weight: 340;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  max-width: 22ch;
+  transition: transform var(--dur-2) var(--ease-out);
+}
+
+.nextKicker {
+  font-size: var(--step--1);
+  color: var(--fg-muted);
+}
+
+@media (hover: hover) {
+  .next:hover .nextTitle {
+    transform: translateX(0.75rem);
+    font-style: italic;
+  }
+}
+
+.list li a {
+  display: grid;
+  grid-template-columns: 3rem 1fr auto;
+  gap: var(--col-gap);
+  align-items: baseline;
+  padding: 1rem 0;
+  border-bottom: 1px solid var(--rule);
+}
+
+.listNo {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--fg-muted);
+}
+
+.listTitle {
+  font-family: var(--font-display);
+  font-size: var(--step-1);
+  line-height: 1.15;
+}
+
+.listKicker {
+  font-size: var(--step--1);
+  color: var(--fg-muted);
+}
+
+@media (hover: hover) {
+  .list li a:hover .listTitle {
+    font-style: italic;
+  }
+}
+
+.back {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem 2.5rem;
+  font-size: var(--step--1);
+}
+
+@media (max-width: 760px) {
+  .list li a {
+    grid-template-columns: 2.5rem 1fr;
+  }
+
+  .listKicker {
+    grid-column: 2;
+  }
+}

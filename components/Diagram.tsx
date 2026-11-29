@@ -1,78 +1,97 @@
 'use client';
 
 import { useEffect, useRef } from 'react';
-import type { Diagram as DiagramData, DiagramEdge, DiagramNode } from '@/content/work';
+import { NODE_H, type Diagram as DiagramData, type DiagramEdge, type DiagramNode, type EdgeKind } from '@/content/diagrams';
 import styles from './Diagram.module.css';
 
-const H = 72; // node height
-const DEFAULT_W = 168;
+const DEFAULT_W = 196;
+const GROUP_PAD_X = 18;
+const GROUP_PAD_TOP = 30;
+const GROUP_PAD_BOTTOM = 18;
 
 type Pt = { x: number; y: number };
+type Side = 'r' | 'l' | 't' | 'b';
 
-function anchor(n: DiagramNode, side: 'r' | 'l' | 't' | 'b'): Pt {
+function anchor(n: DiagramNode, side: Side): Pt {
   const w = n.w ?? DEFAULT_W;
   switch (side) {
     case 'r':
-      return { x: n.x + w, y: n.y + H / 2 };
+      return { x: n.x + w, y: n.y + NODE_H / 2 };
     case 'l':
-      return { x: n.x, y: n.y + H / 2 };
+      return { x: n.x, y: n.y + NODE_H / 2 };
     case 't':
       return { x: n.x + w / 2, y: n.y };
     case 'b':
-      return { x: n.x + w / 2, y: n.y + H };
+      return { x: n.x + w / 2, y: n.y + NODE_H };
   }
 }
 
-/** Orthogonal path between two node sides, with a small gap at each end. */
-function route(a: DiagramNode, b: DiagramNode, e: DiagramEdge) {
+type Label = { x: number; y: number; anchor: 'start' | 'middle' | 'end' };
+
+/**
+ * Orthogonal route between two node sides with a small gap at each end, plus a
+ * label position chosen for the route's shape so labels sit in empty space:
+ * straight horizontal → centred above; straight vertical → right of the line;
+ * H-V-H → left of the vertical run; V-H-V / H-V → above the horizontal run;
+ * V-H → right of the vertical run.
+ */
+function route(a: DiagramNode, b: DiagramNode, e: DiagramEdge): { d: string; label: Label } {
   const fs = e.fromSide ?? 'r';
   const ts = e.toSide ?? 'l';
   const s = anchor(a, fs);
   const t = anchor(b, ts);
   const gap = 6;
+  const head = 10;
   if (fs === 'r') s.x += gap;
   if (fs === 'l') s.x -= gap;
   if (fs === 'b') s.y += gap;
   if (fs === 't') s.y -= gap;
-  if (ts === 'l') t.x -= gap + 4;
-  if (ts === 'r') t.x += gap + 4;
-  if (ts === 't') t.y -= gap + 4;
-  if (ts === 'b') t.y += gap + 4;
+  if (ts === 'l') t.x -= head;
+  if (ts === 'r') t.x += head;
+  if (ts === 't') t.y -= head;
+  if (ts === 'b') t.y += head;
 
-  const horizontal = fs === 'r' || fs === 'l';
-  let d: string;
-  let mid: Pt;
-  if (horizontal && (ts === 'l' || ts === 'r')) {
+  const fromH = fs === 'r' || fs === 'l';
+  const toH = ts === 'r' || ts === 'l';
+
+  if (fromH && toH) {
     if (Math.abs(s.y - t.y) < 1) {
-      d = `M${s.x} ${s.y} H${t.x}`;
-      mid = { x: (s.x + t.x) / 2, y: s.y };
-    } else {
-      const mx = Math.round((s.x + t.x) / 2);
-      d = `M${s.x} ${s.y} H${mx} V${t.y} H${t.x}`;
-      mid = { x: mx, y: (s.y + t.y) / 2 };
+      return { d: `M${s.x} ${s.y} H${t.x}`, label: { x: (s.x + t.x) / 2, y: s.y - 9, anchor: 'middle' } };
     }
-  } else if (!horizontal && (ts === 't' || ts === 'b')) {
-    if (Math.abs(s.x - t.x) < 1) {
-      d = `M${s.x} ${s.y} V${t.y}`;
-      mid = { x: s.x, y: (s.y + t.y) / 2 };
-    } else {
-      const my = Math.round((s.y + t.y) / 2);
-      d = `M${s.x} ${s.y} V${my} H${t.x} V${t.y}`;
-      mid = { x: (s.x + t.x) / 2, y: my };
-    }
-  } else if (horizontal) {
-    d = `M${s.x} ${s.y} H${t.x} V${t.y}`;
-    mid = { x: t.x, y: (s.y + t.y) / 2 };
-  } else {
-    d = `M${s.x} ${s.y} V${t.y} H${t.x}`;
-    mid = { x: (s.x + t.x) / 2, y: t.y };
+    const mx = Math.round((s.x + t.x) / 2);
+    return {
+      d: `M${s.x} ${s.y} H${mx} V${t.y} H${t.x}`,
+      label: { x: mx - 8, y: (s.y + t.y) / 2 + 4, anchor: 'end' },
+    };
   }
-  return { d, mid, vertical: !horizontal && (ts === 't' || ts === 'b') };
+  if (!fromH && !toH) {
+    if (Math.abs(s.x - t.x) < 1) {
+      const left = e.labelSide === 'left';
+      return {
+        d: `M${s.x} ${s.y} V${t.y}`,
+        label: { x: s.x + (left ? -10 : 10), y: (s.y + t.y) / 2 + 4, anchor: left ? 'end' : 'start' },
+      };
+    }
+    const my = Math.round((s.y + t.y) / 2);
+    return { d: `M${s.x} ${s.y} V${my} H${t.x} V${t.y}`, label: { x: (s.x + t.x) / 2, y: my - 9, anchor: 'middle' } };
+  }
+  if (fromH) {
+    return { d: `M${s.x} ${s.y} H${t.x} V${t.y}`, label: { x: (s.x + t.x) / 2, y: s.y - 9, anchor: 'middle' } };
+  }
+  return { d: `M${s.x} ${s.y} V${t.y} H${t.x}`, label: { x: s.x + 10, y: (s.y + t.y) / 2, anchor: 'start' } };
 }
+
+const KIND_LABEL: Record<EdgeKind, string> = {
+  data: 'Data / request flow',
+  dependency: 'Dependency or lookup',
+  recovery: 'Failure handling / recovery',
+};
 
 export function Diagram({ data, id }: { data: DiagramData; id: string }) {
   const ref = useRef<HTMLElement>(null);
   const byId = Object.fromEntries(data.nodes.map((n) => [n.id, n]));
+  const kinds = Array.from(new Set(data.edges.map((e) => e.kind ?? 'data')));
+  const hasExternal = data.nodes.some((n) => n.tone === 'external');
 
   useEffect(() => {
     const el = ref.current;
@@ -89,17 +108,14 @@ export function Diagram({ data, id }: { data: DiagramData; id: string }) {
       const ctx = gsap.context(() => {
         const tl = gsap.timeline({
           defaults: { ease: 'none' },
-          scrollTrigger: { trigger: el, start: 'top 78%', end: 'bottom 55%', scrub: 0.6 },
+          scrollTrigger: { trigger: el, start: 'top 78%', end: 'bottom 60%', scrub: 0.6 },
         });
+        tl.fromTo(el.querySelectorAll('[data-group]'), { opacity: 0 }, { opacity: 1, duration: 0.4, stagger: 0.1 });
         const shown = new Set<string>();
         const showNode = (nid: string) => {
           if (shown.has(nid)) return;
           shown.add(nid);
-          tl.fromTo(
-            el.querySelector(`[data-node="${nid}"]`),
-            { opacity: 0, y: 10 },
-            { opacity: 1, y: 0, duration: 0.5 },
-          );
+          tl.fromTo(el.querySelector(`[data-node="${nid}"]`), { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.45 });
         };
         data.edges.forEach((e, i) => {
           showNode(e.from);
@@ -109,19 +125,15 @@ export function Diagram({ data, id }: { data: DiagramData; id: string }) {
             // Arrowheads appear only once their line has finished drawing.
             const marker = path.getAttribute('marker-end');
             gsap.set(path, { attr: { 'marker-end': 'none' } });
-            if (e.dashed) {
-              tl.fromTo(path, { opacity: 0 }, { opacity: 1, duration: 0.5 });
+            if ((e.kind ?? 'data') !== 'data') {
+              tl.fromTo(path, { opacity: 0 }, { opacity: 1, duration: 0.45 });
             } else {
               const len = path.getTotalLength();
-              tl.fromTo(
-                path,
-                { strokeDasharray: len, strokeDashoffset: len },
-                { strokeDashoffset: 0, duration: 0.7 },
-              );
+              tl.fromTo(path, { strokeDasharray: len, strokeDashoffset: len }, { strokeDashoffset: 0, duration: 0.6 });
             }
             if (marker) tl.set(path, { attr: { 'marker-end': marker } });
           }
-          if (label) tl.fromTo(label, { opacity: 0 }, { opacity: 1, duration: 0.3 }, '<0.3');
+          if (label) tl.fromTo(label, { opacity: 0 }, { opacity: 1, duration: 0.3 }, '<0.2');
           showNode(e.to);
         });
         data.nodes.forEach((n) => showNode(n.id));
@@ -146,70 +158,119 @@ export function Diagram({ data, id }: { data: DiagramData; id: string }) {
     };
   }, [data]);
 
-  const markerId = `arrow-${id}`;
+  const marker = (k: EdgeKind) => `arrow-${id}-${k}`;
+  const titleId = `${id}-diagram-title`;
+  const descId = `${id}-diagram-steps`;
 
   return (
-    <figure className={styles.figure} ref={ref}>
-      <div className={styles.canvas}>
-        <svg
-          viewBox={`-8 -8 ${data.width + 16} ${data.height + 16}`}
-          className={styles.svg}
-          aria-hidden="true"
-          focusable="false"
-        >
-          <defs>
-            <marker id={markerId} viewBox="0 0 10 10" refX="1" refY="5" markerWidth="7" markerHeight="7" orient="auto">
-              <path d="M0 1 L9 5 L0 9" className={styles.arrow} />
-            </marker>
-          </defs>
+    <figure className={styles.figure} ref={ref} aria-labelledby={titleId}>
+      <div className={styles.scroller} tabIndex={0} role="region" aria-label={`${data.caption}. Scrollable diagram`}>
+        <div className={styles.canvas}>
+          <svg
+            viewBox={`-30 -6 ${data.width + 60} ${data.height + 26}`}
+            className={styles.svg}
+            role="img"
+            aria-labelledby={titleId}
+            aria-describedby={descId}
+          >
+            <defs>
+              {(['data', 'dependency', 'recovery'] as EdgeKind[]).map((k) => (
+                <marker
+                  key={k}
+                  id={marker(k)}
+                  viewBox="0 0 10 10"
+                  refX="1"
+                  refY="5"
+                  markerWidth="7"
+                  markerHeight="7"
+                  orient="auto"
+                >
+                  <path d="M0 1 L9 5 L0 9" className={`${styles.arrow} ${styles[`arrow_${k}`]}`} />
+                </marker>
+              ))}
+            </defs>
 
-          {data.edges.map((e, i) => {
-            const a = byId[e.from];
-            const b = byId[e.to];
-            if (!a || !b) return null;
-            const r = route(a, b, e);
-            return (
-              <g key={i} data-edge={i} className={e.dashed ? styles.edgeMuted : styles.edge}>
-                <path d={r.d} markerEnd={`url(#${markerId})`} />
-                {e.label && (
+            {data.groups?.map((g) => {
+              const members = g.nodes.map((nid) => byId[nid]).filter(Boolean);
+              const x1 = Math.min(...members.map((n) => n.x)) - GROUP_PAD_X;
+              const y1 = Math.min(...members.map((n) => n.y)) - GROUP_PAD_TOP;
+              const x2 = Math.max(...members.map((n) => n.x + (n.w ?? DEFAULT_W))) + GROUP_PAD_X;
+              const y2 = Math.max(...members.map((n) => n.y + NODE_H)) + GROUP_PAD_BOTTOM;
+              return (
+                <g key={g.label} data-group className={styles.group}>
+                  <rect x={x1} y={y1} width={x2 - x1} height={y2 - y1} rx={3} />
                   <text
-                    x={r.vertical ? r.mid.x + 12 : r.mid.x}
-                    y={r.vertical ? r.mid.y + 4 : r.mid.y - 10}
-                    textAnchor={r.vertical ? 'start' : 'middle'}
-                    className={styles.edgeLabel}
+                    x={g.labelAlign === 'end' ? x2 - 12 : x1 + 12}
+                    y={y1 + 18}
+                    textAnchor={g.labelAlign === 'end' ? 'end' : 'start'}
                   >
-                    {e.label}
+                    {g.label}
                   </text>
-                )}
-              </g>
-            );
-          })}
+                </g>
+              );
+            })}
 
-          {data.nodes.map((n) => {
-            const w = n.w ?? DEFAULT_W;
-            return (
-              <g
-                key={n.id}
-                data-node={n.id}
-                className={`${styles.node} ${n.tone === 'accent' ? styles.accent : ''} ${n.tone === 'muted' ? styles.muted : ''}`}
-              >
-                <rect x={n.x} y={n.y} width={w} height={H} />
-                {n.tone === 'accent' && <rect x={n.x} y={n.y} width={4} height={H} className={styles.tick} />}
-                <text x={n.x + 16} y={n.y + (n.sub ? 30 : 41)} className={styles.nodeLabel}>
-                  {n.label}
-                </text>
-                {n.sub && (
-                  <text x={n.x + 16} y={n.y + 52} className={styles.nodeSub}>
-                    {n.sub}
+            {data.edges.map((e, i) => {
+              const a = byId[e.from];
+              const b = byId[e.to];
+              if (!a || !b) return null;
+              const kind = e.kind ?? 'data';
+              const r = route(a, b, e);
+              return (
+                <g key={i} data-edge={i} className={`${styles.edge} ${styles[`edge_${kind}`]}`}>
+                  <path d={r.d} markerEnd={`url(#${marker(kind)})`} />
+                  {e.label && (
+                    <text x={r.label.x} y={r.label.y} textAnchor={r.label.anchor} className={styles.edgeLabel}>
+                      {e.label}
+                    </text>
+                  )}
+                </g>
+              );
+            })}
+
+            {data.nodes.map((n) => {
+              const w = n.w ?? DEFAULT_W;
+              return (
+                <g key={n.id} data-node={n.id} className={`${styles.node} ${n.tone ? styles[n.tone] : ''}`}>
+                  <rect x={n.x} y={n.y} width={w} height={NODE_H} />
+                  {n.tone === 'accent' && <rect x={n.x} y={n.y} width={4} height={NODE_H} className={styles.tick} />}
+                  <text x={n.x + 16} y={n.y + (n.sub ? 30 : 41)} className={styles.nodeLabel}>
+                    {n.label}
                   </text>
-                )}
-              </g>
-            );
-          })}
-        </svg>
+                  {n.sub && (
+                    <text x={n.x + 16} y={n.y + 52} className={styles.nodeSub}>
+                      {n.sub}
+                    </text>
+                  )}
+                </g>
+              );
+            })}
+          </svg>
+        </div>
       </div>
 
-      <ol className={styles.steps}>
+      <ul className={styles.legend} aria-label="Legend">
+        {kinds.map((k) => (
+          <li key={k}>
+            <svg width="34" height="10" aria-hidden="true" className={`${styles.edge} ${styles[`edge_${k}`]}`}>
+              <path d="M1 5 H33" />
+            </svg>
+            {KIND_LABEL[k]}
+          </li>
+        ))}
+        {hasExternal && (
+          <li>
+            <span className={styles.swatchExternal} aria-hidden="true" />
+            Outside the system
+          </li>
+        )}
+        <li>
+          <span className={styles.swatchGroup} aria-hidden="true" />
+          System boundary
+        </li>
+      </ul>
+
+      <ol className={styles.steps} id={descId}>
         {data.steps.map((s, i) => (
           <li key={i}>
             <span className={styles.stepNo}>{String(i + 1).padStart(2, '0')}</span>
@@ -218,7 +279,14 @@ export function Diagram({ data, id }: { data: DiagramData; id: string }) {
         ))}
       </ol>
 
-      <figcaption className={styles.caption}>{data.caption}</figcaption>
+      <figcaption className={styles.caption} id={titleId}>
+        {data.caption}
+        {data.illustrative && (
+          <span className={styles.illustrative}>
+            Illustrative: simplified and generalised, not the production design.
+          </span>
+        )}
+      </figcaption>
     </figure>
   );
 }

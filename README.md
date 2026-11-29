@@ -30,6 +30,14 @@ grep -rn "{{" content/
 
 Working notes and questionnaires live in `brief/`, which is git-ignored because they mention internal names.
 
+## Pages and SEO
+
+- `/`: the editorial homepage. Each case study appears as a summary that links to its own page.
+- `/work/<slug>`: one full case-study page per entry in `content/work.ts`, statically generated.
+- `sitemap.xml`, `robots.txt`, structured data, social images and icons are generated from the same content.
+
+See [`docs/SEO.md`](docs/SEO.md) for the implementation, the Search Console and Bing setup, and the deployment checklist. Run `npm run seo:check` after every production deploy.
+
 ## Design tokens
 
 Colours, the type scale, spacing and motion timings are CSS custom properties at the top of `app/globals.css`. The night tone swaps the same variables, so components never hard-code a colour.

@@ -1,19 +1,21 @@
 import { About } from '@/components/About';
 import { Contact } from '@/components/Contact';
 import { Hero } from '@/components/Hero';
+import { Intro } from '@/components/Intro';
 import { Ledger } from '@/components/Ledger';
-import { OffTheClock } from '@/components/OffTheClock';
 import { OnCall } from '@/components/OnCall';
 import { Work } from '@/components/Work';
+import { homeJsonLd, jsonLdScript } from '@/lib/seo';
 
 export default function Home() {
   return (
     <main id="main">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdScript(homeJsonLd()) }} />
       <Hero />
+      <Intro />
       <Ledger />
       <Work />
       <OnCall />
-      <OffTheClock />
       <About />
       <Contact />
     </main>

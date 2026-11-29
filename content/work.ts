@@ -7,37 +7,23 @@
 // Text wrapped in {{double braces}} is unconfirmed draft copy. It renders with a dotted
 // rust underline so it can't ship unnoticed. `pending` notes show in development only.
 
-export type DiagramNode = {
-  id: string;
-  label: string;
-  sub?: string;
-  x: number;
-  y: number;
-  w?: number;
-  tone?: 'accent' | 'muted';
-};
-
-export type DiagramEdge = {
-  from: string;
-  to: string;
-  fromSide?: 'r' | 'l' | 't' | 'b';
-  toSide?: 'r' | 'l' | 't' | 'b';
-  dashed?: boolean;
-  label?: string;
-};
-
-export type Diagram = {
-  width: number;
-  height: number;
-  caption: string;
-  nodes: DiagramNode[];
-  edges: DiagramEdge[];
-  /** Plain-language reading of the diagram, used on small screens and for screen readers. */
-  steps: string[];
-};
+import {
+  credentialsDiagram,
+  ingestionDiagram,
+  operationsDiagram,
+  schedulingDiagram,
+  type Diagram,
+} from './diagrams';
 
 export type CaseStudy = {
+  /** URL slug: /work/<id>. Also the in-page anchor on the homepage. */
   id: string;
+  /** <title> for the case-study page (the site name is appended by the template). */
+  seoTitle: string;
+  /** Meta description, at most ~160 characters. */
+  seoDescription: string;
+  /** ISO date this case study's content last changed. Drives sitemap lastModified. */
+  updated: string;
   no: string;
   title: string;
   short: string;
@@ -58,16 +44,18 @@ export type CaseStudy = {
   pending: string[];
 };
 
-const W = 168; // default node width
-
 export const work: CaseStudy[] = [
   {
-    id: 'credentials',
+    id: 'vendor-credential-platform',
+    seoTitle: 'Vendor Credential Platform Case Study',
+    seoDescription:
+      'How vendor credentials moved from ticket-driven updates to versioned, self-service secrets with envelope encryption and connection-tested activation.',
+    updated: '2026-11-29',
     no: '01',
     title: 'One place for every vendor secret',
     short: 'Vendor credential platform',
     kicker: 'Platform · Security',
-    period: '2026, Software Engineer II',
+    period: '2026 · Software Engineer II',
     layout: 'left',
     thesis:
       'Vendor credentials moved from engineer-run tickets to a versioned, self-service flow on a central secrets platform. Nothing goes live until it has actually connected to the vendor.',
@@ -82,33 +70,7 @@ export const work: CaseStudy[] = [
       'Before a version can go live, the service runs a connection test against the real vendor endpoint. Activation is an atomic state transition, so an account can never have two active versions. At runtime, workloads fetch credentials on demand through short-lived, role-based access and cache them in memory. Each client environment gets its own namespaces and keys.',
       'The rollout was phased and reversible. It ran in pre-production first, then in production in waves, behind feature flags that defaulted to off. During migration, reads fell back to the legacy store, and the migration itself was idempotent, so it could be re-run safely.',
     ],
-    diagram: {
-      width: 1000,
-      height: 300,
-      caption: 'Fig. 1.1: How a credential reaches a workload (simplified)',
-      nodes: [
-        { id: 'ui', label: 'Self-service UI', sub: 'template-validated', x: 0, y: 30, w: W },
-        { id: 'store', label: 'Versioned store', sub: 'envelope encryption', x: 264, y: 30, w: 200 },
-        { id: 'gate', label: 'Connection test', sub: 'real vendor endpoint', x: 552, y: 30, w: W, tone: 'accent' },
-        { id: 'active', label: 'Active version', sub: 'atomic, reversible', x: 808, y: 30, w: 192 },
-        { id: 'cache', label: 'In-memory cache', sub: 'loaded on demand', x: 808, y: 200, w: 192 },
-        { id: 'work', label: 'Client workloads', sub: 'isolated namespaces', x: 528, y: 200, w: 200 },
-      ],
-      edges: [
-        { from: 'ui', to: 'store' },
-        { from: 'store', to: 'gate' },
-        { from: 'gate', to: 'active' },
-        { from: 'active', to: 'cache', fromSide: 'b', toSide: 't', label: 'short-lived access' },
-        { from: 'cache', to: 'work', fromSide: 'l', toSide: 'r' },
-      ],
-      steps: [
-        'A user creates or updates a credential in the self-service UI. It is validated against a vendor-specific template.',
-        'It is stored as a new immutable version, protected with envelope encryption.',
-        'A connection test runs against the real vendor endpoint before activation.',
-        'A passing test activates the version through an atomic state transition. Earlier versions stay available for rollback.',
-        'Workloads load it on demand through short-lived, role-based access and cache it in memory. Each client environment is isolated.',
-      ],
-    },
+    diagram: credentialsDiagram,
     decisions: [
       {
         title: 'Envelope encryption and isolation',
@@ -136,98 +98,80 @@ export const work: CaseStudy[] = [
       ],
     },
     outcomes: [
-      { value: '88', label: 'production namespaces migrated' },
-      { value: '13', label: 'credential groups' },
-      { value: '0', label: 'credential-fetch errors reported' },
-      { value: '65+', label: 'engineer-hours a year, estimated' },
+      { value: '13', label: 'vendor credential groups rolled out' },
+      { value: '62', label: 'production namespaces' },
+      { value: '100+', label: 'vendor accounts' },
+      { value: '0', label: 'credential-fetch errors' },
+      { value: '65+', label: 'on-call hours a year, projected' },
     ],
     outcomeNote:
-      'The 65-hour figure is a conservative estimate, not a measured saving. It is based on the 2026 baseline of 70 setup and renewal tickets at about 2.7 hours each, roughly 190 hours a year, of which the 29 renewals alone were about 78 hours.',
+      'The 65+ hours is a projection of on-call time saved on credential renewals alone, based on the 2026 baseline of setup and renewal tickets. It is not yet a measured saving.',
     stack: ['Java', 'Spring Boot', 'PostgreSQL', 'Envelope encryption (cloud KMS)'],
     pending: [],
   },
   {
-    id: 'market-data',
+    id: 'asynchronous-ingestion',
+    seoTitle: 'Asynchronous Data Ingestion Case Study',
+    seoDescription:
+      'An asynchronous, event-driven market data pipeline on Kafka across 6+ vendor feeds: sub-second ingestion, recovery under 5 minutes, 80% fewer data tickets.',
+    updated: '2026-11-29',
     no: '02',
     title: 'Market data, without the waiting',
-    short: 'Asynchronous ingestion framework',
+    short: 'Asynchronous ingestion pipeline',
     kicker: 'Distributed systems · Data',
-    period: '2026, Software Engineer II',
+    period: '2026 · Software Engineer II',
     layout: 'right',
     thesis:
-      'Vendor data loading moved from serial, job-level waiting to concurrent task execution, with explicit state, safe retries and a clear recovery path.',
+      'An asynchronous, event-driven market data ingestion pipeline across 6+ vendor feeds, with Kafka queues in place of synchronous polling.',
     problem:
-      'The earlier ingestion path was largely synchronous. A job waited on each vendor response and ran dependent steps one after another, so long vendor interactions held up everything behind them.',
+      'Ingestion relied on synchronous polling of vendor feeds. Each call blocked until the vendor responded, so slow vendors and long-running batches held up everything behind them.',
     stakes:
-      'This data feeds the market and reference data systems that investment managers rely on every day. Slow loads delay them, and opaque failures are hard to investigate.',
+      'The pipeline carries more than five million securities and corporate actions a day into the market and reference data systems that investment managers rely on.',
     role:
-      'The framework was a shared engineering effort. My part was the vendor-facing operational path: polling and retry configuration for vendor requests, validation that rejects invalid schedules before execution, metrics and alerts on vendor interactions, and the pre-production and production release. After launch I helped teams onboard.',
+      'I architected the pipeline and built it to production in Java and Spring Boot: the ingestion API, the Kafka-based processing path, retry and recovery behaviour, schedule validation, and vendor metrics and alerting.',
     approach: [
-      'A request is accepted, given an execution identifier, and split into independently executable tasks. Prioritised workers poll for eligible work and run independent tasks concurrently, and a relational database holds the coordination and execution state.',
-      'Retries happen per task and are idempotent, so a failure re-runs one task instead of the whole load. Status tracking and lineage records show where a request is and what has completed. Sanity-checker jobs compare expected executions with completed work to catch missed or duplicate runs.',
+      'Requests are accepted immediately and published to Kafka queues, so the ingestion API responds in under a second while processing happens asynchronously.',
+      'Processors consume from the queues and handle each batch independently. Retries are idempotent, so a failed batch can be re-run without duplicating data, and recovery takes under five minutes instead of re-running a whole load. Polling and retry behaviour is tuned per vendor, and every vendor interaction is instrumented with metrics and alerts.',
     ],
-    diagram: {
-      width: 1000,
-      height: 300,
-      caption: 'Fig. 2.1: Before and after (simplified)',
-      nodes: [
-        { id: 'v0', label: 'Vendor request', x: 0, y: 20, w: W, tone: 'muted' },
-        { id: 'sync', label: 'Synchronous job', sub: 'waits on every step', x: 400, y: 20, w: 200, tone: 'muted' },
-        { id: 'd0', label: 'Loaded data', x: 832, y: 20, w: W, tone: 'muted' },
-        { id: 'req', label: 'Request', sub: 'execution ID', x: 0, y: 190, w: W },
-        { id: 'split', label: 'Task split', sub: 'independent tasks', x: 208, y: 190, w: W },
-        { id: 'db', label: 'Coordination DB', sub: 'execution state', x: 416, y: 190, w: W, tone: 'accent' },
-        { id: 'workers', label: 'Worker pollers', sub: 'prioritised', x: 624, y: 190, w: W },
-        { id: 'd1', label: 'Loaded data', sub: 'status · lineage', x: 832, y: 190, w: W },
-      ],
-      edges: [
-        { from: 'v0', to: 'sync', dashed: true },
-        { from: 'sync', to: 'd0', dashed: true },
-        { from: 'req', to: 'split' },
-        { from: 'split', to: 'db' },
-        { from: 'db', to: 'workers' },
-        { from: 'workers', to: 'd1' },
-      ],
-      steps: [
-        'Before: a synchronous job waited on each vendor response and ran dependent steps one after another.',
-        'After: a request is accepted and tracked by an execution identifier.',
-        'It is split into independently executable tasks.',
-        'A relational database holds coordination and execution state.',
-        'Prioritised worker pollers run independent tasks concurrently, with idempotent, task-level retries.',
-        'Status tracking and lineage show what has completed. Sanity checkers catch missed or duplicate runs.',
-      ],
-    },
+    diagram: ingestionDiagram,
     decisions: [
       {
+        title: 'Accept now, process later',
+        body: 'Separating acceptance from processing is what brought ingestion latency down to sub-second.',
+      },
+      {
+        title: 'Queues as the shock absorber',
+        body: 'Kafka decouples slow or bursty vendors from the processing path, so one vendor’s delay no longer blocks the rest.',
+      },
+      {
         title: 'Retries that are safe by construction',
-        body: 'Idempotent execution makes a retry harmless. Task boundaries mean a failure costs one task, not an entire end-to-end load.',
-      },
-      {
-        title: 'Reject bad schedules at the door',
-        body: 'Invalid schedules are rejected before execution, rather than surfacing later as a failed or missing load.',
-      },
-      {
-        title: 'Reconcile, don’t just trust',
-        body: 'Sanity-checker jobs compare what should have run with what did. A single worker’s success or failure response isn’t treated as the whole truth.',
+        body: 'Idempotent processing makes a retry harmless, and batch boundaries mean a failure costs one batch, not an entire load.',
       },
       {
         title: 'One policy doesn’t fit every vendor',
-        body: 'Integrations have different response patterns and limits. During onboarding I tuned polling and retry behaviour for each team’s vendor workflows instead of applying one aggressive policy everywhere.',
+        body: 'Integrations have different response patterns and limits, so polling and retry behaviour is tuned per vendor rather than one aggressive policy everywhere.',
       },
     ],
-    outcomes: [{ value: '−65%', label: 'data-loading time in the measured workload' }],
-    outcomeNote:
-      'The bigger change is structural. Loads now use worker capacity concurrently, failures stay contained to individual tasks, and execution status and lineage make investigation straightforward.',
-    stack: ['Java', 'Spring Boot', 'PostgreSQL'],
+    outcomes: [
+      { value: '< 1 s', label: 'ingestion latency' },
+      { value: '< 5 min', label: 'batch recovery' },
+      { value: '−80%', label: 'data tickets' },
+      { value: '5M+', label: 'securities and corporate actions daily' },
+    ],
+    stack: ['Java', 'Spring Boot', 'Kafka'],
     pending: [],
   },
   {
-    id: 'orchestration',
+    id: 'job-scheduling',
+    seoTitle: 'Multi-Tenant Job Scheduling Case Study',
+    seoDescription:
+      'Migrating 2,200+ legacy jobs to a multi-tenant scheduling platform with schema-driven configuration, two-sided validation and zero downtime.',
+    updated: '2026-11-29',
     no: '03',
     title: 'Letting clients run their own jobs',
     short: 'Multi-tenant job scheduling',
     kicker: 'Platform engineering',
-    period: '2024–2026, Software Engineer',
+    period: '2024–2026 · Software Engineer',
     layout: 'split',
     thesis:
       'Client jobs moved from engineer-maintained configuration onto a multi-tenant scheduling platform, with validation strong enough that routine changes no longer need an engineer.',
@@ -236,36 +180,12 @@ export const work: CaseStudy[] = [
     stakes:
       'Routine scheduling changes were slower than they needed to be, and each one added to the engineering team’s operational load.',
     role:
-      'I built the application and migration capabilities around the platform: migration tooling for legacy job definitions, reusable presets with tenant-specific overrides, schedule validation in the API and UI, role-based permissions by schedule type, the job-configuration steps in the UI, and pre-schedule dependency checks.',
+      'I designed and built the self-service platform end to end: job configuration in the UI, reusable presets with tenant-specific overrides, schedule validation in the API and UI, role-based permissions by schedule type, pre-schedule dependency checks, and the migration tooling that moved 2,200+ legacy jobs onto it.',
     approach: [
       'The configuration UI is server-driven. The backend supplies schedule-type definitions and parameter schemas, and the frontend renders fields from them, so form logic stays consistent across job types and a new job type needs no bespoke UI code.',
       'Validation runs on both sides of the boundary. The UI gives immediate feedback, and the API independently enforces the same rules before accepting a schedule.',
     ],
-    diagram: {
-      width: 1000,
-      height: 160,
-      caption: 'Fig. 3.1: From client intent to a scheduled run (simplified)',
-      nodes: [
-        { id: 'client', label: 'Client teams', sub: 'self-serve setup', x: 0, y: 40, w: W },
-        { id: 'ui', label: 'Schema-driven UI', sub: 'backend-defined forms', x: 208, y: 40, w: W },
-        { id: 'validate', label: 'Validation', sub: 'in the UI and API', x: 416, y: 40, w: W, tone: 'accent' },
-        { id: 'deps', label: 'Dependency check', sub: 'prerequisites ready', x: 624, y: 40, w: W },
-        { id: 'runs', label: 'Scheduled runs', sub: 'idempotency keys', x: 832, y: 40, w: W },
-      ],
-      edges: [
-        { from: 'client', to: 'ui' },
-        { from: 'ui', to: 'validate' },
-        { from: 'validate', to: 'deps' },
-        { from: 'deps', to: 'runs' },
-      ],
-      steps: [
-        'Client teams configure their own jobs, using presets with tenant-specific overrides.',
-        'The UI renders forms from schedule-type definitions and parameter schemas supplied by the backend.',
-        'Schedules are validated in the UI and independently in the API.',
-        'Dependency checks confirm prerequisites are ready before a job is scheduled.',
-        'Each scheduled invocation carries an idempotency key, so a run can never execute twice.',
-      ],
-    },
+    diagram: schedulingDiagram,
     decisions: [
       {
         title: 'Server-driven configuration',
@@ -294,18 +214,22 @@ export const work: CaseStudy[] = [
     outcomes: [
       { value: '2,200+', label: 'legacy jobs migrated' },
       { value: '0', label: 'downtime during migration' },
-      { value: '−42%', label: 'BAU tickets from existing clients, Jan–Oct, year on year (531 → 309)' },
+      { value: '−38%', label: 'engineering support tickets' },
     ],
     stack: ['Java', 'Spring Boot', 'PostgreSQL'],
     pending: [],
   },
   {
-    id: 'triage',
+    id: 'llm-assisted-operations',
+    seoTitle: 'LLM-Assisted Operations Case Study',
+    seoDescription:
+      'An LLM-assisted workflow built with Claude and MCP that prepares routine changes for engineer review and triages investigations, adopted by seven teams.',
+    updated: '2026-11-29',
     no: '04',
     title: 'Automating the routine, not the judgement',
-    short: 'LLM-assisted triage & changes',
+    short: 'LLM-assisted operations',
     kicker: 'Applied AI · Operations',
-    period: '2024–2026, Software Engineer',
+    period: '2024–2026 · Software Engineer',
     layout: 'centre',
     thesis:
       'An LLM-assisted workflow, built with Claude and the Model Context Protocol, that prepares routine changes for review and gathers evidence for investigations. Engineers keep every decision.',
@@ -319,37 +243,7 @@ export const work: CaseStudy[] = [
       'Incoming tickets are classified as either a routine change or an investigation. For a routine request, the agent retrieves similar resolved tickets or the relevant runbook, prepares the configuration change, and opens a review request with the proposed diff.',
       'Investigations go to a separate triage agent that runs only on demand, with read-only access to the relevant repositories, logs and about a year of historical resolutions. It gathers evidence, identifies likely causes and suggests a fix for an engineer to review.',
     ],
-    diagram: {
-      width: 1000,
-      height: 300,
-      caption: 'Fig. 4.1: Two agents, two levels of trust (simplified)',
-      nodes: [
-        { id: 'ticket', label: 'Incoming ticket', x: 0, y: 114, w: W },
-        { id: 'classify', label: 'Classifier', sub: 'routine or not', x: 208, y: 114, w: W },
-        { id: 'change', label: 'Change agent', sub: 'similar fixes, runbooks', x: 440, y: 4, w: 220 },
-        { id: 'mcp', label: 'Tools via MCP', sub: 'repos · docs · logs', x: 440, y: 114, w: 220, tone: 'muted' },
-        { id: 'triage', label: 'Triage agent', sub: 'read-only, on demand', x: 440, y: 224, w: 220 },
-        { id: 'mr', label: 'Review request', sub: 'engineer merges', x: 790, y: 4, w: 210, tone: 'accent' },
-        { id: 'fix', label: 'Evidence + fix', sub: 'engineer decides', x: 790, y: 224, w: 210, tone: 'accent' },
-      ],
-      edges: [
-        { from: 'ticket', to: 'classify' },
-        { from: 'classify', to: 'change' },
-        { from: 'classify', to: 'triage' },
-        { from: 'mcp', to: 'change', fromSide: 't', toSide: 'b', dashed: true },
-        { from: 'mcp', to: 'triage', fromSide: 'b', toSide: 't', dashed: true },
-        { from: 'change', to: 'mr' },
-        { from: 'triage', to: 'fix' },
-      ],
-      steps: [
-        'An incoming ticket is classified as a routine change or an investigation.',
-        'Routine: the change agent retrieves similar resolved tickets or runbooks and prepares the configuration change.',
-        'It opens a review request with the diff. An engineer approves and merges it.',
-        'Investigation: an on-demand triage agent with read-only access gathers evidence from repositories, logs and past resolutions.',
-        'It suggests a likely cause and a fix. An engineer decides what to do.',
-        'Both agents reach their tools through the Model Context Protocol.',
-      ],
-    },
+    diagram: operationsDiagram,
     decisions: [
       {
         title: 'Write access ends at a review request',

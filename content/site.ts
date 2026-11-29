@@ -7,16 +7,19 @@ export const site = {
   company: 'Arcesium',
   companyNote: 'a D.E. Shaw Group spin-off',
   location: 'Gurugram, India',
-  coordinates: '28.46° N, 77.03° E',
   timeZone: 'Asia/Kolkata',
   // Production URL (override with NEXT_PUBLIC_SITE_URL for previews).
-  url: process.env.NEXT_PUBLIC_SITE_URL ?? 'https://hx4sh.vercel.app',
+  url: (process.env.NEXT_PUBLIC_SITE_URL ?? 'https://hx4sh.vercel.app').replace(/\/+$/, ''),
+  /** ISO date the homepage content last changed. Drives sitemap lastModified. */
+  updated: '2026-11-29',
+  title: 'Harsh Dutt | Software Engineer, Backend & Distributed Systems',
+  headline: 'Software Engineer, Backend & Distributed Systems',
   email: 'harshdatt17@gmail.com',
   resume: '/resume.pdf',
   description:
-    'Harsh Dutt is a software engineer at Arcesium building backend and distributed systems: asynchronous data pipelines, multi-tenant platforms and the tooling that keeps them reliable.',
+    'Harsh Dutt is a software engineer at Arcesium building backend and distributed systems. Case studies on data ingestion, job scheduling and reliable platforms.',
   availability:
-    'Open to backend, distributed systems and full-stack roles. Based in India, open to relocating.',
+    'Open to backend and distributed systems engineering opportunities. Based in India, open to relocating.',
 } as const;
 
 export const links = [
@@ -37,9 +40,8 @@ export const chapters = [
   { id: 'ledger', no: '01', label: 'Ledger' },
   { id: 'work', no: '02', label: 'Selected Work' },
   { id: 'on-call', no: '03', label: 'On Call' },
-  { id: 'off-the-clock', no: '04', label: 'Off the Clock' },
-  { id: 'about', no: '05', label: 'About' },
-  { id: 'contact', no: '06', label: 'Contact' },
+  { id: 'about', no: '04', label: 'About' },
+  { id: 'contact', no: '05', label: 'Contact' },
 ] as const;
 
 export const chapterNo = (id: (typeof chapters)[number]['id']) => chapters.find((c) => c.id === id)!.no;

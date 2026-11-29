@@ -1,11 +1,11 @@
 import type { StaticImageData } from 'next/image';
-import p01 from '@/public/images/otc/01.jpg';
-import p02 from '@/public/images/otc/02.jpg';
-import p03 from '@/public/images/otc/03.jpg';
-import p04 from '@/public/images/otc/04.jpg';
-import p05 from '@/public/images/otc/05.jpg';
-import p06 from '@/public/images/otc/06.jpg';
-import p07 from '@/public/images/otc/07.jpg';
+import p01 from '@/public/images/otc/sunset-mountain-ridge.jpg';
+import p02 from '@/public/images/otc/storm-clouds-snow-peaks.jpg';
+import p03 from '@/public/images/otc/limestone-cove-turquoise-water.jpg';
+import p04 from '@/public/images/otc/beach-at-sunset.jpg';
+import p05 from '@/public/images/otc/harsh-dutt-mountain-trail.jpg';
+import p06 from '@/public/images/otc/white-water-river.jpg';
+import p07 from '@/public/images/otc/snowline-rocky-peak.jpg';
 
 // Off the Clock plates. Captions describe only what is in the frame. Add a place
 // in `place` once Harsh confirms where each was taken; it renders after the caption.

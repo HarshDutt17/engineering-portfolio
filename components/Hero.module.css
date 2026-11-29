@@ -132,26 +132,6 @@
   max-width: 15ch;
 }
 
-.sub {
-  max-width: 40ch;
-  color: var(--fg-muted);
-  margin-left: clamp(0rem, 8vw, 7.5rem);
-}
-
-.available {
-  display: flex;
-  align-items: baseline;
-  gap: 0.65rem;
-  font-size: var(--step--1);
-  letter-spacing: 0.02em;
-  margin-left: clamp(0rem, 8vw, 7.5rem);
-  max-width: 44ch;
-}
-
-.available .dot {
-  transform: translateY(-0.1rem);
-}
-
 /* --- Contents ------------------------------------------------------------- */
 
 .contents {
@@ -166,7 +146,7 @@
 
 .toc {
   display: grid;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
+  grid-template-columns: repeat(5, minmax(0, 1fr));
   gap: var(--col-gap);
 }
 
@@ -210,9 +190,12 @@
   }
 }
 
-@keyframes unmask {
-  from {
-    clip-path: inset(100% 0 0 0);
+/* The portrait is revealed by a panel in the page colour that retracts upwards.
+   The photo itself is painted from the first frame, so it counts for LCP at once
+   (a clip-path or opacity reveal would hold LCP back until the animation ends). */
+@keyframes curtain {
+  to {
+    transform: scaleY(0);
   }
 }
 
@@ -234,8 +217,14 @@
   animation-delay: calc(var(--d) * 1ms);
 }
 
-:global(html.motion:not(.seen)) .frame {
-  animation: unmask 1.5s var(--ease-in-out) 0.35s both;
+:global(html.motion:not(.seen)) .frame::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--bg);
+  transform-origin: top center;
+  animation: curtain 1.5s var(--ease-in-out) 0.35s both;
+  pointer-events: none;
 }
 
 :global(html.motion:not(.seen)) .photo {
@@ -300,11 +289,6 @@
   .copy {
     grid-column: 1 / -1;
     grid-row: auto;
-  }
-
-  .sub,
-  .available {
-    margin-left: 0;
   }
 
   .statement {
