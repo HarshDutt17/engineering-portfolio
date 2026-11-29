@@ -64,7 +64,6 @@ Production is https://hx4sh.vercel.app (the default in `content/site.ts`). The p
 ## Assets
 
 - `public/images/harsh-portrait.jpg`: hero portrait (crop of the original photo)
-- `public/images/minar-night.jpg`: On Call plate (crop of the same photo)
 - `public/og.jpg`: 1200×630 social preview
 - `public/resume.pdf`: the latest résumé
 - `public/images/otc/`: Off the Clock photos, resized, with all metadata (including GPS) stripped

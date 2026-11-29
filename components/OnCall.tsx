@@ -1,7 +1,6 @@
 import { chapterNo } from '@/content/site';
-import Image from 'next/image';
 import { reliability } from '@/content/profile';
-import minar from '@/public/images/qutub-minar-night.jpg';
+import { IncidentCycle } from './IncidentCycle';
 import { Lines } from './Lines';
 import { Rich } from './Rich';
 import styles from './OnCall.module.css';
@@ -28,20 +27,7 @@ export function OnCall() {
           ]}
         />
 
-        <figure className={styles.plate} data-reveal="image">
-          <div className={styles.plateFrame} data-parallax>
-            <Image
-              src={minar}
-              alt="The Qutub Minar lit up at night above dark trees"
-              placeholder="blur"
-              sizes="(max-width: 760px) 60vw, 30vw"
-              className={styles.plateImg}
-            />
-          </div>
-          <figcaption className={styles.caption}>
-            <span>Fig. 02</span> Qutub Minar, after dark. Still standing after eight centuries.
-          </figcaption>
-        </figure>
+        <IncidentCycle className={styles.plate} />
 
         <div className={styles.copy}>
           <p className={styles.lede} data-reveal>

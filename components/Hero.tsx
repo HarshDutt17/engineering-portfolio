@@ -54,7 +54,7 @@ export function Hero() {
             />
           </div>
           <figcaption className={styles.caption} data-intro style={{ ['--d' as string]: 1300 }}>
-            <span>Fig. 00</span> Mehrauli, Delhi. After close.
+            <span>Fig. 00</span> Harsh Dutt.
           </figcaption>
         </figure>
 
