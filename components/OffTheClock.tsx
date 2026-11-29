@@ -41,33 +41,44 @@ export function OffTheClock() {
           ))}
         </ul>
 
-        <div className={styles.plates}>
-          {plates.map((p, i) => (
-            <figure
-              key={p.caption}
-              className={styles.plate}
-              data-frame={p.frame}
-              data-reveal="image"
-              style={{ ['--i' as string]: i % 2 }}
-            >
-              <div className={styles.frame}>
+        {/* Photos stay folded away until asked for; the full-size images only load once opened. */}
+        <details className={styles.album} data-reveal>
+          <summary className={styles.albumBar}>
+            <span className={styles.albumTitle}>
+              <span className="display">Photographs</span>
+              <span className={`num ${styles.albumCount}`}>{String(plates.length).padStart(2, '0')} plates</span>
+            </span>
+            <span className={styles.strip} aria-hidden="true">
+              {plates.map((p) => (
+                <Image key={p.caption} src={p.src} alt="" sizes="64px" className={styles.thumb} />
+              ))}
+            </span>
+            <span className={styles.albumAction}>
+              <span className={styles.open}>View</span>
+              <span className={styles.close}>Close</span>
+              <span className={styles.toggle} aria-hidden="true" />
+            </span>
+          </summary>
+
+          <div className={styles.plates}>
+            {plates.map((p, i) => (
+              <figure key={p.caption} className={styles.plate}>
                 <Image
                   src={p.src}
                   alt={p.alt}
                   placeholder="blur"
-                  sizes={p.frame === 'landscape' ? '(max-width: 760px) 92vw, 60vw' : '(max-width: 760px) 66vw, 36vw'}
+                  sizes="(max-width: 760px) 46vw, 30vw"
                   className={styles.photo}
-                  style={p.focus ? { objectPosition: p.focus } : undefined}
                 />
-              </div>
-              <figcaption>
-                <span className={`num ${styles.plateNo}`}>Pl. {String(i + 1).padStart(2, '0')}</span>
-                {p.caption}
-                {p.place && <span className={styles.place}>{p.place}</span>}
-              </figcaption>
-            </figure>
-          ))}
-        </div>
+                <figcaption>
+                  <span className={`num ${styles.plateNo}`}>Pl. {String(i + 1).padStart(2, '0')}</span>
+                  {p.caption}
+                  {p.place && <span className={styles.place}>{p.place}</span>}
+                </figcaption>
+              </figure>
+            ))}
+          </div>
+        </details>
       </div>
     </section>
   );
