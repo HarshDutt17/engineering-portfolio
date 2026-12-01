@@ -87,7 +87,7 @@ const KIND_LABEL: Record<EdgeKind, string> = {
   recovery: 'Failure handling / recovery',
 };
 
-export function Diagram({ data, id }: { data: DiagramData; id: string }) {
+export function Diagram({ data, id, stack }: { data: DiagramData; id: string; stack?: string[] }) {
   const ref = useRef<HTMLElement>(null);
   const byId = Object.fromEntries(data.nodes.map((n) => [n.id, n]));
   const kinds = Array.from(new Set(data.edges.map((e) => e.kind ?? 'data')));
@@ -175,6 +175,27 @@ export function Diagram({ data, id }: { data: DiagramData; id: string }) {
     };
   }, [data]);
 
+  // Rose Riot / Gotham Noir: the hovered component's note, written from the diagram's
+  // own data (its label, sub-label and connections), so it can't drift from the drawing.
+  const VB = { x: -30, y: -6, w: data.width + 60, h: data.height + 26 };
+  const note = (() => {
+    const n = focus ? byId[focus] : null;
+    if (!n) return null;
+    const lower = (t?: string) => (t ? ` (${t.toLowerCase()})` : '');
+    const out = data.edges.filter((e) => e.from === n.id && byId[e.to]).map((e) => `→ ${byId[e.to].label}${lower(e.label)}`);
+    const inn = data.edges.filter((e) => e.to === n.id && byId[e.from]).map((e) => `← ${byId[e.from].label}${lower(e.label)}`);
+    const w = n.w ?? DEFAULT_W;
+    // Nodes near the top open their note below, so it isn't clipped by the frame.
+    const below = n.y - VB.y < VB.h * 0.3;
+    return {
+      n,
+      below,
+      lines: [...inn, ...out].slice(0, 4),
+      left: ((n.x + w / 2 - VB.x) / VB.w) * 100,
+      top: ((below ? n.y + NODE_H : n.y) - VB.y) / VB.h * 100,
+    };
+  })();
+
   const marker = (k: EdgeKind) => `arrow-${id}-${k}`;
   const titleId = `${id}-diagram-title`;
   const descId = `${id}-diagram-steps`;
@@ -189,6 +210,31 @@ export function Diagram({ data, id }: { data: DiagramData; id: string }) {
         data-cursor="Explore"
       >
         <div className={styles.canvas}>
+          {/* Rose Riot / Gotham Noir only: the stack, as stickers (rose) or a spec line (gotham). */}
+          {stack && stack.length > 0 && (
+            <ul className={`themed-extra ${styles.stack}`} aria-hidden="true">
+              {stack.map((t) => (
+                <li key={t}>{t}</li>
+              ))}
+            </ul>
+          )}
+          <div className={styles.plot}>
+          {note && (
+            <div
+              className={`themed-extra ${styles.note}`}
+              data-below={note.below ? '' : undefined}
+              aria-hidden="true"
+              style={{ left: `${note.left}%`, top: `${note.top}%` }}
+            >
+              <strong>{note.n.label}</strong>
+              {note.n.sub && <span className={styles.noteSub}>{note.n.sub}</span>}
+              {note.lines.map((l) => (
+                <span key={l} className={styles.noteLine}>
+                  {l}
+                </span>
+              ))}
+            </div>
+          )}
           <svg
             viewBox={`-30 -6 ${data.width + 60} ${data.height + 26}`}
             className={styles.svg}
@@ -251,6 +297,13 @@ export function Diagram({ data, id }: { data: DiagramData; id: string }) {
                   }`}
                 >
                   <path d={r.d} markerEnd={`url(#${marker(kind)})`} />
+                  {kind === 'data' && (
+                    <circle
+                      r={3}
+                      className={`gotham-only ${styles.pulse}`}
+                      style={{ offsetPath: `path('${r.d}')`, animationDelay: `${(i * 0.7) % 4}s` }}
+                    />
+                  )}
                   {e.label && (
                     <text x={r.label.x} y={r.label.y} textAnchor={r.label.anchor} className={styles.edgeLabel}>
                       {e.label}
@@ -285,6 +338,7 @@ export function Diagram({ data, id }: { data: DiagramData; id: string }) {
               );
             })}
           </svg>
+          </div>
         </div>
       </div>
 

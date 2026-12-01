@@ -15,6 +15,17 @@ import styles from './IncidentCycle.module.css';
  */
 
 const STAGES = ['Detect', 'Investigate', 'Triage', 'Mitigate', 'Recover', 'Prevent'];
+// Rose Riot: what each stage says while the signal is on it.
+const SAYS = ['Detected!', 'Investigating…', 'Triaging…', 'Mitigating…', 'Recovered!', 'Prevented.'];
+// Gotham Noir: the case-status stamp while the signal is on each stage.
+const STAMPS: { text: string; tone: 'alert' | 'amber' | 'gold' }[] = [
+  { text: 'Signal detected', tone: 'alert' },
+  { text: 'Under investigation', tone: 'amber' },
+  { text: 'Triaged', tone: 'amber' },
+  { text: 'Contained', tone: 'amber' },
+  { text: 'Recovered', tone: 'gold' },
+  { text: 'Case closed', tone: 'gold' },
+];
 
 const CX = 260;
 const CY = 240;
@@ -160,13 +171,52 @@ export function IncidentCycle({ className }: { className?: string }) {
           data-on=""
         />
 
+        {/* Gotham Noir only: a radar sweep inside the dial. */}
+        <g className={`gotham-only ${styles.radar}`} aria-hidden="true">
+          <path
+            d={`M ${CX} ${CY} L ${CX} ${CY - (R - 46)} A ${R - 46} ${R - 46} 0 0 1 ${r2(CX + (R - 46) * Math.sin(0.6))} ${r2(CY - (R - 46) * Math.cos(0.6))} Z`}
+            className={styles.sweep}
+          />
+        </g>
+
         {STAGES.map((name, i) => {
           const [x, y] = at(i);
           const [lx, ly] = at(i, R + 50);
           const side = Math.abs(lx - CX) < 4 ? 'middle' : lx > CX ? 'start' : 'end';
           const top = ly < CY - R;
+          const say = SAYS[i];
+          const bw = Math.round(say.length * 7.6 + 26);
+          const bx = side === 'middle' ? lx - bw / 2 : side === 'start' ? lx - 6 : lx - bw + 6;
+          const by = (top ? ly - 14 : ly - 6) - 52;
+          const stamp = STAMPS[i];
+          const sw = Math.round(stamp.text.length * 7.4 + 28);
           return (
-            <g key={name} data-stage="" data-state="done" className={styles.stage}>
+            <g
+              key={name}
+              data-stage=""
+              data-state="done"
+              data-last={i === STAGES.length - 1 ? '' : undefined}
+              className={styles.stage}
+            >
+              <g className={`riot-only ${styles.bubble}`} aria-hidden="true" style={{ transformOrigin: `${lx}px ${by + 40}px` }}>
+                <path
+                  d={`M ${bx + 14} ${by} H ${bx + bw - 14} Q ${bx + bw} ${by} ${bx + bw} ${by + 14} V ${by + 18} Q ${bx + bw} ${by + 32} ${bx + bw - 14} ${by + 32} H ${lx + 6} L ${lx - 2} ${by + 42} L ${lx - 4} ${by + 32} H ${bx + 14} Q ${bx} ${by + 32} ${bx} ${by + 18} V ${by + 14} Q ${bx} ${by} ${bx + 14} ${by} Z`}
+                />
+                <text x={bx + bw / 2} y={by + 21} textAnchor="middle">
+                  {say}
+                </text>
+              </g>
+              <g
+                className={`gotham-only ${styles.stamp}`}
+                data-tone={stamp.tone}
+                aria-hidden="true"
+                transform={`rotate(-7 ${CX} ${CY + 60})`}
+              >
+                <rect x={CX - sw / 2} y={CY + 46} width={sw} height={26} />
+                <text x={CX} y={CY + 63} textAnchor="middle">
+                  {stamp.text}
+                </text>
+              </g>
               <circle cx={x} cy={y} r={12} className={styles.halo} />
               <circle cx={x} cy={y} r={5} className={styles.node} />
               <text x={lx} y={top ? ly - 14 : ly - 6} textAnchor={side} className={styles.no}>
@@ -178,6 +228,14 @@ export function IncidentCycle({ className }: { className?: string }) {
             </g>
           );
         })}
+
+        {/* Gotham Noir only: the stamp once the loop is complete. */}
+        <g className={`gotham-only ${styles.stamp} ${styles.restored}`} data-tone="gold" aria-hidden="true" transform={`rotate(-7 ${CX} ${CY + 60})`}>
+          <rect x={CX - 62} y={CY + 46} width={124} height={26} />
+          <text x={CX} y={CY + 63} textAnchor="middle">
+            Restored
+          </text>
+        </g>
 
         <g data-signal="" className={styles.signal} transform={`translate(${CX} ${CY - R})`}>
           <circle r={9} className={styles.signalHalo} />

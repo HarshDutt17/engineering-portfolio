@@ -204,6 +204,14 @@ html[data-theme='rose'] .cursor-label::before {
   white-space: nowrap;
 }
 
+.riot-marquee__item {
+  display: inline-flex;
+  align-items: center;
+  gap: 1.6rem;
+  text-transform: uppercase;
+  letter-spacing: 0.01em;
+}
+
 .riot-marquee__run em {
   font-weight: 340;
   color: var(--hot);
@@ -222,4 +230,9 @@ html[data-theme='rose'].motion .riot-marquee__track {
   to {
     transform: translate3d(-50%, 0, 0);
   }
+}
+
+/* Extras that only the two art-directed editions show (Rose Riot, Gotham Noir). */
+html:not([data-theme='rose']):not([data-theme='gotham']) .themed-extra {
+  display: none !important;
 }

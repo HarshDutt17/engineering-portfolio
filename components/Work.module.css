@@ -291,3 +291,475 @@
     color: var(--blush);
   }
 }
+
+.caseNo,
+.brief,
+.outcome {
+  display: none;
+}
+
+/* --- Rose Riot: the index as a scrapbook page --------------------------------
+   Each project is a Polaroid of its system sketch, pinned with a tag, with its
+   category on a sticky note. Hover lifts and straightens the card; the note
+   peels; the arrow pops as a bubble. */
+
+:global(html[data-theme='rose']) .index {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(2.5rem, 5vw, 4.5rem) clamp(1.5rem, 4vw, 4rem);
+  padding-top: 2.5rem;
+  border-top: 0;
+}
+
+:global(html[data-theme='rose']) .index > li:nth-child(even) {
+  margin-top: 3.5rem;
+}
+
+/* Polaroids at print size, not poster size: two to a row, staggered. */
+:global(html[data-theme='rose']) .index > li {
+  width: 100%;
+  max-width: 29rem;
+  justify-self: center;
+}
+
+:global(html[data-theme='rose']) .row {
+  grid-template-columns: auto 1fr;
+  grid-template-areas:
+    'shot shot'
+    'no kicker'
+    'title title';
+  align-items: center;
+  gap: 0.6rem 0.8rem;
+  padding: 0.9rem 0.9rem 1.4rem;
+  border: 0;
+  background: #fffdfb;
+  box-shadow:
+    0 1px 0 rgb(33 21 29 / 0.06),
+    0 20px 34px -22px rgb(33 21 29 / 0.6),
+    0 2px 6px rgb(33 21 29 / 0.1);
+  rotate: -1.6deg;
+  transition:
+    rotate var(--dur-2) var(--ease-out),
+    translate var(--dur-2) var(--ease-out),
+    box-shadow var(--dur-2) var(--ease-out);
+}
+
+:global(html[data-theme='rose']) .index > li:nth-child(even) .row {
+  rotate: 1.4deg;
+}
+
+:global(html[data-theme='rose']) .preview {
+  grid-area: shot;
+  position: relative;
+  top: auto;
+  right: auto;
+  width: auto;
+  display: block;
+  padding: 1.2rem;
+  opacity: 1;
+  transform: none;
+  clip-path: none;
+  border: 0;
+  box-shadow: none;
+  background:
+    radial-gradient(circle, rgb(125 22 72 / 0.12) 0.8px, transparent 1.2px) 0 0 / 8px 8px,
+    var(--surface);
+}
+
+:global(html[data-theme='rose']) .rowNo {
+  grid-area: no;
+}
+
+:global(html[data-theme='rose']) .rowTitle {
+  grid-area: title;
+  font-size: var(--step-2);
+}
+
+:global(html[data-theme='rose']) .rowPeriod {
+  display: none;
+}
+
+/* The category, on a sticky note stuck over the photo's corner. */
+:global(html[data-theme='rose']) .rowKicker {
+  grid-area: kicker;
+  position: relative;
+  z-index: 4;
+  justify-self: end;
+  margin-top: -3.2rem;
+  padding: 0.55rem 0.7rem 0.7rem;
+  background: #f4f7c8;
+  box-shadow: 0 6px 10px -6px rgb(33 21 29 / 0.5);
+  font-family: var(--font-hand), cursive;
+  font-size: 1.2rem;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--espresso);
+  rotate: 4deg;
+  transform-origin: 100% 0;
+  transition:
+    rotate var(--dur-2) var(--ease-out),
+    box-shadow var(--dur-2) var(--ease-out);
+}
+
+/* The pinned tag. */
+:global(html[data-theme='rose']) .caseNo {
+  position: absolute;
+  top: -0.85rem;
+  left: 50%;
+  z-index: 3;
+  display: block;
+  translate: -50% 0;
+  padding: 0.2rem 0.6rem 0.2rem 1.4rem;
+  border: 1.5px solid var(--espresso);
+  border-radius: 999px;
+  background: var(--hot);
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--espresso);
+  rotate: -3deg;
+}
+
+:global(html[data-theme='rose']) .caseNo::before {
+  content: '';
+  position: absolute;
+  left: 0.45rem;
+  top: 50%;
+  width: 0.5rem;
+  height: 0.5rem;
+  translate: 0 -50%;
+  border-radius: 50%;
+  background: var(--lime);
+  box-shadow: 0 0 0 1.5px var(--espresso);
+}
+
+:global(html[data-theme='rose']) .rowArrow {
+  margin-left: 0.4em;
+  padding: 0.15em 0.4em 0.2em;
+  border: 1.5px solid var(--espresso);
+  border-radius: 999px;
+  background: var(--lime);
+  font-size: 0.42em;
+  vertical-align: 0.4em;
+  transform: scale(0.3);
+  transition:
+    opacity var(--dur-1) ease,
+    transform 380ms cubic-bezier(0.3, 1.8, 0.5, 1);
+}
+
+@media (hover: hover) {
+  :global(html[data-theme='rose']) .row:hover {
+    rotate: 0deg;
+    translate: 0 -8px;
+    box-shadow:
+      0 1px 0 rgb(33 21 29 / 0.06),
+      0 30px 44px -24px rgb(33 21 29 / 0.7),
+      0 2px 6px rgb(33 21 29 / 0.1);
+  }
+
+  :global(html[data-theme='rose']) .row:hover .rowKicker {
+    rotate: 12deg;
+    box-shadow: -4px 10px 14px -6px rgb(33 21 29 / 0.5);
+    clip-path: none;
+  }
+
+  :global(html[data-theme='rose']) .row:hover .rowTitle {
+    transform: none;
+  }
+
+  :global(html[data-theme='rose']) .row:hover .rowArrow {
+    transform: none;
+  }
+}
+
+/* --- Gotham Noir: case files, set as comic panels of different sizes -------- */
+
+:global(html[data-theme='gotham']) .index {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 0.9rem;
+  border-top: 0;
+}
+
+:global(html[data-theme='gotham']) .index > li {
+  display: grid;
+}
+
+:global(html[data-theme='gotham']) .index > li:nth-child(1) {
+  grid-column: span 4;
+  grid-row: span 2;
+}
+
+:global(html[data-theme='gotham']) .index > li:nth-child(2),
+:global(html[data-theme='gotham']) .index > li:nth-child(3) {
+  grid-column: span 2;
+}
+
+:global(html[data-theme='gotham']) .index > li:nth-child(4) {
+  grid-column: span 6;
+}
+
+:global(html[data-theme='gotham']) .row {
+  position: relative;
+  align-items: start;
+  grid-template-columns: 1fr auto;
+  grid-template-areas:
+    'case period'
+    'title title'
+    'kicker kicker'
+    'brief brief'
+    'shot shot'
+    'outcome outcome';
+  align-content: start;
+  gap: 0.55rem 1rem;
+  padding: 1.1rem 1.2rem 1.3rem;
+  border: 1px solid #2a303b;
+  outline: 3px solid #000;
+  background: linear-gradient(180deg, #12151c, #0b0d12);
+  overflow: hidden;
+  transition: border-color var(--dur-2) ease;
+}
+
+/* A halftone corner, like a printed panel. */
+:global(html[data-theme='gotham']) .row::before {
+  content: '';
+  position: absolute;
+  right: 0;
+  top: 0;
+  width: 9rem;
+  height: 9rem;
+  background: radial-gradient(circle, rgb(174 183 196 / 0.16) 1px, transparent 1.5px) 0 0 / 7px 7px;
+  -webkit-mask-image: radial-gradient(circle at 100% 0, #000, transparent 70%);
+  mask-image: radial-gradient(circle at 100% 0, #000, transparent 70%);
+  pointer-events: none;
+}
+
+/* A spotlight from above on hover. */
+:global(html[data-theme='gotham']) .row::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(60% 50% at 50% 0%, rgb(231 189 82 / 0.1), transparent 70%);
+  opacity: 0;
+  transition: opacity var(--dur-2) ease;
+  pointer-events: none;
+}
+
+:global(html[data-theme='gotham']) .caseNo {
+  grid-area: case;
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+:global(html[data-theme='gotham']) .rowNo {
+  display: none;
+}
+
+:global(html[data-theme='gotham']) .rowPeriod {
+  grid-area: period;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.14em;
+}
+
+:global(html[data-theme='gotham']) .rowTitle {
+  grid-area: title;
+  font-size: var(--step-2);
+  font-weight: 340;
+}
+
+:global(html[data-theme='gotham']) .index > li:nth-child(1) .rowTitle {
+  font-size: var(--step-4);
+}
+
+:global(html[data-theme='gotham']) .rowKicker {
+  grid-area: kicker;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+:global(html[data-theme='gotham']) .brief {
+  grid-area: brief;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  max-width: 60ch;
+  font-size: var(--step--1);
+  line-height: 1.55;
+  color: var(--steel);
+}
+
+:global(html[data-theme='gotham']) .index > li:nth-child(2) .brief,
+:global(html[data-theme='gotham']) .index > li:nth-child(3) .brief {
+  display: none;
+}
+
+/* The evidence panel: the system sketch on blueprint paper. */
+:global(html[data-theme='gotham']) .preview {
+  grid-area: shot;
+  position: relative;
+  top: auto;
+  right: auto;
+  width: auto;
+  display: block;
+  margin-top: 0.4rem;
+  padding: 1.4rem 1rem 1rem;
+  opacity: 1;
+  transform: none;
+  clip-path: none;
+  border: 1px solid #262b35;
+  background:
+    linear-gradient(to right, rgb(174 183 196 / 0.06) 1px, transparent 1px) 0 0 / 16px 16px,
+    linear-gradient(to bottom, rgb(174 183 196 / 0.06) 1px, transparent 1px) 0 0 / 16px 16px,
+    #0d1016;
+}
+
+:global(html[data-theme='gotham']) .preview::before {
+  content: 'Exhibit A';
+  position: absolute;
+  left: 0.6rem;
+  top: 0.45rem;
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--olive-text);
+}
+
+:global(html[data-theme='gotham']) .index > li:nth-child(1) .row,
+:global(html[data-theme='gotham']) .index > li:nth-child(4) .row {
+  grid-template-rows: auto auto auto auto auto 1fr;
+}
+
+:global(html[data-theme='gotham']) .index > li:nth-child(1) .row {
+  grid-template-columns: 1fr 1.15fr;
+  grid-template-areas:
+    'case period'
+    'title title'
+    'kicker shot'
+    'brief shot'
+    'outcome shot'
+    '. shot';
+}
+
+:global(html[data-theme='gotham']) .index > li:nth-child(1) .brief {
+  -webkit-line-clamp: 6;
+}
+
+:global(html[data-theme='gotham']) .index > li:nth-child(4) .row {
+  grid-template-columns: 1fr 1fr;
+  grid-template-areas:
+    'case period'
+    'title shot'
+    'kicker shot'
+    'brief shot'
+    'outcome shot'
+    '. shot';
+}
+
+:global(html[data-theme='gotham']) .schematic rect {
+  fill: #0b0d12;
+  stroke: var(--steel);
+}
+
+:global(html[data-theme='gotham']) .schematic .schAccent {
+  stroke: var(--gold);
+  fill: rgb(231 189 82 / 0.12);
+}
+
+:global(html[data-theme='gotham']) .outcome {
+  grid-area: outcome;
+  display: flex;
+  align-items: baseline;
+  gap: 0.6rem;
+  margin-top: 0.3rem;
+  padding-top: 0.7rem;
+  border-top: 1px solid #262b35;
+  font-size: var(--step--1);
+  color: var(--steel);
+}
+
+.outcomeValue {
+  font-family: var(--font-display);
+  font-size: var(--step-3);
+  line-height: 1;
+  color: var(--gold);
+}
+
+@media (hover: hover) and (min-width: 900px) {
+  :global(html[data-theme='gotham']) .row:hover {
+    border-color: rgb(231 189 82 / 0.6);
+  }
+
+  :global(html[data-theme='gotham']) .row:hover::after {
+    opacity: 1;
+  }
+
+  :global(html[data-theme='gotham']) .row:hover .rowTitle {
+    transform: none;
+  }
+
+  :global(html[data-theme='gotham']) .row:hover .rowKicker,
+  :global(html[data-theme='gotham']) .row:hover .rowPeriod {
+    clip-path: none;
+  }
+}
+
+/* Panel reveal: each panel is uncovered by a mask, like a page turning. */
+:global(html[data-theme='gotham'].motion) [data-reveal='row'] .row {
+  clip-path: inset(0 0 100% 0);
+  transition:
+    clip-path 1.1s var(--ease-in-out) calc(var(--i, 0) * 140ms),
+    border-color var(--dur-2) ease;
+}
+
+:global(html[data-theme='gotham'].motion) [data-reveal='row']:global(.is-in) .row {
+  clip-path: inset(0);
+}
+
+@media (max-width: 900px) {
+  :global(html[data-theme='rose']) .index {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  :global(html[data-theme='rose']) .index > li:nth-child(even) {
+    margin-top: 0;
+  }
+
+  :global(html[data-theme='gotham']) .index > li {
+    grid-column: 1 / -1 !important;
+    grid-row: auto !important;
+  }
+
+  :global(html[data-theme='gotham']) .index > li:nth-child(1) .row,
+  :global(html[data-theme='gotham']) .index > li:nth-child(4) .row {
+    grid-template-columns: 1fr auto;
+    grid-template-areas:
+      'case period'
+      'title title'
+      'kicker kicker'
+      'brief brief'
+      'shot shot'
+      'outcome outcome';
+    grid-template-rows: none;
+  }
+}
+
+@media (max-width: 760px) {
+  :global(html[data-theme='rose']) .preview,
+  :global(html[data-theme='gotham']) .preview {
+    display: block;
+  }
+
+  :global(html[data-theme='gotham']) .rowPeriod {
+    display: block;
+  }
+}

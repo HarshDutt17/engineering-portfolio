@@ -27,6 +27,20 @@ export function Ledger() {
           backend engineering, platform development, and increasingly complex engineering challenges.
         </p>
 
+        {/* Rose Riot only: a scribbled margin note. Gotham Noir only: the file header. */}
+        <p className={`riot-only ${styles.scribble}`} aria-hidden="true">
+          newest first
+          <svg viewBox="0 0 40 50">
+            <path d="M8 4 C 22 12, 26 26, 18 44 M 18 44 L 11 36 M 18 44 L 26 38" />
+          </svg>
+        </p>
+        <p className={`gotham-only ${styles.dossier}`} aria-hidden="true">
+          <span>Personnel file</span>
+          <span>Subject: H. Dutt · Software engineer</span>
+          <span className={styles.redact} />
+          <span>Status: active</span>
+        </p>
+
         <div className={styles.table}>
           <div className={styles.headRow} aria-hidden="true">
             <span>Period</span>
@@ -37,6 +51,10 @@ export function Ledger() {
 
           {experience.map((emp, ei) => (
             <div key={`${emp.company}-${ei}`} className={styles.employer} data-reveal>
+              <span className={`themed-extra ${styles.fileRef}`} aria-hidden="true">
+                <span className="gotham-only">File {String(ei + 1).padStart(3, '0')} · </span>
+                {emp.roles.length > 1 ? `${emp.roles.length} roles` : '1 role'}
+              </span>
               <h3 className={styles.company}>
                 <span className="display">{emp.company}</span>
                 {emp.note && <span className={styles.companyNote}>{emp.note}</span>}

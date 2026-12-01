@@ -289,3 +289,30 @@ html[data-theme='gotham'].js.motion .tone-night::after {
   background-size: 250% 100%;
   background-position: calc(160% - var(--open, 1) * 160%) 0;
 }
+
+/* A low, hazy moon between the name and the portrait, half lost in cloud. */
+.gotham-sky__moon {
+  position: absolute;
+  left: 35%;
+  top: 21%;
+  width: clamp(4rem, 6.5vw, 6.5rem);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 36% 40%, rgb(255 255 255 / 0.06) 0 10%, transparent 11%),
+    radial-gradient(circle at 62% 62%, rgb(0 0 0 / 0.08) 0 8%, transparent 9%),
+    radial-gradient(circle at 40% 35%, #e9ecf1, #b9c1cc 60%, #8f98a6);
+  opacity: 0.42;
+  box-shadow:
+    0 0 40px 6px rgb(213 217 223 / 0.12),
+    0 0 140px 40px rgb(213 217 223 / 0.06);
+  -webkit-mask-image: linear-gradient(185deg, #000 55%, transparent 92%);
+  mask-image: linear-gradient(185deg, #000 55%, transparent 92%);
+}
+
+@media (max-width: 760px) {
+  .gotham-sky__moon {
+    left: 64%;
+    top: 7%;
+  }
+}

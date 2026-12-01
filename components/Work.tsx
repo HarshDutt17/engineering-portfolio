@@ -51,6 +51,10 @@ export function Work() {
           {work.map((cs, i) => (
             <li key={cs.id} data-reveal="row" style={{ ['--i' as string]: i }}>
               <a href={`#${cs.id}`} className={styles.row} data-cursor="View ↓">
+                {/* Rose Riot / Gotham Noir only: the case label (a pinned tag, or a case-file number). */}
+                <span className={`themed-extra ${styles.caseNo}`} aria-hidden="true">
+                  Case {cs.no}
+                </span>
                 <span className={`num ${styles.rowNo}`}>{cs.no}</span>
                 <span className={styles.rowTitle}>
                   <span className={styles.rowTitleText}>
@@ -65,6 +69,16 @@ export function Work() {
                 <span className={styles.preview}>
                   <Schematic cs={cs} />
                 </span>
+                {/* Gotham Noir only: the brief and the headline result, as on a case file.
+                    The same text is in the full case study below, so it's hidden from screen readers here. */}
+                <span className={`gotham-only ${styles.brief}`} aria-hidden="true">
+                  {cs.thesis}
+                </span>
+                {cs.outcomes[0] && (
+                  <span className={`gotham-only ${styles.outcome}`} aria-hidden="true">
+                    <span className={styles.outcomeValue}>{cs.outcomes[0].value}</span> {cs.outcomes[0].label}
+                  </span>
+                )}
               </a>
             </li>
           ))}

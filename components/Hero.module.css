@@ -473,15 +473,54 @@
   background: var(--fg);
 }
 
+.polaroid {
+  position: relative;
+}
+
+/* Rose Riot: the portrait as a Polaroid, a few degrees off, with the caption
+   written into its bottom margin by hand. */
+:global(html[data-theme='rose']) .polaroid {
+  rotate: -2.5deg;
+  transition: rotate var(--dur-2) var(--ease-out), translate var(--dur-2) var(--ease-out);
+}
+
+@media (hover: hover) {
+  :global(html[data-theme='rose']) .portrait:hover .polaroid {
+    rotate: -0.5deg;
+    translate: 0 -4px;
+  }
+}
+
 :global(html[data-theme='rose']) .frame {
-  outline: 1px solid var(--espresso);
-  box-shadow: 8px 8px 0 var(--hot);
+  padding: 0.75rem 0.75rem 3.6rem;
+  background: #fffdfb;
+  overflow: visible;
+  box-shadow:
+    0 1px 0 rgb(33 21 29 / 0.08),
+    0 18px 30px -18px rgb(33 21 29 / 0.55),
+    0 2px 6px rgb(33 21 29 / 0.12);
+}
+
+:global(html[data-theme='rose']) .frame .photo {
+  height: 100%;
+}
+
+:global(html[data-theme='rose']) .caption {
+  position: relative;
+  z-index: 2;
+  margin: -3rem 0 0 1.1rem;
+  rotate: -2.5deg;
+  font-family: var(--font-hand), cursive;
+  font-size: 1.45rem;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--espresso);
 }
 
 :global(html[data-theme='rose']) .caption span {
-  padding: 0.1rem 0.35rem 0;
-  background: var(--espresso);
-  color: var(--blush);
+  font-family: var(--font-hand), cursive;
+  font-size: 1.1rem;
+  color: var(--berry);
 }
 
 :global(html[data-theme='rose']) .contents {

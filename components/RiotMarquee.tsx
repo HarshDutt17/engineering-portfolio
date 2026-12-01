@@ -1,18 +1,25 @@
 /**
- * Rose Riot only: one slow ink band of what the work is about, between the
- * introduction and the chapters. Decorative (aria-hidden); the same words are
- * in the page. Still when motion is paused or reduced.
+ * Rose Riot only: one slow ink band between the introduction and the chapters.
+ * Decorative (aria-hidden). Still when motion is paused or reduced.
  */
+const PHRASES = [
+  'Built for complexity',
+  'Designed for reliability',
+  'Engineered to scale',
+  'Systems thinking',
+  'Backend engineering',
+  'Distributed architecture',
+  'Production reliability',
+];
+
 const RUN = (
   <>
-    <span>Backend engineering</span>
-    <span className="riot-marquee__star">✶</span>
-    <em>distributed systems</em>
-    <span className="riot-marquee__star">✶</span>
-    <span>Platform architecture</span>
-    <span className="riot-marquee__star">✶</span>
-    <em>on call at 3 a.m.</em>
-    <span className="riot-marquee__star">✶</span>
+    {PHRASES.map((p, i) => (
+      <span key={p} className="riot-marquee__item">
+        {i % 2 ? <em>{p}</em> : <span>{p}</span>}
+        <span className="riot-marquee__star">✳</span>
+      </span>
+    ))}
   </>
 );
 

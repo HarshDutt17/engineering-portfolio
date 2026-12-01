@@ -203,3 +203,111 @@
 :global(html[data-theme='rose']) .halo {
   stroke-width: 1.5;
 }
+
+/* --- Rose Riot: comic speech bubbles, one per stage -------------------------
+   A bubble pops while the signal is on its stage; when the loop completes, the
+   last one ("Prevented.") stays. */
+
+.bubble {
+  opacity: 0;
+  transform: scale(0.5);
+  transform-box: view-box;
+  transition:
+    opacity 160ms ease,
+    transform 420ms cubic-bezier(0.3, 1.7, 0.5, 1);
+}
+
+.bubble path {
+  fill: #fff;
+  stroke: var(--espresso);
+  stroke-width: 1.5;
+  stroke-linejoin: round;
+  filter: drop-shadow(3px 3px 0 var(--hot));
+}
+
+.bubble text {
+  font-family: var(--font-hand);
+  font-size: 19px;
+  font-weight: 700;
+  fill: var(--espresso);
+}
+
+.stage[data-state='active'] .bubble,
+.svg:has([data-feedback][data-on]) .stage[data-last] .bubble {
+  opacity: 1;
+  transform: none;
+}
+
+/* --- Gotham Noir: case-status stamps and a radar in the dial --------------- */
+
+.stamp {
+  opacity: 0;
+  transition: opacity 260ms ease;
+}
+
+.stamp rect {
+  fill: rgb(9 11 16 / 0.85);
+  stroke-width: 1.5;
+  stroke: currentColor;
+}
+
+.stamp text {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  fill: currentColor;
+}
+
+.stamp[data-tone='alert'] {
+  color: #c25a66;
+}
+.stamp[data-tone='amber'] {
+  color: #d9a441;
+}
+.stamp[data-tone='gold'] {
+  color: var(--gold, #e7bd52);
+}
+
+.stage[data-state='active'] .stamp,
+.svg:has([data-feedback][data-on]) .restored {
+  opacity: 1;
+}
+
+:global(html[data-theme='gotham']) .centre {
+  letter-spacing: 0.3em;
+}
+
+/* In Gotham the active stage glows amber until it's done, then gold. */
+:global(html[data-theme='gotham']) .stage[data-state='active'] .node {
+  fill: #d9a441;
+  stroke: #d9a441;
+}
+
+:global(html[data-theme='gotham']) .stage[data-state='done'] .node {
+  fill: var(--gold);
+  stroke: var(--gold);
+}
+
+:global(html[data-theme='gotham']) .arc {
+  stroke: var(--gold);
+}
+
+.sweep {
+  fill: rgb(231 189 82 / 0.1);
+}
+
+.radar {
+  transform-box: view-box;
+  transform-origin: 260px 240px;
+}
+
+:global(html.motion) .radar {
+  animation: radarSpin 6s linear infinite;
+}
+
+@keyframes radarSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}

@@ -1,0 +1,183 @@
+/* Sits over the portrait frame's box; everything is placed around its edges. */
+.layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  --px: 0;
+  --py: 0;
+}
+
+/* A sheet of kraft-pink paper, offset and turned the other way. */
+.paper {
+  position: absolute;
+  inset: 4% -6% 2% 6%;
+  z-index: -1;
+  background:
+    radial-gradient(circle, rgb(125 22 72 / 0.18) 0.8px, transparent 1.2px) 0 0 / 7px 7px,
+    #f3cfdf;
+  rotate: 4deg;
+  box-shadow: 0 10px 24px -14px rgb(33 21 29 / 0.5);
+}
+
+/* Washi tape: translucent, striped, with torn ends. */
+.tape {
+  position: absolute;
+  z-index: 3;
+  width: 7.5rem;
+  height: 1.7rem;
+  background: repeating-linear-gradient(-45deg, rgb(255 79 163 / 0.55) 0 7px, rgb(255 255 255 / 0.55) 7px 14px);
+  clip-path: polygon(3% 0, 97% 4%, 100% 30%, 96% 55%, 100% 80%, 97% 100%, 2% 96%, 0 70%, 4% 45%, 0 20%);
+  mix-blend-mode: multiply;
+}
+
+.tapeA {
+  top: -0.8rem;
+  left: 8%;
+  rotate: -8deg;
+}
+
+.tapeB {
+  top: -0.6rem;
+  right: 4%;
+  rotate: 11deg;
+  background: repeating-linear-gradient(90deg, rgb(215 241 113 / 0.75) 0 5px, rgb(255 255 255 / 0.5) 5px 10px);
+}
+
+/* A handwritten note off the left edge, arrow pointing at the photo. */
+.note {
+  position: absolute;
+  left: -1.5rem;
+  top: -4.4rem;
+  width: 8.5rem;
+  font-family: var(--font-hand), cursive;
+  font-size: 1.35rem;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--berry);
+  rotate: -6deg;
+}
+
+.arrow {
+  width: 3.4rem;
+  margin: -0.4rem 0 0 6.4rem;
+  overflow: visible;
+}
+
+.arrow path {
+  fill: none;
+  stroke: var(--berry);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Stickers drift against the pointer, each at its own depth (--d, px). */
+.sticker {
+  position: absolute;
+  z-index: 4;
+  display: grid;
+  place-items: center;
+  translate: calc(var(--px) * var(--d) * 1px) calc(var(--py) * var(--d) * 1px);
+  transition: translate 600ms var(--ease-out);
+  filter: drop-shadow(2px 3px 0 rgb(33 21 29 / 0.85));
+}
+
+.sticker svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.star {
+  width: 2.8rem;
+  height: 2.8rem;
+  right: -1.3rem;
+  top: 30%;
+  rotate: 14deg;
+}
+
+.star path {
+  fill: var(--lime);
+  stroke: var(--espresso);
+  stroke-width: 1.5;
+  stroke-linejoin: round;
+}
+
+.smile {
+  width: 2.6rem;
+  height: 2.6rem;
+  left: -1.1rem;
+  bottom: 18%;
+  rotate: -12deg;
+}
+
+.smile circle:first-child {
+  fill: var(--hot);
+  stroke: var(--espresso);
+  stroke-width: 1.5;
+}
+
+.ink {
+  fill: var(--espresso);
+}
+
+.inkLine {
+  fill: none;
+  stroke: var(--espresso);
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+.hi {
+  right: -0.8rem;
+  bottom: 9%;
+  padding: 0.3rem 0.75rem 0.4rem;
+  border: 1.5px solid var(--espresso);
+  border-radius: 999px;
+  background: #fff;
+  font-family: var(--font-hand), cursive;
+  font-size: 1.4rem;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--espresso);
+  rotate: 8deg;
+}
+
+/* A gentle wobble, out of step with each other. */
+:global(html.motion) .sticker {
+  animation: wobble 4.2s ease-in-out infinite alternate;
+}
+
+:global(html.motion) .smile {
+  animation-delay: -1.6s;
+}
+
+:global(html.motion) .hi {
+  animation-delay: -3s;
+}
+
+@keyframes wobble {
+  to {
+    transform: rotate(6deg) scale(1.04, 0.97);
+  }
+}
+
+@media (max-width: 1100px) {
+  .note {
+    display: none;
+  }
+}
+
+@media (max-width: 760px) {
+  .tape {
+    width: 5rem;
+  }
+
+  .star {
+    right: -0.6rem;
+  }
+
+  .smile {
+    left: -0.6rem;
+  }
+}

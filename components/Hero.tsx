@@ -5,6 +5,7 @@ import { LocalClock } from './LocalClock';
 import { Sculpture } from './Sculpture';
 import { HeroCrew } from './crew/Scenes';
 import { GothamSky } from './gotham/GothamSky';
+import { HeroStickers } from './rose/HeroStickers';
 import styles from './Hero.module.css';
 
 // The headline, set line by line; each word rises from behind its line's mask.
@@ -52,6 +53,7 @@ export function Hero() {
         <HeroCrew className={styles.crew} />
 
         <figure className={styles.portrait}>
+          <div className={styles.polaroid}>
           <div className={styles.frame}>
             <Image
               src={portrait}
@@ -62,6 +64,8 @@ export function Hero() {
               sizes="(max-width: 760px) 70vw, (max-width: 1100px) 38vw, 420px"
               className={styles.photo}
             />
+          </div>
+          <HeroStickers />
           </div>
           <figcaption className={styles.caption} data-intro style={{ ['--d' as string]: 1300 }}>
             <span>Fig. 00</span> Harsh Dutt.

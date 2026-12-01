@@ -9,6 +9,7 @@ import { SKY_FAR, SKY_NEAR, SKY_WINDOWS } from './skyline';
 export function GothamSky() {
   return (
     <div className="gotham-only gotham-sky" aria-hidden="true">
+      <div className="gotham-sky__moon" />
       <div className="gotham-sky__beam" />
       <div className="gotham-sky__fog" />
       <div className="gotham-sky__rain" />

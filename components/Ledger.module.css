@@ -231,3 +231,257 @@
 :global(html[data-theme='rose']) .stop {
   color: var(--hot);
 }
+
+.scribble,
+.dossier,
+.fileRef {
+  pointer-events: none;
+}
+
+/* --- Rose Riot: a journal. Each employer is a taped-in paper card, dates
+   sit on paper tabs, case-study links are circled by hand. -------------- */
+
+.scribble {
+  grid-column: 10 / 13;
+  grid-row: 2;
+  align-self: end;
+  justify-self: start;
+  display: flex;
+  align-items: flex-end;
+  gap: 0.2rem;
+  margin-bottom: -2.6rem;
+  font-family: var(--font-hand), cursive;
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--berry);
+  rotate: -5deg;
+}
+
+.scribble svg {
+  width: 2.2rem;
+  overflow: visible;
+}
+
+.scribble path {
+  fill: none;
+  stroke: var(--berry);
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+:global(html[data-theme='rose']) .headRow {
+  border-bottom: 0;
+}
+
+:global(html[data-theme='rose']) .employer {
+  position: relative;
+  margin-top: 2.25rem;
+  padding: 0.4rem clamp(1rem, 2.5vw, 2rem) 0.25rem;
+  border: 1px solid rgb(33 21 29 / 0.18);
+  background: #fffafc;
+  box-shadow:
+    0 1px 0 rgb(33 21 29 / 0.06),
+    0 16px 28px -22px rgb(33 21 29 / 0.6);
+}
+
+:global(html[data-theme='rose']) .employer:nth-child(odd of .employer) {
+  rotate: -0.4deg;
+}
+
+:global(html[data-theme='rose']) .employer:nth-child(even of .employer) {
+  rotate: 0.35deg;
+}
+
+/* Washi tape across the top corner of each card. */
+:global(html[data-theme='rose']) .employer::before {
+  content: '';
+  position: absolute;
+  top: -0.7rem;
+  left: 2rem;
+  width: 6.5rem;
+  height: 1.4rem;
+  background: repeating-linear-gradient(-45deg, rgb(255 79 163 / 0.5) 0 6px, rgb(255 255 255 / 0.6) 6px 12px);
+  clip-path: polygon(3% 0, 97% 6%, 100% 40%, 96% 70%, 100% 100%, 2% 94%, 0 60%, 4% 30%);
+  rotate: -3deg;
+}
+
+:global(html[data-theme='rose']) .employer:nth-child(even of .employer)::before {
+  left: auto;
+  right: 2.5rem;
+  rotate: 4deg;
+  background: repeating-linear-gradient(90deg, rgb(215 241 113 / 0.8) 0 5px, rgb(255 255 255 / 0.5) 5px 10px);
+}
+
+/* The number of roles, as a small rubber stamp beside the company. */
+:global(html[data-theme='rose']) .fileRef {
+  position: absolute;
+  top: 1.6rem;
+  right: clamp(1rem, 2.5vw, 2rem);
+  padding: 0.15rem 0.5rem;
+  border: 1.5px solid var(--berry);
+  border-radius: 3px;
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--berry);
+  rotate: 6deg;
+  opacity: 0.85;
+}
+
+/* Dates on paper tabs. */
+:global(html[data-theme='rose']) .period {
+  justify-self: start;
+  padding: 0.3rem 0.6rem 0.25rem;
+  background: #f6d3e3;
+  border: 1px solid rgb(33 21 29 / 0.25);
+  border-radius: 4px 4px 0 0;
+  color: var(--espresso);
+  rotate: -1.5deg;
+}
+
+:global(html[data-theme='rose']) .company .display {
+  font-weight: 640;
+}
+
+:global(html[data-theme='rose']) .entry + .entry {
+  border-top: 1px dashed rgb(33 21 29 / 0.25);
+}
+
+/* Case-study links circled in pen. */
+:global(html[data-theme='rose']) .pointLink {
+  position: relative;
+  padding: 0.05rem 0.35rem;
+  color: var(--berry);
+}
+
+:global(html[data-theme='rose']) .pointLink::after {
+  content: '';
+  position: absolute;
+  inset: -0.35rem -0.5rem;
+  border: 1.6px solid var(--hot);
+  border-radius: 48% 52% 45% 55% / 55% 45% 58% 42%;
+  rotate: -3deg;
+  pointer-events: none;
+}
+
+:global(html[data-theme='rose']) .points li::before {
+  content: '✦';
+  font-size: 0.75em;
+  color: var(--hot);
+}
+
+/* --- Gotham Noir: a personnel file. Panels with file references, dates as
+   stamps, and a few decorative redaction bars that never cover content. --- */
+
+.dossier {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1.5rem;
+  margin-top: clamp(2.5rem, 5vw, 4rem);
+  padding: 0.7rem 0;
+  border-block: 1px solid rgb(231 189 82 / 0.35);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--steel);
+}
+
+.dossier span:first-child {
+  color: var(--gold);
+}
+
+.redact {
+  display: inline-block;
+  width: 7rem;
+  height: 0.7rem;
+  background: #000;
+  box-shadow: inset 0 0 0 1px #262b35;
+}
+
+:global(html[data-theme='gotham']) .table {
+  margin-top: 1.5rem;
+}
+
+:global(html[data-theme='gotham']) .headRow {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.2em;
+  border-bottom-color: #262b35;
+}
+
+:global(html[data-theme='gotham']) .employer {
+  position: relative;
+  margin-top: 1rem;
+  padding: 0 clamp(1rem, 2.5vw, 2rem);
+  border: 1px solid #262b35;
+  background: linear-gradient(180deg, rgb(25 29 37 / 0.7), rgb(9 11 16 / 0.4));
+}
+
+:global(html[data-theme='gotham']) .employer::before {
+  content: '';
+  position: absolute;
+  left: -1px;
+  top: -1px;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-left: 2px solid var(--gold);
+  border-top: 2px solid var(--gold);
+}
+
+:global(html[data-theme='gotham']) .fileRef {
+  display: block;
+  padding-top: 1rem;
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+:global(html[data-theme='gotham']) .company {
+  padding-top: 0.5rem;
+}
+
+:global(html[data-theme='gotham']) .company .display {
+  font-weight: 320;
+  letter-spacing: -0.02em;
+}
+
+/* Dates as ink stamps. */
+:global(html[data-theme='gotham']) .period {
+  justify-self: start;
+  padding: 0.25rem 0.55rem;
+  border: 1.5px solid rgb(231 189 82 / 0.7);
+  outline: 1px solid rgb(231 189 82 / 0.3);
+  outline-offset: 2px;
+  color: var(--gold);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  rotate: -2deg;
+}
+
+:global(html[data-theme='gotham']) .entry + .entry {
+  border-top-color: #262b35;
+}
+
+:global(html[data-theme='gotham']) .points li::before {
+  content: '▸';
+  color: var(--gold);
+}
+
+:global(html[data-theme='gotham']) .pointLink {
+  color: var(--gold);
+  border: 1px solid rgb(231 189 82 / 0.5);
+  padding: 0.05rem 0.4rem;
+}
+
+@media (max-width: 1100px) {
+  .scribble {
+    display: none;
+  }
+}

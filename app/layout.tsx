@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from 'next';
-import { Instrument_Sans, JetBrains_Mono, Newsreader } from 'next/font/google';
+import { Caveat, Instrument_Sans, JetBrains_Mono, Newsreader } from 'next/font/google';
 import { site } from '@/content/site';
 import { Cursor } from '@/components/Cursor';
 import { Bats } from '@/components/gotham/Bats';
@@ -30,6 +30,15 @@ const jetbrains = JetBrains_Mono({
   weight: ['400'],
   variable: '--font-jetbrains',
   display: 'swap',
+});
+
+// Rose Riot's handwriting. Not preloaded: only that theme uses it.
+const caveat = Caveat({
+  subsets: ['latin'],
+  weight: ['500', '700'],
+  variable: '--font-hand',
+  display: 'swap',
+  preload: false,
 });
 
 const googleVerification = process.env.GOOGLE_SITE_VERIFICATION;
@@ -108,7 +117,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html
       lang="en"
-      className={`${newsreader.variable} ${instrument.variable} ${jetbrains.variable}`}
+      className={`${newsreader.variable} ${instrument.variable} ${jetbrains.variable} ${caveat.variable}`}
       suppressHydrationWarning
     >
       <head>

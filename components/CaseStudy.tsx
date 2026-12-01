@@ -134,7 +134,7 @@ export function CaseStudy({ cs, variant = 'summary' }: Props) {
             <Part id={`${cs.id}-architecture`} className="label" data-reveal>
               Architecture
             </Part>
-            <Diagram data={cs.diagram} id={cs.id} />
+            <Diagram data={cs.diagram} id={cs.id} stack={cs.stack} />
           </section>
         )}
 
