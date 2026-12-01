@@ -389,7 +389,7 @@
   padding: 0.55rem 0.7rem 0.7rem;
   background: #f4f7c8;
   box-shadow: 0 6px 10px -6px rgb(33 21 29 / 0.5);
-  font-family: var(--font-hand), cursive;
+  font-family: var(--hand);
   font-size: 1.2rem;
   font-weight: 700;
   line-height: 1;

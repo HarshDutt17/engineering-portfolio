@@ -510,7 +510,7 @@
   z-index: 2;
   margin: -3rem 0 0 1.1rem;
   rotate: -2.5deg;
-  font-family: var(--font-hand), cursive;
+  font-family: var(--hand);
   font-size: 1.45rem;
   font-weight: 700;
   line-height: 1;
@@ -518,7 +518,7 @@
 }
 
 :global(html[data-theme='rose']) .caption span {
-  font-family: var(--font-hand), cursive;
+  font-family: var(--hand);
   font-size: 1.1rem;
   color: var(--berry);
 }

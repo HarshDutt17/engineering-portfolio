@@ -207,23 +207,82 @@ function measure(): Geometry | null {
   };
 }
 
-/** For a path, the drawn length at which its lowest point so far passes y. */
-type Table = { len: Float32Array; maxY: Float32Array; total: number; el: SVGPathElement };
+/**
+ * For a path: a fine polyline along it (x, y, length so far) and, for each
+ * point, the lowest y reached so far. Used to find how much of the line to draw
+ * for a scroll position, and where the climber sits.
+ *
+ * Built from the path's own cubic Béziers (it is always "M … C … C …", from
+ * smooth()), not by sampling the DOM: getPointAtLength() on a page-long path
+ * cost seconds of main thread. One getTotalLength() call scales the result to
+ * the browser's exact length, so the dash offsets match what it draws.
+ */
+type Table = { x: Float32Array; y: Float32Array; len: Float32Array; maxY: Float32Array; total: number; el: SVGPathElement };
 
 function tableFor(el: SVGPathElement): Table {
+  const nums = (el.getAttribute('d') ?? '').match(/-?\d*\.?\d+(?:e[-+]?\d+)?/gi)?.map(Number) ?? [];
+  const STEPS = 16; // per Bézier segment; segments are ~36px, so a point every ~2px
+  const segs = Math.max(0, Math.floor((nums.length - 2) / 6));
+  const n = segs * STEPS + 1;
+  const x = new Float32Array(n);
+  const y = new Float32Array(n);
+  const len = new Float32Array(n);
+  const maxY = new Float32Array(n);
+  let px = nums[0] ?? 0;
+  let py = nums[1] ?? 0;
+  x[0] = px;
+  y[0] = py;
+  let k = 1;
+  let acc = 0;
+  for (let s = 0; s < segs; s++) {
+    const o = 2 + s * 6;
+    const [x1, y1, x2, y2, x3, y3] = nums.slice(o, o + 6);
+    const x0 = px;
+    const y0 = py;
+    for (let i = 1; i <= STEPS; i++) {
+      const t = i / STEPS;
+      const u = 1 - t;
+      const a = u * u * u;
+      const b = 3 * u * u * t;
+      const c = 3 * u * t * t;
+      const d = t * t * t;
+      const qx = a * x0 + b * x1 + c * x2 + d * x3;
+      const qy = a * y0 + b * y1 + c * y2 + d * y3;
+      acc += Math.hypot(qx - px, qy - py);
+      x[k] = qx;
+      y[k] = qy;
+      len[k] = acc;
+      px = qx;
+      py = qy;
+      k++;
+    }
+  }
   const total = el.getTotalLength();
-  const n = Math.max(2, Math.ceil(total / 6));
-  const len = new Float32Array(n + 1);
-  const maxY = new Float32Array(n + 1);
+  const scale = acc > 0 ? total / acc : 1;
   let m = -Infinity;
-  for (let i = 0; i <= n; i++) {
-    const l = (total * i) / n;
-    m = Math.max(m, el.getPointAtLength(l).y);
-    len[i] = l;
+  for (let i = 0; i < n; i++) {
+    len[i] *= scale;
+    m = Math.max(m, y[i]);
     maxY[i] = m;
   }
   el.style.strokeDasharray = `${total} ${total}`;
-  return { len, maxY, total, el };
+  return { x, y, len, maxY, total, el };
+}
+
+/** The point at a drawn length, interpolated along the table's polyline. */
+function pointAt(t: Table, l: number) {
+  const last = t.len.length - 1;
+  if (l <= 0) return { x: t.x[0], y: t.y[0] };
+  if (l >= t.len[last]) return { x: t.x[last], y: t.y[last] };
+  let lo = 0;
+  let hi = last;
+  while (hi - lo > 1) {
+    const mid = (lo + hi) >> 1;
+    if (t.len[mid] <= l) lo = mid;
+    else hi = mid;
+  }
+  const f = (l - t.len[lo]) / Math.max(1e-6, t.len[hi] - t.len[lo]);
+  return { x: t.x[lo] + (t.x[hi] - t.x[lo]) * f, y: t.y[lo] + (t.y[hi] - t.y[lo]) * f };
 }
 
 function drawnAt(t: Table, y: number) {
@@ -286,8 +345,8 @@ export function Thread() {
       if (!live) climbY.current = target;
       const y = climbY.current;
       const len = drawnAt(main, y);
-      const a = main.el.getPointAtLength(len);
-      const b = main.el.getPointAtLength(Math.min(main.total, len + 6));
+      const a = pointAt(main, len);
+      const b = pointAt(main, Math.min(main.total, len + 6));
       const tilt = clamp((-Math.atan2(b.x - a.x, b.y - a.y) * 180) / Math.PI, -12, 12);
       climber.setAttribute('transform', `translate(${a.x.toFixed(1)} ${a.y.toFixed(1)}) rotate(${tilt.toFixed(1)})`);
       climber.toggleAttribute('data-on', !live || y < tip - 20);
@@ -309,7 +368,11 @@ export function Thread() {
   useEffect(() => {
     let t = 0;
     t0.current = performance.now();
-    const run = () => setG(measure());
+    // Keep the previous geometry (and skip the re-render) when nothing moved.
+    const run = () => {
+      const next = measure();
+      setG((prev) => (prev && next && JSON.stringify(prev) === JSON.stringify(next) ? prev : next));
+    };
     const later = () => {
       clearTimeout(t);
       t = window.setTimeout(run, 160);

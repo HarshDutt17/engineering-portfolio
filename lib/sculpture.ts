@@ -271,11 +271,12 @@ function buildMesh(seg: number) {
   return { verts: new Float32Array(verts), edge: new Float32Array(edge), idx: new Uint32Array(idx) };
 }
 
+// Statuses are checked only once compilation has finished (see createSculpture):
+// asking straight away makes the main thread wait for the GPU driver.
 function compile(gl: WebGL2RenderingContext, type: number, src: string) {
   const sh = gl.createShader(type)!;
   gl.shaderSource(sh, src);
   gl.compileShader(sh);
-  if (!gl.getShaderParameter(sh, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(sh) || 'shader');
   return sh;
 }
 
@@ -308,17 +309,19 @@ export function createSculpture(canvas: HTMLCanvasElement, opts: Options): Sculp
   });
   if (!gl) return null;
 
-  let prog: WebGLProgram;
-  try {
-    prog = gl.createProgram()!;
-    gl.attachShader(prog, compile(gl, gl.VERTEX_SHADER, VERT));
-    gl.attachShader(prog, compile(gl, gl.FRAGMENT_SHADER, FRAG));
-    gl.linkProgram(prog);
-    if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(prog) || 'link');
-  } catch (e) {
-    console.warn('Sculpture unavailable:', e);
-    return null;
-  }
+  // Compile and link without waiting. With KHR_parallel_shader_compile the driver
+  // works in the background and we check once per frame whether it has finished;
+  // only then is anything drawn. The sculpture still fades in on its first frame,
+  // exactly as before, but the page is never frozen while the GPU compiles.
+  const parallel = gl.getExtension('KHR_parallel_shader_compile') as { COMPLETION_STATUS_KHR: number } | null;
+  const prog = gl.createProgram()!;
+  const vs = compile(gl, gl.VERTEX_SHADER, VERT);
+  const fs = compile(gl, gl.FRAGMENT_SHADER, FRAG);
+  gl.attachShader(prog, vs);
+  gl.attachShader(prog, fs);
+  gl.linkProgram(prog);
+  let ready = false;
+  let wantRun = false;
 
   const mesh = buildMesh(420);
   const vao = gl.createVertexArray();
@@ -337,18 +340,14 @@ export function createSculpture(canvas: HTMLCanvasElement, opts: Options): Sculp
   gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, ib);
   gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, mesh.idx, gl.STATIC_DRAW);
 
-  gl.useProgram(prog);
-  const u = (n: string) => gl.getUniformLocation(prog, n);
-  const U = {
-    proj: u('uProj'), view: u('uView'), model: u('uModel'), time: u('uTime'), live: u('uLive'),
-    cam: u('uCam'), key: u('uKey'), tint: u('uEnvTint'), level: u('uEnvLevel'), exposure: u('uExposure'),
-    keyCol: u('uKeyCol'), rimCol: u('uRimCol'), rose: u('uRose'), gotham: u('uGotham'), spider: u('uSpider'),
-  };
+  const NAMES = {
+    proj: 'uProj', view: 'uView', model: 'uModel', time: 'uTime', live: 'uLive',
+    cam: 'uCam', key: 'uKey', tint: 'uEnvTint', level: 'uEnvLevel', exposure: 'uExposure',
+    keyCol: 'uKeyCol', rimCol: 'uRimCol', rose: 'uRose', gotham: 'uGotham', spider: 'uSpider',
+  } as const;
+  type Uniforms = Record<keyof typeof NAMES, WebGLUniformLocation | null>;
+  let U = {} as Uniforms;
   const CAM_Z = 5.3;
-  gl.uniformMatrix4fv(U.view, false, new Float32Array([1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, -CAM_Z, 1]));
-  gl.uniform3f(U.cam, 0, 0, CAM_Z);
-  gl.enable(gl.DEPTH_TEST);
-  gl.clearColor(0, 0, 0, 0);
 
   let mode = opts.theme;
   const applyTheme = () => {
@@ -393,8 +392,6 @@ export function createSculpture(canvas: HTMLCanvasElement, opts: Options): Sculp
       gl.uniform3f(U.rimCol, 1.0, 0.46, 0.72);
     }
   };
-  applyTheme();
-
   // Springs give natural acceleration and settling; nothing snaps.
   const state = { px: 0, py: 0, near: 0, sp: 0 };
   const target = { px: 0, py: 0, near: 0, sp: 0 };
@@ -408,6 +405,7 @@ export function createSculpture(canvas: HTMLCanvasElement, opts: Options): Sculp
   let disposed = false;
 
   const resize = () => {
+    if (!ready) return;
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
     const w = Math.max(1, Math.round(canvas.clientWidth * dpr));
     const h = Math.max(1, Math.round(canvas.clientHeight * dpr));
@@ -420,6 +418,7 @@ export function createSculpture(canvas: HTMLCanvasElement, opts: Options): Sculp
   };
 
   const draw = (live: boolean) => {
+    if (!ready) return;
     const sp = live ? state.sp : 0;
     const px = live ? state.px : 0;
     const py = live ? state.py : 0;
@@ -467,10 +466,50 @@ export function createSculpture(canvas: HTMLCanvasElement, opts: Options): Sculp
   };
   canvas.addEventListener('webglcontextlost', onLost);
 
-  resize();
+  // Runs once the program has finished linking: check it, then set everything up
+  // and do whatever was asked for in the meantime (a still frame or the animation).
+  let poll = 0;
+  const setup = () => {
+    if (disposed) return;
+    if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) {
+      const log = gl.getShaderInfoLog(vs) || gl.getShaderInfoLog(fs) || gl.getProgramInfoLog(prog) || 'link';
+      console.warn('Sculpture unavailable:', log);
+      opts.onLost?.();
+      return;
+    }
+    gl.useProgram(prog);
+    U = Object.fromEntries(Object.entries(NAMES).map(([k, n]) => [k, gl.getUniformLocation(prog, n)])) as Uniforms;
+    gl.uniformMatrix4fv(U.view, false, new Float32Array([1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, -CAM_Z, 1]));
+    gl.uniform3f(U.cam, 0, 0, CAM_Z);
+    gl.enable(gl.DEPTH_TEST);
+    gl.clearColor(0, 0, 0, 0);
+    ready = true;
+    applyTheme();
+    resize();
+    if (wantRun) {
+      wantRun = false;
+      api.start();
+    } else draw(false);
+  };
+  const waitForLink = () => {
+    poll = 0;
+    if (disposed) return;
+    if (parallel && !gl.getProgramParameter(prog, parallel.COMPLETION_STATUS_KHR)) {
+      poll = requestAnimationFrame(waitForLink);
+      return;
+    }
+    setup();
+  };
+  // Without the extension there is nothing to wait for asynchronously; give the
+  // page one frame first, as before, then link status is read once.
+  poll = requestAnimationFrame(waitForLink);
 
-  return {
+  const api: Sculpture = {
     start() {
+      if (!ready) {
+        wantRun = true;
+        return;
+      }
       if (running || disposed) return;
       running = true;
       last = 0;
@@ -482,6 +521,7 @@ export function createSculpture(canvas: HTMLCanvasElement, opts: Options): Sculp
     },
     still() {
       if (disposed) return;
+      wantRun = false;
       this.stop();
       time = 0;
       speed = 0;
@@ -498,6 +538,7 @@ export function createSculpture(canvas: HTMLCanvasElement, opts: Options): Sculp
     },
     theme(m) {
       mode = m;
+      if (!ready) return;
       applyTheme();
       if (!running) draw(false);
     },
@@ -507,6 +548,7 @@ export function createSculpture(canvas: HTMLCanvasElement, opts: Options): Sculp
     },
     destroy() {
       disposed = true;
+      cancelAnimationFrame(poll);
       this.stop();
       canvas.removeEventListener('webglcontextlost', onLost);
       gl.deleteBuffer(vb);
@@ -514,6 +556,9 @@ export function createSculpture(canvas: HTMLCanvasElement, opts: Options): Sculp
       gl.deleteBuffer(ib);
       gl.deleteVertexArray(vao);
       gl.deleteProgram(prog);
+      gl.deleteShader(vs);
+      gl.deleteShader(fs);
     },
   };
+  return api;
 }

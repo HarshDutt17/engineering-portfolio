@@ -37,12 +37,18 @@ html[data-theme='spider'] body::after {
   mix-blend-mode: overlay;
 }
 
-/* On the root, not the body: a body background would paint over the swing layer. */
-html[data-theme='spider'] {
+/* The city glow: a fixed layer behind everything (below the swing layer), not
+   background-attachment: fixed, which repaints the whole viewport on every
+   scroll frame. Same gradients, composited once. */
+html[data-theme='spider'] body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  pointer-events: none;
   background-image:
     radial-gradient(60% 40% at 0% 0%, rgb(232 35 58 / 0.1), transparent 70%),
     radial-gradient(50% 40% at 100% 30%, rgb(77 163 255 / 0.08), transparent 70%);
-  background-attachment: fixed;
 }
 
 /* Night chapters keep the page's own colour, so the swing stays visible. */

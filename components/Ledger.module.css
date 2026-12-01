@@ -250,7 +250,7 @@
   align-items: flex-end;
   gap: 0.2rem;
   margin-bottom: -2.6rem;
-  font-family: var(--font-hand), cursive;
+  font-family: var(--hand);
   font-size: 1.5rem;
   font-weight: 700;
   color: var(--berry);

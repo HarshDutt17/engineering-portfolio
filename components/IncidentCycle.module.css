@@ -226,7 +226,7 @@
 }
 
 .bubble text {
-  font-family: var(--font-hand);
+  font-family: var(--hand);
   font-size: 19px;
   font-weight: 700;
   fill: var(--espresso);

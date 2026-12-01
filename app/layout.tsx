@@ -34,6 +34,9 @@ const jetbrains = JetBrains_Mono({
   weight: ['400'],
   variable: '--font-jetbrains',
   display: 'swap',
+  // Only small captions use it, and its fallback is metric-matched, so it needn't
+  // compete with the page's critical requests on a slow connection.
+  preload: false,
 });
 
 // Rose Riot's handwriting. Not preloaded: only that theme uses it.

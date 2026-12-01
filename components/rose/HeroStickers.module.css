@@ -49,7 +49,7 @@
   left: -1.5rem;
   top: -4.4rem;
   width: 8.5rem;
-  font-family: var(--font-hand), cursive;
+  font-family: var(--hand);
   font-size: 1.35rem;
   font-weight: 700;
   line-height: 1;
@@ -135,7 +135,7 @@
   border: 1.5px solid var(--espresso);
   border-radius: 999px;
   background: #fff;
-  font-family: var(--font-hand), cursive;
+  font-family: var(--hand);
   font-size: 1.4rem;
   font-weight: 700;
   line-height: 1;

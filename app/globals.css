@@ -105,6 +105,9 @@ html[data-theme='rose'] {
   --berry: #7d1648;
   --lime: #d7f171;
   --rose-surface: #fceff4;
+  /* The handwriting face, defined only here: elements that use var(--hand) in
+     other themes get no font-family at all, so the browser never fetches it. */
+  --hand: var(--font-hand), cursive;
 
   --bg: var(--blush);
   --fg: var(--espresso);
