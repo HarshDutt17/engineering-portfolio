@@ -9,6 +9,17 @@ function Schematic({ cs }: { cs: CaseStudyData }) {
   const d = cs.diagram;
   return (
     <svg viewBox={`-10 -10 ${d.width + 20} ${d.height + 20}`} className={styles.schematic} aria-hidden="true">
+      {/* Gallery only: the connections, drawn as fine lines between component centres. */}
+      <g className={`gallery-only ${styles.schEdges}`}>
+        {d.edges.map((e, i) => {
+          const a = d.nodes.find((n) => n.id === e.from);
+          const b = d.nodes.find((n) => n.id === e.to);
+          if (!a || !b) return null;
+          const ax = a.x + (a.w ?? 168) / 2;
+          const bx = b.x + (b.w ?? 168) / 2;
+          return <path key={i} d={`M${ax} ${a.y + 36} L${bx} ${b.y + 36}`} data-kind={e.kind ?? 'data'} />;
+        })}
+      </g>
       {d.nodes.map((n) => (
         <rect
           key={n.id}
@@ -56,6 +67,9 @@ export function Work() {
                   Case {cs.no}
                 </span>
                 <span className={`num ${styles.rowNo}`}>{cs.no}</span>
+                <span className={`gallery-only ${styles.plate}`} aria-hidden="true">
+                  Plate {cs.no} · {cs.period}
+                </span>
                 <span className={styles.rowTitle}>
                   <span className={styles.rowTitleText}>
                     {cs.short}

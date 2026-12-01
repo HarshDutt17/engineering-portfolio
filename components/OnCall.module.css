@@ -421,3 +421,20 @@
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+
+/* --- Gallery: the atelier, on espresso ------------------------------------- */
+
+:global(html[data-theme='light']) .title {
+  font-weight: 260;
+}
+
+:global(html[data-theme='light']) .value {
+  font-weight: 260;
+  font-style: italic;
+}
+
+:global(html[data-theme='light']) .stepNo {
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}

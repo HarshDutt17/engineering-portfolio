@@ -13,6 +13,7 @@ import './globals.css';
 import './rose.css';
 import './gotham.css';
 import './spider.css';
+import './gallery.css';
 
 const newsreader = Newsreader({
   subsets: ['latin'],

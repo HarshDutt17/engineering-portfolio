@@ -732,3 +732,161 @@
     text-shadow: -2px 1px 0 rgb(232 35 58 / 0.8), 2px -1px 0 rgb(77 163 255 / 0.8);
   }
 }
+
+
+/* --- Gallery: the monograph cover ------------------------------------------
+   An edition line set vertically in the margin, the portrait mounted in a
+   passe-partout, a drawing note on the sculpture, a hairline orbit behind it. */
+
+.edition,
+.sculptNote {
+  position: relative;
+  pointer-events: none;
+}
+
+.edition {
+  grid-column: 1 / 2;
+  grid-row: 2;
+  align-self: end;
+  justify-self: start;
+  display: flex;
+  gap: 1.4rem;
+  margin: 0 0 0.4rem;
+  writing-mode: vertical-rl;
+  rotate: 180deg;
+  font-size: 0.66rem;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  color: var(--fg-muted);
+}
+
+.edition span + span::before {
+  content: '';
+  display: inline-block;
+  width: 1px;
+  height: 1.4rem;
+  margin-bottom: 1.4rem;
+  background: var(--rule);
+  vertical-align: middle;
+}
+
+.sculptNote {
+  grid-column: 6 / 9;
+  grid-row: 2;
+  align-self: end;
+  justify-self: end;
+  display: grid;
+  gap: 0.2rem;
+  max-width: 12rem;
+  margin: 0 1.5rem 0.4rem 0;
+  padding-top: 0.6rem;
+  border-top: 1px solid var(--rule);
+  font-family: var(--font-display);
+  font-size: 0.92rem;
+  font-style: italic;
+  line-height: 1.35;
+  color: var(--fg-muted);
+}
+
+.sculptNo {
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  font-style: normal;
+  letter-spacing: 0.08em;
+  color: var(--fg);
+}
+
+.caption .plateNote {
+  padding: 0;
+  background: none;
+  font-family: var(--font-display);
+  font-size: var(--step--1);
+  font-style: italic;
+  letter-spacing: 0;
+  color: var(--fg-muted);
+}
+
+:global(html[data-theme='light']) .sculpture::before {
+  content: '';
+  position: absolute;
+  inset: 4%;
+  border: 1px solid color-mix(in srgb, var(--fg) 9%, transparent);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+:global(html[data-theme='light']) .sculpture::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: -2%;
+  bottom: -2%;
+  width: 1px;
+  background: linear-gradient(transparent, color-mix(in srgb, var(--fg) 9%, transparent) 20% 80%, transparent);
+  pointer-events: none;
+}
+
+:global(html[data-theme='light']) .name {
+  font-weight: 280;
+  letter-spacing: -0.055em;
+}
+
+:global(html[data-theme='light']) .nameIndent {
+  font-style: italic;
+  font-weight: 260;
+}
+
+:global(html[data-theme='light']) .stop {
+  font-style: normal;
+}
+
+:global(html[data-theme='light']) .statement em {
+  color: var(--accent);
+}
+
+/* The portrait, mounted: a pale passe-partout, a hairline, a soft lift. */
+:global(html[data-theme='light']) .frame {
+  padding: clamp(0.7rem, 1.2vw, 1.1rem);
+  background: #faf8f3;
+  outline: 1px solid var(--rule);
+  box-shadow:
+    0 1px 0 rgb(29 27 24 / 0.04),
+    0 28px 50px -30px rgb(29 27 24 / 0.45);
+}
+
+:global(html[data-theme='light']) .frame .photo {
+  height: 100%;
+}
+
+:global(html[data-theme='light']) .caption {
+  align-items: baseline;
+  flex-wrap: wrap;
+}
+
+:global(html[data-theme='light']) .meta {
+  letter-spacing: 0.18em;
+}
+
+:global(html[data-theme='light']) .tocNo {
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  font-style: italic;
+  color: var(--accent);
+}
+
+:global(html[data-theme='light']) .contents {
+  border-top-color: var(--fg);
+}
+
+@media (max-width: 1100px) {
+  .edition,
+  .sculptNote {
+    display: none !important;
+  }
+}
+
+/* Rose Riot: the scrapbook dressing may hang off the portrait's right edge;
+   keep it from widening the page. */
+:global(html[data-theme='rose']) .hero {
+  overflow-x: clip;
+}

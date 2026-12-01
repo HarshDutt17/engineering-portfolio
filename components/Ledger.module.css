@@ -579,3 +579,90 @@
 :global(html[data-theme='spider']) .pointLink {
   color: var(--spider-yellow);
 }
+
+
+/* --- Gallery: a career archive ------------------------------------------------
+   Each role carries its start year as a large faded numeral in the margin;
+   companies set large in roman, roles in italic; dates as small caps. */
+
+.year {
+  position: absolute;
+  right: 0;
+  bottom: 1.2rem;
+  z-index: -1;
+  font-family: var(--font-display);
+  font-size: clamp(3.5rem, 2rem + 6vw, 8rem);
+  font-weight: 200;
+  font-style: italic;
+  line-height: 0.8;
+  letter-spacing: -0.04em;
+  color: color-mix(in srgb, var(--fg) 7%, transparent);
+  pointer-events: none;
+}
+
+:global(html[data-theme='light']) .entry,
+:global(html[data-theme='light']) .employer {
+  position: relative;
+  isolation: isolate;
+}
+
+:global(html[data-theme='light']) .headRow {
+  font-size: 0.68rem;
+  letter-spacing: 0.24em;
+}
+
+:global(html[data-theme='light']) .company {
+  padding-top: 2.6rem;
+}
+
+:global(html[data-theme='light']) .company :global(.display) {
+  font-size: var(--step-4);
+  font-weight: 280;
+  letter-spacing: -0.04em;
+}
+
+:global(html[data-theme='light']) .role {
+  font-style: italic;
+  font-size: var(--step-2);
+  line-height: 1.1;
+}
+
+:global(html[data-theme='light']) .period {
+  font-family: var(--font-body);
+  font-size: 0.7rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+/* A vertical hairline between the date column and the rest. */
+:global(html[data-theme='light']) .summary,
+:global(html[data-theme='light']) .pointsRow {
+  background: linear-gradient(var(--rule), var(--rule)) calc(3 / 14 * 100% + var(--col-gap) * 0.1) 0 / 1px 100% no-repeat;
+}
+
+:global(html[data-theme='light']) .points li::before {
+  content: '';
+  top: 0.75em;
+  width: 0.7rem;
+  height: 1px;
+  background: var(--accent);
+}
+
+:global(html[data-theme='light']) .pointLink {
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  font-style: italic;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+@media (max-width: 1100px) {
+  :global(html[data-theme='light']) .summary,
+  :global(html[data-theme='light']) .pointsRow {
+    background: none;
+  }
+
+  .year {
+    font-size: 3.5rem;
+  }
+}

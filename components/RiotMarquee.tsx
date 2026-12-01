@@ -25,10 +25,12 @@ const RUN = (
 
 export function RiotMarquee() {
   return (
-    <div className="riot-only riot-marquee" aria-hidden="true">
-      <div className="riot-marquee__track">
-        <p className="riot-marquee__run">{RUN}</p>
-        <p className="riot-marquee__run">{RUN}</p>
+    <div className="riot-only riot-marquee-clip" aria-hidden="true">
+      <div className="riot-marquee">
+        <div className="riot-marquee__track">
+          <p className="riot-marquee__run">{RUN}</p>
+          <p className="riot-marquee__run">{RUN}</p>
+        </div>
       </div>
     </div>
   );

@@ -49,6 +49,17 @@ export function Hero() {
           ✶ Engineering, seriously.
         </span>
 
+        {/* Gallery only: the monograph's edition line, and a drawing note on the sculpture. */}
+        <p className={`gallery-only ${styles.edition}`} aria-hidden="true">
+          <span>Monograph</span>
+          <span>Vol. I</span>
+          <span>MMXXVI</span>
+        </p>
+        <p className={`gallery-only ${styles.sculptNote}`} aria-hidden="true">
+          <span className={styles.sculptNo}>Fig. 01</span>
+          <span>Interlock: three ribbons, no two linked, none removable.</span>
+        </p>
+
         <Sculpture className={styles.sculpture} />
         <HeroCrew className={styles.crew} />
 
@@ -69,6 +80,7 @@ export function Hero() {
           </div>
           <figcaption className={styles.caption} data-intro style={{ ['--d' as string]: 1300 }}>
             <span>Fig. 00</span> Harsh Dutt.
+            <span className={`gallery-only ${styles.plateNote}`}>Mehrauli, Delhi, at night.</span>
           </figcaption>
         </figure>
 

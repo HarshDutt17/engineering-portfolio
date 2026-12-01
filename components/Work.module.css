@@ -930,3 +930,218 @@
     display: block;
   }
 }
+
+
+/* --- Gallery: the main exhibition ----------------------------------------------
+   Each case study hangs as a plate: its system drawing, large and mounted, with
+   the number, caption and title set beside it. Plates alternate sides and sizes. */
+
+.plate,
+.schEdges {
+  display: none;
+}
+
+:global(html[data-theme='light']) .index {
+  display: grid;
+  gap: clamp(4rem, 9vw, 8rem);
+  border-top: 0;
+  margin-top: clamp(4rem, 9vw, 8rem);
+}
+
+:global(html[data-theme='light']) .row {
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  grid-template-areas:
+    'art art art art art art art . no no no no'
+    'art art art art art art art . plate plate plate plate'
+    'art art art art art art art . title title title title'
+    'art art art art art art art . kicker kicker kicker kicker';
+  grid-template-rows: auto auto auto 1fr;
+  align-items: start;
+  column-gap: var(--col-gap);
+  row-gap: 0.7rem;
+  padding: 0;
+  border-bottom: 0;
+}
+
+:global(html[data-theme='light']) .index > li:nth-child(even) .row {
+  grid-template-areas:
+    'no no no no . art art art art art art art'
+    'plate plate plate plate . art art art art art art art'
+    'title title title title . art art art art art art art'
+    'kicker kicker kicker kicker . art art art art art art art';
+}
+
+/* Varying the scale: the third plate is narrower and set lower. */
+:global(html[data-theme='light']) .index > li:nth-child(3) .row {
+  grid-template-areas:
+    '. art art art art art . no no no no no'
+    '. art art art art art . plate plate plate plate plate'
+    '. art art art art art . title title title title title'
+    '. art art art art art . kicker kicker kicker kicker kicker';
+}
+
+:global(html[data-theme='light']) .preview {
+  grid-area: art;
+  position: relative;
+  top: auto;
+  right: auto;
+  width: auto;
+  display: block;
+  padding: clamp(1.5rem, 3vw, 3rem);
+  opacity: 1;
+  transform: none;
+  clip-path: none;
+  background:
+    linear-gradient(to right, color-mix(in srgb, var(--olive) 7%, transparent) 1px, transparent 1px) 0 0 / 24px 24px,
+    linear-gradient(to bottom, color-mix(in srgb, var(--olive) 7%, transparent) 1px, transparent 1px) 0 0 / 24px 24px,
+    #f7f4ee;
+  outline: 1px solid var(--rule);
+  outline-offset: 10px;
+  box-shadow: 0 30px 60px -40px rgb(29 27 24 / 0.5);
+  transition:
+    transform 1.2s var(--ease-out),
+    box-shadow 1.2s var(--ease-out);
+}
+
+:global(html[data-theme='light']) .rowNo {
+  grid-area: no;
+  font-family: var(--font-display);
+  font-size: clamp(4rem, 2rem + 6vw, 8rem);
+  font-weight: 200;
+  font-style: italic;
+  line-height: 0.8;
+  letter-spacing: -0.04em;
+  color: color-mix(in srgb, var(--fg) 14%, transparent);
+}
+
+:global(html[data-theme='light']) .plate {
+  grid-area: plate;
+  display: block;
+  padding-bottom: 0.7rem;
+  border-bottom: 1px solid var(--rule);
+  font-size: 0.68rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--fg-muted);
+}
+
+:global(html[data-theme='light']) .rowTitle {
+  grid-area: title;
+  font-size: var(--step-3);
+  font-weight: 300;
+  line-height: 1.02;
+  letter-spacing: -0.03em;
+}
+
+:global(html[data-theme='light']) .rowKicker {
+  grid-area: kicker;
+  font-family: var(--font-display);
+  font-size: var(--step-0);
+  font-style: italic;
+  color: var(--fg-muted);
+}
+
+:global(html[data-theme='light']) .rowPeriod {
+  display: none;
+}
+
+:global(html[data-theme='light']) .rowArrow {
+  opacity: 1;
+  transform: none;
+  font-size: 0.4em;
+  vertical-align: 0.6em;
+}
+
+:global(html[data-theme='light']) .schematic {
+  transform: none;
+}
+
+:global(html[data-theme='light']) .schematic rect {
+  fill: #fbf9f5;
+  stroke: var(--fg);
+  stroke-width: 1;
+}
+
+:global(html[data-theme='light']) .schematic .schAccent {
+  stroke: var(--accent);
+  fill: color-mix(in srgb, var(--accent) 10%, #fbf9f5);
+}
+
+:global(html[data-theme='light']) .schEdges {
+  display: inline;
+}
+
+:global(html[data-theme='light']) .schEdges path {
+  fill: none;
+  stroke: color-mix(in srgb, var(--fg) 45%, transparent);
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+}
+
+:global(html[data-theme='light']) .schEdges path[data-kind='dependency'] {
+  stroke-dasharray: 3 4;
+}
+
+:global(html[data-theme='light']) .schEdges path[data-kind='recovery'] {
+  stroke: var(--accent);
+  stroke-dasharray: 5 4;
+}
+
+@media (hover: hover) and (min-width: 900px) {
+  :global(html[data-theme='light']) .row:hover .preview {
+    transform: translateY(-6px);
+    box-shadow: 0 40px 70px -40px rgb(29 27 24 / 0.6);
+  }
+
+  :global(html[data-theme='light']) .row:hover .rowTitle {
+    transform: none;
+    font-style: italic;
+  }
+
+  :global(html[data-theme='light']) .row:hover .rowNo {
+    color: var(--accent);
+  }
+
+  :global(html[data-theme='light']) .row:hover .rowKicker {
+    clip-path: none;
+  }
+}
+
+/* The plate is uncovered by a slow mask as it arrives. */
+:global(html[data-theme='light']):global(.motion) [data-reveal='row'] .preview {
+  clip-path: inset(0 0 100% 0);
+  transition:
+    clip-path 1.6s var(--ease-in-out) 120ms,
+    transform 1.2s var(--ease-out),
+    box-shadow 1.2s var(--ease-out);
+}
+
+:global(html[data-theme='light']):global(.motion) [data-reveal='row']:global(.is-in) .preview {
+  clip-path: inset(-12px);
+}
+
+:global(html[data-theme='light']):global(.motion) [data-reveal='row'] :is(.rowNo, .plate, .rowKicker) {
+  opacity: 0;
+  transition:
+    opacity 1.2s var(--ease-out) 500ms,
+    color var(--dur-1) ease;
+}
+
+:global(html[data-theme='light']):global(.motion) [data-reveal='row']:global(.is-in) :is(.rowNo, .plate, .rowKicker) {
+  opacity: 1;
+}
+
+@media (max-width: 900px) {
+  :global(html[data-theme='light']) .row,
+  :global(html[data-theme='light']) .index > li:nth-child(even) .row,
+  :global(html[data-theme='light']) .index > li:nth-child(3) .row {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: 'no' 'art' 'plate' 'title' 'kicker';
+    grid-template-rows: none;
+  }
+
+  :global(html[data-theme='light']) .preview {
+    display: block;
+    margin: 0.6rem 0 1rem;
+  }
+}

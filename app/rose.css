@@ -175,8 +175,14 @@ html[data-theme='rose'] .cursor-label::before {
 
 /* --- Marquee (Rose Riot only, see RiotMarquee.tsx) ------------------------ */
 
+/* The band is tilted and slightly oversized; this keeps it inside the page width. */
+.riot-marquee-clip {
+  margin-top: clamp(2.5rem, 6vw, 5rem);
+  padding-block: 1rem;
+  overflow: clip;
+}
+
 .riot-marquee {
-  margin-top: clamp(3.5rem, 7vw, 6rem);
   border-block: 1px solid var(--espresso);
   background: var(--espresso);
   color: var(--blush);

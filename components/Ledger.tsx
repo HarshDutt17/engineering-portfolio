@@ -61,6 +61,9 @@ export function Ledger() {
               </h3>
               {emp.roles.map((r, ri) => (
                 <div key={r.title + r.start} className={styles.entry}>
+                  <span className={`gallery-only ${styles.year}`} aria-hidden="true">
+                    {(r.startISO ?? '').slice(0, 4)}
+                  </span>
                   <div className={styles.summary}>
                     <span className={`num ${styles.period}`}>
                       <time dateTime={r.startISO}>{r.start}</time>
@@ -98,6 +101,9 @@ export function Ledger() {
             <h3 className={styles.company}>
               <span className="display">Education</span>
             </h3>
+            <span className={`gallery-only ${styles.year}`} aria-hidden="true">
+              2020
+            </span>
             <div className={`${styles.summary} ${styles.static}`}>
               <span className={`num ${styles.period}`}>
                 <time dateTime="2020-12">{education.start}</time>

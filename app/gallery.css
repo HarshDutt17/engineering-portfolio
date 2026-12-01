@@ -1,0 +1,99 @@
+/* ==========================================================================
+   Gallery: the monograph edition.
+   Everything here applies only under html[data-theme='light'] (Gallery), so
+   Dark, Rose Riot, Gotham Noir and Spider-Verse are untouched. Section-level
+   compositions live in each component's CSS under the same selector.
+
+   Quiet luxury: hairlines rather than boxes, italic serif as the voice, small
+   uppercase metadata, large faded numerals, slow entrances, a little paper.
+   ========================================================================== */
+
+html:not([data-theme='light']) .gallery-only {
+  display: none !important;
+}
+
+html[data-theme='light'] {
+  /* Night chapters close on warm espresso rather than charcoal.
+     Contrast: bone on espresso 14.9, night-muted 7.0, rust-night 4.9. */
+  --night-bg: #221c17;
+  --night-surface: #2b241e;
+  --night-line: #433a31;
+
+  /* Slower, more deliberate entrances. */
+  --dur-3: 1300ms;
+  --dur-4: 1800ms;
+  --stagger: 110ms;
+  --stagger-line: 150ms;
+}
+
+/* Fine paper: a faint warm grain, multiplied so it never greys the page. */
+html[data-theme='light'] body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  pointer-events: none;
+  opacity: 0.05;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.35 0 0 0 0 0.25 0 0 0 0 0.15 0 0 0 1.4 -0.3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* --- Type ------------------------------------------------------------------ */
+
+html[data-theme='light'] h2.display em,
+html[data-theme='light'] h1.display em {
+  color: var(--accent);
+}
+
+/* Chapter labels: "No. 01" in italic serif, the name in small caps, and a
+   hairline that runs to the margin, like a running head. */
+html[data-theme='light'] .label[data-reveal='label'] {
+  display: flex;
+  align-items: baseline;
+  gap: 1rem;
+  color: var(--fg);
+  letter-spacing: 0.2em;
+}
+
+html[data-theme='light'] .label[data-reveal='label'] > .num {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-style: italic;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--accent);
+}
+
+html[data-theme='light'] .label[data-reveal='label'] > .num::before {
+  content: 'No. ';
+  font-size: 0.8em;
+}
+
+html[data-theme='light'] .label[data-reveal='label']::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  align-self: center;
+  background: var(--rule);
+  transform-origin: left;
+}
+
+html[data-theme='light'].motion .label[data-reveal='label']::after {
+  transform: scaleX(0);
+  transition: transform 1.8s var(--ease-in-out) 0.2s;
+}
+
+html[data-theme='light'].motion .label[data-reveal='label'].is-in::after {
+  transform: none;
+}
+
+/* Links underline in rust as they're hovered. */
+@media (hover: hover) {
+  html[data-theme='light'] .link-line:hover {
+    color: var(--accent);
+  }
+}
+
+html[data-theme='light'] .progress {
+  height: 1px;
+}
