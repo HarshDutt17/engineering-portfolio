@@ -39,6 +39,14 @@
   background-image: image-set(url('/images/sculpture/interlock-dark-520.webp') 1x, url('/images/sculpture/interlock-dark-1040.webp') 2x);
 }
 
+:global(html[data-theme='gotham']) .poster {
+  background-image: image-set(url('/images/sculpture/interlock-gotham-520.webp') 1x, url('/images/sculpture/interlock-gotham-1040.webp') 2x);
+}
+
+:global(html[data-theme='rose']) .poster {
+  background-image: image-set(url('/images/sculpture/interlock-rose-520.webp') 1x, url('/images/sculpture/interlock-rose-1040.webp') 2x);
+}
+
 /* With WebGL the poster is never shown (or downloaded); the live scene fades in. */
 :global(html.gl) .poster {
   display: none;
@@ -74,4 +82,14 @@
 
 :global(html[data-theme='dark']) .shadow {
   background: radial-gradient(closest-side, rgb(0 0 0 / 0.42), rgb(0 0 0 / 0));
+}
+
+/* Rose Riot: a deeper, cooler contact shadow under the pinker metal. */
+:global(html[data-theme='rose']) .shadow {
+  background: radial-gradient(closest-side, rgb(33 21 29 / 0.22), rgb(33 21 29 / 0));
+}
+
+/* Gotham Noir: a hard black pool under the object, with a faint gold rim light. */
+:global(html[data-theme='gotham']) .shadow {
+  background: radial-gradient(closest-side, rgb(0 0 0 / 0.75), rgb(231 189 82 / 0.05) 70%, rgb(0 0 0 / 0));
 }

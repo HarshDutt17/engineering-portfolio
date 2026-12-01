@@ -392,3 +392,238 @@
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
+
+/* --- Rose Riot ------------------------------------------------------------
+   The name goes heavy and pushes further off-axis; a halftone disc sits
+   behind it; the last word of the headline is set on a hot-pink bar. */
+
+.riotDisc,
+.riotSticker {
+  grid-row: 1;
+  position: relative;
+  pointer-events: none;
+}
+
+.riotDisc {
+  grid-column: 3 / 7;
+  align-self: end;
+  justify-self: start;
+  width: clamp(9rem, 19vw, 17rem);
+  aspect-ratio: 1;
+  margin: 0 0 -2.5rem 1.5rem;
+  border-radius: 50%;
+  z-index: -1;
+  -webkit-mask-image: radial-gradient(closest-side, #000 55%, transparent);
+  mask-image: radial-gradient(closest-side, #000 55%, transparent);
+}
+
+.riotSticker {
+  grid-column: 5 / 9;
+  align-self: start;
+  justify-self: start;
+  margin-top: 0.4rem;
+  rotate: 5deg;
+  z-index: 2;
+}
+
+:global(html[data-theme='rose']) .name {
+  font-weight: 720;
+  letter-spacing: -0.065em;
+  line-height: 0.84;
+}
+
+:global(html[data-theme='rose']) .nameIndent {
+  padding-left: 1.5em;
+  font-style: italic;
+  font-weight: 420;
+}
+
+:global(html[data-theme='rose']) .stop {
+  color: var(--hot);
+  font-style: normal;
+  font-weight: 800;
+}
+
+:global(html[data-theme='rose']) .statement {
+  font-weight: 560;
+  letter-spacing: -0.035em;
+}
+
+:global(html[data-theme='rose']) .statement em {
+  font-weight: 400;
+  padding: 0 0.14em 0.02em 0.06em;
+  background: var(--hot);
+  color: var(--espresso);
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+
+:global(html[data-theme='rose']) .dot {
+  background: var(--lime);
+  box-shadow: 0 0 0 1px var(--espresso);
+}
+
+:global(html[data-theme='rose']) .meta {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+}
+
+:global(html[data-theme='rose']) .meta::after {
+  height: 2px;
+  background: var(--fg);
+}
+
+:global(html[data-theme='rose']) .frame {
+  outline: 1px solid var(--espresso);
+  box-shadow: 8px 8px 0 var(--hot);
+}
+
+:global(html[data-theme='rose']) .caption span {
+  padding: 0.1rem 0.35rem 0;
+  background: var(--espresso);
+  color: var(--blush);
+}
+
+:global(html[data-theme='rose']) .contents {
+  border-top: 2px solid var(--fg);
+}
+
+:global(html[data-theme='rose']) .tocNo {
+  justify-self: start;
+  padding: 0.05rem 0.3rem;
+  transition:
+    color var(--dur-1) ease,
+    background-color var(--dur-1) ease;
+}
+
+@media (hover: hover) {
+  :global(html[data-theme='rose']) .toc a:hover .tocNo {
+    background: var(--hot);
+    color: var(--espresso);
+  }
+
+  :global(html[data-theme='rose']) .toc a:hover .tocLabel {
+    font-weight: 600;
+  }
+}
+
+/* The disc and sticker enter through masks, after the name has set. */
+:global(html[data-theme='rose'].motion:not(.seen)) .riotSticker {
+  animation: riotWipe 700ms cubic-bezier(0.7, 0, 0.2, 1) 1.2s both;
+}
+
+:global(html[data-theme='rose'].motion:not(.seen)) .riotDisc {
+  animation: riotIris 1.2s var(--ease-expo) 0.7s both;
+}
+
+@keyframes riotWipe {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(-1rem);
+  }
+}
+
+@keyframes riotIris {
+  from {
+    clip-path: circle(0% at 50% 50%);
+  }
+  to {
+    clip-path: circle(75% at 50% 50%);
+  }
+}
+
+@media (max-width: 1100px) {
+  .riotDisc {
+    grid-column: 4 / 9;
+  }
+
+  /* Only room for it beside the name on wide screens. */
+  .riotSticker {
+    display: none !important;
+  }
+}
+
+@media (max-width: 760px) {
+  .riotDisc {
+    grid-column: 5 / 13;
+    width: 9rem;
+    margin-bottom: -1rem;
+  }
+
+}
+
+/* --- Gotham Noir ----------------------------------------------------------
+   The name is lit like a title card: steel type with a slow gold light that
+   passes across it once. The portrait sits in a fine gold frame. */
+
+:global(html[data-theme='gotham']) .name {
+  font-weight: 300;
+  letter-spacing: -0.05em;
+}
+
+:global(html[data-theme='gotham']) .nameLine {
+  background: linear-gradient(100deg, var(--fog) 0 42%, #fff4d6 48%, var(--gold) 50%, var(--fog) 58% 100%) 100% 0 / 300% 100% no-repeat;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+:global(html[data-theme='gotham'].motion) .nameLine {
+  animation:
+    rise 1.4s var(--ease-expo) both,
+    gothamSweep 3.2s var(--ease-in-out) 1.2s both;
+  animation-delay: calc(var(--d) * 1ms), calc(var(--d) * 1ms + 900ms);
+}
+
+:global(html[data-theme='gotham'].motion.seen) .nameLine {
+  animation: gothamSweep 3.2s var(--ease-in-out) 0.8s both;
+}
+
+@keyframes gothamSweep {
+  from {
+    background-position: 100% 0;
+  }
+  to {
+    background-position: 0% 0;
+  }
+}
+
+:global(html[data-theme='gotham']) .stop {
+  color: var(--gold);
+  -webkit-text-fill-color: var(--gold);
+}
+
+:global(html[data-theme='gotham']) .statement {
+  font-weight: 300;
+}
+
+:global(html[data-theme='gotham']) .statement em {
+  color: var(--gold);
+}
+
+:global(html[data-theme='gotham']) .dot {
+  background: var(--gold);
+  box-shadow: 0 0 10px rgb(231 189 82 / 0.6);
+}
+
+:global(html[data-theme='gotham']) .frame {
+  outline: 1px solid rgb(231 189 82 / 0.45);
+  outline-offset: 6px;
+  box-shadow: 0 30px 60px -20px rgb(0 0 0 / 0.9);
+}
+
+:global(html[data-theme='gotham']) .photo {
+  filter: saturate(0.55) contrast(1.12) brightness(0.92);
+}
+
+:global(html[data-theme='gotham']) .contents {
+  border-top-color: rgb(231 189 82 / 0.35);
+}
+
+@media (hover: hover) {
+  :global(html[data-theme='gotham']) .toc a:hover .tocNo {
+    color: var(--gold);
+  }
+}

@@ -71,8 +71,8 @@ in vec3 vWorld, vNormal, vTangent, vObj, vNObj;
 in vec2 vST;
 in float vEdge, vH;
 flat in int vRing;
-uniform vec3 uCam, uKey, uEnvTint;
-uniform float uEnvLevel, uExposure;
+uniform vec3 uCam, uKey, uEnvTint, uKeyCol, uRimCol;
+uniform float uEnvLevel, uExposure, uRose, uGotham;
 out vec4 outColor;
 
 const float PI = 3.14159265;
@@ -92,10 +92,10 @@ vec3 env(vec3 R, float rough) {
   col *= 1.0 - 0.6 * exp(-pow((R.x - 0.55) * 3.0 / soft, 2.0)) * smoothstep(0.1, -0.4, R.y);
   float w = mix(0.05, 0.3, rough);
   float k = smoothstep(1.0 - w * 1.6, 1.0 - w * 0.25, dot(R, normalize(vec3(-0.45, 0.82, 0.38))));
-  col += vec3(1.0, 0.94, 0.85) * 2.0 * k;
+  col += mix(vec3(1.0, 0.94, 0.85), uKeyCol, max(uRose, uGotham)) * 2.0 * k;
   vec3 Rs = normalize(vec3(R.x, R.y * 0.3, R.z));
   float k2 = smoothstep(0.84 - rough * 0.35, 0.985, dot(Rs, normalize(vec3(0.92, 0.0, 0.4))));
-  col += vec3(0.93, 0.94, 0.95) * 0.7 * k2;
+  col += mix(vec3(0.93, 0.94, 0.95), uRimCol, max(uRose, uGotham)) * 0.7 * k2;
   col += vec3(1.0, 0.92, 0.82) * 0.16 * exp(-pow((R.y + 0.05) * 5.0, 2.0));
   return col;
 }
@@ -143,16 +143,30 @@ void main() {
   if (vEdge > 0.5) {
     float ox = smoothstep(0.55, 0.85, vnoise(vST.x * 26.0 + float(vRing) * 7.3));
     f0 = mix(vec3(0.80, 0.50, 0.37), vec3(0.42, 0.52, 0.44), ox * 0.7);
+    // Rose Riot: hot-pink anodised edges, bruising to berry where the copper oxidised.
+    f0 = mix(f0, mix(vec3(0.98, 0.36, 0.62), vec3(0.42, 0.06, 0.2), ox * 0.8), uRose);
     rough = 0.42 + ox * 0.2;
   } else if (vRing == 0) {
-    f0 = inner ? vec3(0.4, 0.43, 0.32) : vec3(0.82, 0.65, 0.4);
+    // Champagne; in Rose Riot a pinker champagne with a deep berry inner face.
+    f0 = inner ? mix(vec3(0.4, 0.43, 0.32), vec3(0.36, 0.05, 0.17), uRose)
+               : mix(vec3(0.82, 0.65, 0.4), vec3(0.9, 0.7, 0.6), uRose);
     rough = inner ? 0.46 : 0.3;
   } else if (vRing == 1) {
-    f0 = vec3(0.54, 0.5, 0.45) * (inner ? 0.86 : 1.0);
+    // Titanium; in Rose Riot darkened to a smoked charcoal for the deep shadows.
+    f0 = mix(vec3(0.54, 0.5, 0.45), vec3(0.3, 0.26, 0.28), uRose) * (inner ? 0.86 : 1.0);
     rough = 0.34;
   } else {
-    f0 = vec3(0.76, 0.73, 0.68) * (inner ? 0.88 : 1.0);
+    f0 = mix(vec3(0.76, 0.73, 0.68), vec3(0.84, 0.74, 0.74), uRose) * (inner ? 0.88 : 1.0);
     rough = 0.4;
+  }
+
+  // Gotham Noir: gunmetal and blackened steel, edged in gold; one inner face
+  // carries a deep oxblood anodising, the only red on the object.
+  if (uGotham > 0.5) {
+    if (vEdge > 0.5) { f0 = vec3(1.0, 0.77, 0.33); rough = 0.3; }
+    else if (vRing == 0) { f0 = inner ? vec3(0.22, 0.09, 0.1) : vec3(0.5, 0.51, 0.55); rough = inner ? 0.42 : 0.26; }
+    else if (vRing == 1) { f0 = vec3(0.26, 0.27, 0.3) * (inner ? 0.86 : 1.0); rough = 0.3; }
+    else { f0 = vec3(0.6, 0.61, 0.64) * (inner ? 0.88 : 1.0); rough = 0.36; }
   }
 
   // Brushing: fine lines along the ribbon, varying across its width.
@@ -173,8 +187,8 @@ void main() {
   float nv = max(dot(N, V), 1e-3);
   vec3 Fr = f0 + (max(vec3(1.0 - rough), f0) - f0) * pow(1.0 - nv, 5.0);
   vec3 col = env(R, rough) * Fr * streak * ao;
-  col += light(N, V, normalize(uKey), Tn, Bn, f0, rough, vec3(1.0, 0.95, 0.88) * 3.4) * streak * mix(0.55, 1.0, ao);
-  col += light(N, V, normalize(vec3(0.85, -0.1, 0.6)), Tn, Bn, f0, rough, vec3(0.86, 0.88, 0.9) * 0.9) * ao;
+  col += light(N, V, normalize(uKey), Tn, Bn, f0, rough, mix(vec3(1.0, 0.95, 0.88), uKeyCol, max(uRose, uGotham)) * 3.4) * streak * mix(0.55, 1.0, ao);
+  col += light(N, V, normalize(vec3(0.85, -0.1, 0.6)), Tn, Bn, f0, rough, mix(vec3(0.86, 0.88, 0.9), uRimCol, max(uRose, uGotham)) * 0.9) * ao;
   col += light(N, V, normalize(vec3(-0.2, 0.55, -0.85)), Tn, Bn, f0, rough, vec3(1.0, 0.93, 0.84) * 1.8) * ao;
   col += f0 * 0.035 * ao;
 
@@ -266,12 +280,14 @@ export type Sculpture = {
   pointer(x: number, y: number, near: number): void;
   /** Scroll progress through the hero, 0..1. */
   scroll(p: number): void;
-  theme(dark: boolean): void;
+  theme(mode: SculptureTheme): void;
   resize(): void;
   destroy(): void;
 };
 
-type Options = { dark: boolean; preserve?: boolean; onFirstFrame?: () => void; onLost?: () => void };
+export type SculptureTheme = 'light' | 'dark' | 'rose' | 'gotham';
+
+type Options = { theme: SculptureTheme; preserve?: boolean; onFirstFrame?: () => void; onLost?: () => void };
 
 export function createSculpture(canvas: HTMLCanvasElement, opts: Options): Sculpture | null {
   const gl = canvas.getContext('webgl2', {
@@ -317,6 +333,7 @@ export function createSculpture(canvas: HTMLCanvasElement, opts: Options): Sculp
   const U = {
     proj: u('uProj'), view: u('uView'), model: u('uModel'), time: u('uTime'), live: u('uLive'),
     cam: u('uCam'), key: u('uKey'), tint: u('uEnvTint'), level: u('uEnvLevel'), exposure: u('uExposure'),
+    keyCol: u('uKeyCol'), rimCol: u('uRimCol'), rose: u('uRose'), gotham: u('uGotham'),
   };
   const CAM_Z = 5.3;
   gl.uniformMatrix4fv(U.view, false, new Float32Array([1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, -CAM_Z, 1]));
@@ -324,17 +341,38 @@ export function createSculpture(canvas: HTMLCanvasElement, opts: Options): Sculp
   gl.enable(gl.DEPTH_TEST);
   gl.clearColor(0, 0, 0, 0);
 
-  let dark = opts.dark;
+  let mode = opts.theme;
   const applyTheme = () => {
-    // Walls take the page colour: bone by day, a lifted charcoal at night.
-    if (dark) {
+    // Walls take the page colour: bone by day, a lifted charcoal at night, blush
+    // for Rose Riot, where the softbox warms to rose and the strip light turns pink.
+    if (mode === 'dark') {
       gl.uniform3f(U.tint, 0.62, 0.58, 0.53);
       gl.uniform1f(U.level, 0.34);
       gl.uniform1f(U.exposure, 0.95);
+    } else if (mode === 'gotham') {
+      // A dark street: cold walls, a hard cool key and a gold rim from below.
+      gl.uniform3f(U.tint, 0.5, 0.54, 0.62);
+      gl.uniform1f(U.level, 0.4);
+      gl.uniform1f(U.exposure, 1.3);
+    } else if (mode === 'rose') {
+      gl.uniform3f(U.tint, 0.95, 0.8, 0.87);
+      gl.uniform1f(U.level, 0.46);
+      gl.uniform1f(U.exposure, 0.8);
     } else {
       gl.uniform3f(U.tint, 0.88, 0.85, 0.8);
       gl.uniform1f(U.level, 0.5);
       gl.uniform1f(U.exposure, 0.78);
+    }
+    const rose = mode === 'rose';
+    gl.uniform1f(U.rose, rose ? 1 : 0);
+    // Only read by the shader in Rose Riot and Gotham Noir; Gallery and Dark keep their own lights.
+    gl.uniform1f(U.gotham, mode === 'gotham' ? 1 : 0);
+    if (mode === 'gotham') {
+      gl.uniform3f(U.keyCol, 0.86, 0.91, 1.0);
+      gl.uniform3f(U.rimCol, 1.0, 0.78, 0.38);
+    } else {
+      gl.uniform3f(U.keyCol, 1.0, 0.9, 0.92);
+      gl.uniform3f(U.rimCol, 1.0, 0.46, 0.72);
     }
   };
   applyTheme();
@@ -440,8 +478,8 @@ export function createSculpture(canvas: HTMLCanvasElement, opts: Options): Sculp
     scroll(p) {
       target.sp = Math.max(0, Math.min(1, p));
     },
-    theme(d) {
-      dark = d;
+    theme(m) {
+      mode = m;
       applyTheme();
       if (!running) draw(false);
     },

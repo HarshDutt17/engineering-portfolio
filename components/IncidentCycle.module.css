@@ -179,3 +179,27 @@
   color: var(--fg);
   padding-top: 0.1rem;
 }
+
+/* --- Rose Riot (on espresso): hot pink is where the signal is, lime marks a
+   stage that's done, the loop itself a soft pink. ------------------------- */
+
+:global(html[data-theme='rose']) .arc {
+  stroke: var(--olive-text);
+}
+
+:global(html[data-theme='rose']) .stage[data-state='done'] .node {
+  fill: var(--lime);
+  stroke: var(--lime);
+}
+
+:global(html[data-theme='rose']) .stage[data-state='done'] .no {
+  fill: var(--lime);
+}
+
+:global(html[data-theme='rose']) .name {
+  font-weight: 560;
+}
+
+:global(html[data-theme='rose']) .halo {
+  stroke-width: 1.5;
+}

@@ -4,6 +4,7 @@ import portrait from '@/public/images/harsh-dutt-portrait.jpg';
 import { LocalClock } from './LocalClock';
 import { Sculpture } from './Sculpture';
 import { HeroCrew } from './crew/Scenes';
+import { GothamSky } from './gotham/GothamSky';
 import styles from './Hero.module.css';
 
 // The headline, set line by line; each word rises from behind its line's mask.
@@ -13,6 +14,7 @@ export function Hero() {
   let w = 0;
   return (
     <section className={styles.hero} id="top" aria-labelledby="hero-name">
+      <GothamSky />
       <div className={`wrap ${styles.meta}`} data-intro style={{ ['--d' as string]: 60 }}>
         <p>
           {site.role}, <span className={styles.metaStrong}>{site.company}</span>
@@ -39,6 +41,12 @@ export function Hero() {
             </span>
           </span>
         </h1>
+
+        {/* Rose Riot only: a halftone disc behind the surname and a sticker on the headline. */}
+        <span className={`riot-only halftone ${styles.riotDisc}`} aria-hidden="true" />
+        <span className={`riot-only sticker ${styles.riotSticker}`} aria-hidden="true">
+          ✶ Engineering, seriously.
+        </span>
 
         <Sculpture className={styles.sculpture} />
         <HeroCrew className={styles.crew} />

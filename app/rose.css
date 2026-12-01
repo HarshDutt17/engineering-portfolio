@@ -1,0 +1,225 @@
+/* ==========================================================================
+   Rose Riot: the punk-editorial edition.
+   Everything here applies only under html[data-theme='rose']. Colours come
+   from the tokens in globals.css; this file is the art direction that goes
+   with them (type, texture, stickers, cursor). Component-specific touches
+   live next to each component, under the same selector.
+
+   "Keep the engineering serious. Let the art direction be rebellious."
+   ========================================================================== */
+
+/* --- Texture: a faint photocopier grain over the whole page ------------------
+   One static tile, multiplied, so it darkens blush slightly and vanishes on ink. */
+html[data-theme='rose'] body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  pointer-events: none;
+  opacity: 0.11;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.13 0 0 0 0 0.08 0 0 0 0 0.11 0 0 0 1.6 -0.45'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+html[data-theme='rose'] ::selection {
+  background: var(--hot);
+  color: var(--espresso);
+}
+
+html[data-theme='rose'] :focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 0;
+}
+
+html[data-theme='rose'] .progress {
+  height: 3px;
+  background: var(--hot);
+}
+
+/* --- Type: heavier display, italic as the voice, labels as stickers ------- */
+
+html[data-theme='rose'] h2.display,
+html[data-theme='rose'] h1.display {
+  font-weight: 640;
+  letter-spacing: -0.05em;
+}
+
+html[data-theme='rose'] h2.display em,
+html[data-theme='rose'] h1.display em {
+  font-weight: 380;
+  letter-spacing: -0.03em;
+  color: var(--accent);
+}
+
+/* Chapter labels: a fine black outline, the number on a hot-pink chip, set a
+   degree off true. They wipe in through a mask rather than sliding. */
+html[data-theme='rose'] .label[data-reveal='label'] {
+  justify-self: start;
+  width: fit-content;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.3rem 0.7rem 0.3rem 0.3rem;
+  border: 1px solid var(--fg);
+  color: var(--fg);
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  rotate: -1.5deg;
+}
+
+html[data-theme='rose'] .label[data-reveal='label'] > .num {
+  padding: 0.18rem 0.42rem 0.14rem;
+  background: var(--hot);
+  color: var(--espresso);
+  font-family: var(--font-mono);
+  letter-spacing: 0.04em;
+}
+
+html[data-theme='rose'].motion [data-reveal='label'] {
+  opacity: 1;
+  transform: none;
+  clip-path: inset(0 100% 0 0);
+  transition: clip-path 700ms cubic-bezier(0.7, 0, 0.2, 1);
+}
+
+html[data-theme='rose'].motion [data-reveal='label'].is-in {
+  clip-path: inset(-0.5rem -0.5rem -0.5rem -0.5rem);
+}
+
+/* Headings land with a little more attitude: a steeper tilt, a quicker set. */
+html[data-theme='rose'].motion [data-reveal='lines'][data-variant='tilt'] .ln > span {
+  transform: translate3d(0, 125%, 0) rotate(5deg);
+  transition-duration: 1100ms;
+}
+
+html[data-theme='rose'].motion [data-reveal='lines'][data-variant='tilt'].is-in .ln > span {
+  transform: none;
+}
+
+/* --- Small stickers and annotations (markup carries .riot-only) ----------- */
+
+/* Hidden in every other theme, whatever display the element's own class gives it. */
+html:not([data-theme='rose']) .riot-only {
+  display: none !important;
+}
+
+.sticker {
+  display: inline-block;
+  padding: 0.32rem 0.6rem 0.26rem;
+  border: 1px solid var(--espresso);
+  background: var(--lime);
+  color: var(--espresso);
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+  line-height: 1.2;
+  text-transform: uppercase;
+  white-space: nowrap;
+  box-shadow: 3px 3px 0 var(--espresso);
+}
+
+.sticker[data-tone='pink'] {
+  background: var(--hot);
+}
+
+/* A halftone field, for the few shapes that sit behind type. */
+.halftone {
+  background-image: radial-gradient(circle, var(--hot) 0.9px, transparent 1.3px);
+  background-size: 6px 6px;
+}
+
+/* --- Cursor: berry ring, hot-pink on targets, a lime tick on labels ------- */
+
+html[data-theme='rose'].has-cursor .cursor {
+  --c-dot: var(--espresso);
+  --c-ring: var(--berry);
+  --c-label-bg: var(--espresso);
+  --c-label-fg: var(--blush);
+}
+
+html[data-theme='rose'] .cursor[data-night],
+html[data-theme='rose'] .cursor[data-media] {
+  --c-dot: var(--blush);
+  --c-ring: var(--hot);
+  --c-label-bg: var(--hot);
+  --c-label-fg: var(--espresso);
+}
+
+html[data-theme='rose'] .cursor[data-state='link'] .cursor-ring > span,
+html[data-theme='rose'] .cursor[data-state='label'] .cursor-ring > span {
+  border-color: var(--hot);
+  background: color-mix(in srgb, var(--hot) 14%, transparent);
+}
+
+html[data-theme='rose'] .cursor[data-state='cta'] .cursor-dot > span:first-child {
+  background: var(--hot);
+}
+
+html[data-theme='rose'] .cursor[data-press] .cursor-ring > span {
+  border-width: 2px;
+}
+
+html[data-theme='rose'] .cursor-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  border-radius: 0;
+}
+
+html[data-theme='rose'] .cursor-label::before {
+  content: '';
+  width: 0.4rem;
+  height: 0.4rem;
+  background: var(--lime);
+}
+
+/* --- Marquee (Rose Riot only, see RiotMarquee.tsx) ------------------------ */
+
+.riot-marquee {
+  margin-top: clamp(3.5rem, 7vw, 6rem);
+  border-block: 1px solid var(--espresso);
+  background: var(--espresso);
+  color: var(--blush);
+  overflow: hidden;
+  rotate: -1.2deg;
+  scale: 1.02;
+}
+
+.riot-marquee__track {
+  display: flex;
+  width: max-content;
+}
+
+.riot-marquee__run {
+  display: flex;
+  align-items: center;
+  gap: 1.6rem;
+  padding: 0.75rem 0.8rem;
+  flex: none;
+  font-family: var(--font-display);
+  font-size: var(--step-2);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.riot-marquee__run em {
+  font-weight: 340;
+  color: var(--hot);
+}
+
+.riot-marquee__star {
+  color: var(--lime);
+  font-size: 0.7em;
+}
+
+html[data-theme='rose'].motion .riot-marquee__track {
+  animation: riot-marquee 38s linear infinite;
+}
+
+@keyframes riot-marquee {
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}

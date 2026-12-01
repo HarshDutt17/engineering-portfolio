@@ -235,3 +235,59 @@
     display: none;
   }
 }
+
+/* --- Rose Riot: a hard-edged index. Rows flip to a hot-pink bar on hover. -- */
+
+:global(html[data-theme='rose']) .index {
+  border-top: 2px solid var(--fg);
+}
+
+:global(html[data-theme='rose']) .row {
+  border-bottom-color: var(--fg);
+}
+
+:global(html[data-theme='rose']) .rowTitle {
+  font-weight: 560;
+  letter-spacing: -0.035em;
+}
+
+:global(html[data-theme='rose']) .rowTitleText {
+  padding: 0 0.12em;
+  margin-left: -0.12em;
+  background: linear-gradient(var(--hot), var(--hot)) 0 0 / 0% 100% no-repeat;
+  transition: background-size var(--dur-2) var(--ease-out);
+}
+
+:global(html[data-theme='rose']) .rowNo {
+  justify-self: start;
+  padding: 0.1rem 0.35rem;
+  transition:
+    color var(--dur-1) ease,
+    background-color var(--dur-1) ease;
+}
+
+:global(html[data-theme='rose']) .preview {
+  border: 1px solid var(--fg);
+  box-shadow: 5px 5px 0 var(--espresso);
+}
+
+:global(html[data-theme='rose']) .schematic .schAccent {
+  stroke: var(--berry);
+  fill: color-mix(in srgb, var(--hot) 35%, var(--bg));
+}
+
+:global(html[data-theme='rose']) .rowArrow {
+  color: var(--espresso);
+}
+
+@media (hover: hover) and (min-width: 900px) {
+  :global(html[data-theme='rose']) .row:hover .rowTitleText {
+    background-size: 100% 100%;
+    color: var(--espresso);
+  }
+
+  :global(html[data-theme='rose']) .row:hover .rowNo {
+    background: var(--espresso);
+    color: var(--blush);
+  }
+}

@@ -139,3 +139,61 @@
     grid-column: 1 / -1;
   }
 }
+
+/* --- Rose Riot: an espresso slab that snaps to hot pink, with a hard shadow. */
+
+:global(html[data-theme='rose']) .primary {
+  background: var(--espresso);
+  color: var(--blush);
+  box-shadow: 0 0 0 0 var(--espresso);
+  transition:
+    background-color var(--dur-1) ease,
+    color var(--dur-1) ease,
+    box-shadow var(--dur-1) ease,
+    translate var(--dur-1) ease;
+}
+
+:global(html[data-theme='rose']) .secondary {
+  border-bottom-width: 2px;
+}
+
+:global(html[data-theme='rose']) .lede {
+  font-weight: 460;
+  letter-spacing: -0.02em;
+}
+
+:global(html[data-theme='rose']) .dot {
+  background: var(--lime);
+  box-shadow: 0 0 0 1px var(--espresso);
+}
+
+@media (hover: hover) {
+  :global(html[data-theme='rose']) .primary:hover {
+    background: var(--hot);
+    color: var(--espresso);
+    translate: -3px -3px;
+    box-shadow: 4px 4px 0 0 var(--espresso);
+  }
+
+  :global(html[data-theme='rose']) .secondary:hover {
+    color: var(--berry);
+  }
+}
+
+/* --- Gotham Noir: a fog-white slab that turns gold, with a soft glow ------ */
+
+@media (hover: hover) {
+  :global(html[data-theme='gotham']) .primary:hover {
+    background: var(--gold);
+    color: var(--midnight);
+    box-shadow: 0 10px 30px -10px rgb(231 189 82 / 0.55);
+  }
+
+  :global(html[data-theme='gotham']) .secondary:hover {
+    color: var(--gold);
+  }
+}
+
+:global(html[data-theme='gotham']) .dot {
+  background: var(--gold);
+}

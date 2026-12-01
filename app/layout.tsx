@@ -2,11 +2,14 @@ import type { Metadata, Viewport } from 'next';
 import { Instrument_Sans, JetBrains_Mono, Newsreader } from 'next/font/google';
 import { site } from '@/content/site';
 import { Cursor } from '@/components/Cursor';
+import { Bats } from '@/components/gotham/Bats';
 import { MotionController } from '@/components/MotionController';
 import { Nav } from '@/components/Nav';
 import { ScrollEffects } from '@/components/ScrollEffects';
 import { isIndexable } from '@/lib/seo';
 import './globals.css';
+import './rose.css';
+import './gotham.css';
 
 const newsreader = Newsreader({
   subsets: ['latin'],
@@ -86,13 +89,13 @@ export const viewport: Viewport = {
   initialScale: 1,
 };
 
-// Runs before first paint: enables JS-only styles, applies the theme (saved choice,
-// else the OS preference), decides whether motion is allowed and skips the intro
+// Runs before first paint: enables JS-only styles, applies the theme (a ?theme=
+// link for this page view, else the saved choice, else the OS preference), decides whether motion is allowed and skips the intro
 // on repeat visits. Nothing flashes the wrong theme.
 // 'fine' = a mouse or trackpad (custom cursor); 'gl' = desktop that gets the live
 // WebGL sculpture rather than its still image.
 const boot = `(function(){try{var d=document.documentElement;d.classList.add('js');
-var t=localStorage.getItem('theme');if(t!=='light'&&t!=='dark'){t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}d.dataset.theme=t;
+var ok=function(v){return v==='light'||v==='dark'||v==='rose'||v==='gotham'},q=new URLSearchParams(location.search).get('theme'),t=ok(q)?q:localStorage.getItem('theme');if(!ok(t)){t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}d.dataset.theme=t;
 var off=localStorage.getItem('motion')==='off'||matchMedia('(prefers-reduced-motion: reduce)').matches;
 if(off){d.dataset.motion='off'}else{d.classList.add('motion')}
 var fine=matchMedia('(hover: hover) and (pointer: fine)').matches,c=navigator.connection;
@@ -120,6 +123,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <MotionController />
         <ScrollEffects />
         <Cursor />
+        <Bats />
       </body>
     </html>
   );

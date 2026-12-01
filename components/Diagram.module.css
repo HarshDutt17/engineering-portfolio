@@ -284,3 +284,64 @@
     cursor: default;
   }
 }
+
+/* --- Rose Riot: same drawing, inked. Espresso outlines on rose paper, a berry
+   grid, hot pink kept for the recovery path and the trace. Labels stay berry or
+   ink, never hot pink, so every word still reads at AA. --------------------- */
+
+:global(html[data-theme='rose']) .canvas {
+  border: 1px solid var(--fg);
+  box-shadow: 6px 6px 0 color-mix(in srgb, var(--hot) 55%, transparent);
+  background-image:
+    linear-gradient(to right, color-mix(in srgb, var(--berry) 7%, transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in srgb, var(--berry) 7%, transparent) 1px, transparent 1px);
+}
+
+:global(html[data-theme='rose']) .node rect {
+  stroke-width: 1.25;
+}
+
+:global(html[data-theme='rose']) .node .tick {
+  fill: var(--hot);
+}
+
+:global(html[data-theme='rose']) .accent rect:first-of-type {
+  stroke: var(--berry);
+  stroke-width: 1.6;
+}
+
+:global(html[data-theme='rose']) .edge_recovery path,
+:global(html[data-theme='rose']) .arrow_recovery {
+  stroke: var(--hot);
+}
+
+:global(html[data-theme='rose']) .edge_recovery .edgeLabel {
+  fill: var(--berry);
+}
+
+:global(html[data-theme='rose']) .node.hot rect:first-of-type {
+  stroke: var(--hot);
+  stroke-width: 2.2;
+}
+
+:global(html[data-theme='rose']) .edge_data.hot path {
+  stroke: var(--hot);
+}
+
+:global(html[data-theme='rose']) .stepNo {
+  color: var(--berry);
+  font-weight: 600;
+}
+
+/* --- Gotham Noir: a blueprint on graphite, gold for what matters ---------- */
+
+:global(html[data-theme='gotham']) .canvas {
+  border-top: 1px solid rgb(231 189 82 / 0.45);
+  background-image:
+    linear-gradient(to right, rgb(174 183 196 / 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(174 183 196 / 0.05) 1px, transparent 1px);
+}
+
+:global(html[data-theme='gotham']) .node rect {
+  fill: #0d1016;
+}

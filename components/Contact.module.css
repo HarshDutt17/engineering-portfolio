@@ -250,3 +250,52 @@
     margin-top: 1.5rem;
   }
 }
+
+/* --- Rose Riot (on espresso) ---------------------------------------------- */
+
+:global(html[data-theme='rose']) .title {
+  font-weight: 700;
+}
+
+:global(html[data-theme='rose']) .address {
+  font-weight: 560;
+  letter-spacing: -0.045em;
+}
+
+:global(html[data-theme='rose']) .mail {
+  border-bottom-width: 2px;
+}
+
+:global(html[data-theme='rose']) .dot {
+  background: var(--lime);
+}
+
+:global(html[data-theme='rose']) .copy {
+  padding: 0.4rem 0.7rem;
+  border: 1px solid currentColor;
+  transition:
+    background-color var(--dur-1) ease,
+    color var(--dur-1) ease,
+    border-color var(--dur-1) ease;
+}
+
+:global(html[data-theme='rose']) .copy:hover {
+  background: var(--hot);
+  border-color: var(--hot);
+  color: var(--espresso);
+}
+
+:global(html[data-theme='rose']) .links a {
+  border-top-width: 2px;
+}
+
+:global(html[data-theme='rose']) .linkLabel {
+  font-weight: 600;
+  letter-spacing: -0.03em;
+}
+
+@media (hover: hover) {
+  :global(html[data-theme='rose']) .address:hover {
+    color: var(--hot);
+  }
+}

@@ -124,24 +124,26 @@
   gap: 1.5rem;
 }
 
-.toLight {
-  display: none;
+/* --- Rose Riot: the monogram becomes a sticker ----------------------------- */
+
+:global(html[data-theme='rose']) .mark {
+  border-radius: 0;
+  border-color: var(--espresso);
+  background: var(--hot);
+  color: var(--espresso);
+  rotate: -6deg;
+  font-weight: 600;
+  box-shadow: 2px 2px 0 var(--espresso);
 }
 
-:global(html[data-theme='dark']) .toDark {
-  display: none;
+:global(html[data-theme='rose']) .brandName {
+  font-weight: 650;
+  letter-spacing: -0.01em;
 }
 
-:global(html[data-theme='dark']) .toLight {
-  display: inline;
-}
-
-.themeIcon {
-  width: 0.7rem;
-  height: 0.7rem;
-  border-radius: 50%;
-  box-shadow: inset 0 0 0 1px currentColor;
-  background: linear-gradient(90deg, currentColor 50%, transparent 50%);
+:global(html[data-theme='rose']) .activeMark {
+  height: 2px;
+  background: var(--hot);
 }
 
 .pref {
@@ -246,4 +248,16 @@
     margin-top: 1rem;
     gap: 2rem;
   }
+}
+
+/* --- Gotham Noir: a gold-ringed monogram, gold chapter mark --------------- */
+
+:global(html[data-theme='gotham']) .mark {
+  border-color: var(--gold);
+  color: var(--gold);
+  box-shadow: 0 0 14px -4px rgb(231 189 82 / 0.6);
+}
+
+:global(html[data-theme='gotham']) .links a::after {
+  background: var(--gold);
 }

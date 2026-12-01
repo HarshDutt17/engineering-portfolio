@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useRef } from 'react';
-import type { Sculpture as SculptureApi } from '@/lib/sculpture';
+import type { Sculpture as SculptureApi, SculptureTheme } from '@/lib/sculpture';
 import styles from './Sculpture.module.css';
 
 /**
@@ -78,7 +78,11 @@ export function Sculpture({ className }: { className?: string }) {
       s.pointer(dx / (window.innerWidth / 2), dy / (window.innerHeight / 2), near);
     };
 
-    const onTheme = new MutationObserver(() => s?.theme(root.dataset.theme === 'dark'));
+    const mode = (): SculptureTheme => {
+      const t = root.dataset.theme;
+      return t === 'dark' || t === 'rose' || t === 'gotham' ? t : 'light';
+    };
+    const onTheme = new MutationObserver(() => s?.theme(mode()));
     onTheme.observe(root, { attributes: true, attributeFilter: ['data-theme'] });
 
     const resize = new ResizeObserver(() => {
@@ -93,7 +97,7 @@ export function Sculpture({ className }: { className?: string }) {
       const { createSculpture } = await import('@/lib/sculpture');
       if (disposed) return;
       s = createSculpture(cv, {
-        dark: root.dataset.theme === 'dark',
+        theme: mode(),
         preserve: capture,
         onFirstFrame: () => (el.dataset.state = 'ready'),
         onLost: fallback,

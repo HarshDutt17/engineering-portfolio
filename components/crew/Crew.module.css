@@ -468,3 +468,203 @@
     rotate: 26deg;
   }
 }
+
+/* Sliding down: one hand up on the line, the other at the chest, legs wrapped. */
+.toy[data-pose='slide'] .armA {
+  rotate: 172deg;
+}
+.toy[data-pose='slide'] .armB {
+  rotate: -118deg;
+}
+.toy[data-pose='slide'] .legA {
+  rotate: 34deg;
+}
+.toy[data-pose='slide'] .legB {
+  rotate: -30deg;
+}
+.toy[data-pose='slide'] .head {
+  rotate: 8deg;
+}
+
+/* Off the ground (on the thread): no floor shadow. */
+.airborne .shadow {
+  display: none;
+}
+
+/* --- Rose Riot: blush ceramic, each tone a shade rosier, a pink neckerchief - */
+
+.riot {
+  display: none;
+}
+
+:global(html[data-theme='rose']) .riot {
+  display: inline;
+}
+
+.kerchief {
+  fill: #ff4fa3;
+  stroke: #7d1648;
+  stroke-width: 0.5;
+  stroke-linejoin: round;
+}
+
+.pin {
+  fill: #d7f171;
+  stroke: #21151d;
+  stroke-width: 0.35;
+}
+
+:global(html[data-theme='rose']) .scene {
+  --claude: #b45a4c;
+  --gemini: #5f6788;
+  --chatgpt: #4f8576;
+  --ceramic-0: #fff8fb;
+  --ceramic-1: #f2dbe5;
+  --ceramic-2: #c6a1b3;
+}
+
+:global(html[data-theme='rose']) .shadow {
+  fill: rgb(33 21 29 / 0.2);
+}
+
+:global(html[data-theme='rose']) .eye {
+  fill: #21151d;
+}
+
+:global(html[data-theme='rose']) .roll rect {
+  fill: #fbeef4;
+  stroke: #c6a1b3;
+}
+
+:global(html[data-theme='rose']) .partTop {
+  fill: #ff4fa3;
+}
+
+:global(html[data-theme='rose']) .module .faceTop,
+:global(html[data-theme='rose']) .module .faceLeft,
+:global(html[data-theme='rose']) .module .faceRight {
+  stroke: rgb(33 21 29 / 0.28);
+}
+
+/* Status lights: lime when healthy, hot pink when something's broken. */
+:global(html[data-theme='rose']) .status {
+  fill: #d7f171;
+  stroke: #21151d;
+  stroke-width: 0.6;
+}
+
+:global(html[data-theme='rose']) .status[data-state='fault'] {
+  fill: #ff4fa3;
+}
+
+:global(html[data-theme='rose']) .statusRing {
+  stroke: #d7f171;
+}
+
+:global(html[data-theme='rose']) .link[data-broken] {
+  stroke: #ff4fa3;
+}
+
+/* --- Gotham Noir: cool porcelain, black capes and cowls, gold buckles ------ */
+
+.gotham {
+  display: none;
+}
+
+:global(html[data-theme='gotham']) .gotham {
+  display: inline;
+}
+
+.cape {
+  fill: #07080c;
+  stroke: #262b35;
+  stroke-width: 0.4;
+  transform-box: fill-box;
+  transform-origin: 70% 0;
+}
+
+.cowl {
+  fill: #0b0d12;
+  stroke: #2a303b;
+  stroke-width: 0.35;
+}
+
+.belt {
+  fill: #1b1f27;
+}
+
+.buckle {
+  fill: #e7bd52;
+}
+
+.pouch {
+  fill: #2a303b;
+}
+
+:global(html[data-theme='gotham']) .scene {
+  --claude: #c0705a;
+  --gemini: #7f8db0;
+  --chatgpt: #6f9a8b;
+  --ceramic-0: #eef0f4;
+  --ceramic-1: #bfc6d0;
+  --ceramic-2: #7b8492;
+}
+
+/* Under the cowl: the cap goes, the eyes become pale lenses. */
+:global(html[data-theme='gotham']) [data-cap] {
+  display: none;
+}
+
+:global(html[data-theme='gotham']) .eye,
+:global(html[data-theme='gotham']) .eyeLight {
+  fill: #eef0f4;
+}
+
+:global(html[data-theme='gotham']) .shadow {
+  fill: rgb(0 0 0 / 0.6);
+}
+
+:global(html[data-theme='gotham']) .partTop {
+  fill: #e7bd52;
+}
+
+:global(html[data-theme='gotham']) .roll line {
+  stroke: #e7bd52;
+}
+
+/* Health lights: gold when healthy; the rare red is a fault. */
+:global(html[data-theme='gotham']) .status {
+  fill: #e7bd52;
+}
+
+:global(html[data-theme='gotham']) .status[data-state='fault'],
+:global(html[data-theme='gotham']) .link[data-broken] {
+  fill: #c25a66;
+  stroke: #c25a66;
+}
+
+:global(html[data-theme='gotham']) .link[data-broken] {
+  fill: none;
+}
+
+:global(html[data-theme='gotham']) .statusRing {
+  stroke: #e7bd52;
+}
+
+/* The cape streams out behind a runner and flutters on a walk or slide. */
+:global(html[data-theme='gotham']) .toy[data-pose='run'] .cape {
+  rotate: 28deg;
+}
+
+:global(html.motion[data-theme='gotham']) .toy:is([data-pose='walk'], [data-pose='run'], [data-pose='slide'], [data-pose='climb']) .cape {
+  animation: capeFlutter 0.36s ease-in-out infinite alternate;
+}
+
+@keyframes capeFlutter {
+  from {
+    transform: skewX(0deg) scaleX(1);
+  }
+  to {
+    transform: skewX(-9deg) scaleX(1.08);
+  }
+}

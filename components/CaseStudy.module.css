@@ -572,3 +572,35 @@
     font-size: var(--step-3);
   }
 }
+
+/* --- Rose Riot ------------------------------------------------------------ */
+
+:global(html[data-theme='rose']) .no {
+  font-weight: 800;
+  color: transparent;
+  -webkit-text-stroke: 1.5px var(--berry);
+}
+
+:global(html[data-theme='rose']) .title {
+  font-weight: 640;
+  letter-spacing: -0.045em;
+}
+
+:global(html[data-theme='rose']) .letter {
+  color: var(--berry);
+  font-weight: 600;
+}
+
+:global(html[data-theme='rose']) .decisionTitle {
+  font-weight: 560;
+  letter-spacing: -0.03em;
+}
+
+:global(html[data-theme='rose']) .hardest {
+  border-top: 2px solid var(--fg);
+  border-bottom: 2px solid var(--fg);
+}
+
+:global(html[data-theme='rose']) .hardTitle {
+  font-weight: 460;
+}

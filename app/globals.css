@@ -1,8 +1,13 @@
 /* ==========================================================================
    Design tokens: "After Close"
-   Two themes follow the visitor's preference (or the nav toggle):
-     light: bone pages, with charcoal "night" chapters
+   Three themes. Gallery and Dark follow the visitor's preference; Rose Riot is
+   only ever a deliberate pick from the nav selector:
+     light: bone pages, with charcoal "night" chapters  ("Gallery")
      dark:  charcoal pages, with deeper espresso "night" chapters
+     rose:  blush pages, with espresso-ink "night" chapters ("Rose Riot", see
+            rose.css for the art direction that goes with it)
+     gotham: midnight pages, with near-black "night" chapters ("Gotham Noir",
+            see gotham.css)
    Night chapters always read as a step darker than the page around them.
    Change colours here and nowhere else.
    ========================================================================== */
@@ -25,6 +30,10 @@
   --night-bg: var(--charcoal);
   --night-surface: #302e29;
   --night-line: var(--night-rule);
+  --night-fg: var(--bone);
+  --night-fg-muted: var(--night-muted);
+  --night-accent: var(--rust-night);
+  --night-olive: var(--olive-night);
 
   /* Active tone */
   color-scheme: light;
@@ -83,15 +92,78 @@ html[data-theme='dark'] {
   --night-line: #3a3833;
 }
 
+/* Rose Riot. Contrast (WCAG): espresso on blush 14.9, berry on blush 8.5,
+   muted on blush 6.5; on espresso: blush 14.9, night-muted 8.2, hot pink 5.8.
+   Hot pink is never text on blush (2.6): there it is shapes, rules and fills only. */
+html[data-theme='rose'] {
+  color-scheme: light;
+  --blush: #f7e8ef;
+  --espresso: #21151d;
+  --hot: #ff4fa3;
+  --berry: #7d1648;
+  --lime: #d7f171;
+  --rose-surface: #fceff4;
+
+  --bg: var(--blush);
+  --fg: var(--espresso);
+  --fg-muted: #6a4a5b;
+  --rule: #dcc2cf;
+  --surface: var(--rose-surface);
+  --accent: var(--berry);
+  --olive-text: #5e3a4d;
+
+  --night-bg: var(--espresso);
+  --night-surface: #2c1d27;
+  --night-line: #4a3341;
+  --night-fg: var(--blush);
+  --night-fg-muted: #c7a9b8;
+  --night-accent: var(--hot);
+  --night-olive: #f29ac6;
+
+  /* A little quicker and sharper than the gallery's camera-settle. */
+  --dur-1: 150ms;
+  --dur-2: 520ms;
+  --ease-out: cubic-bezier(0.2, 0.9, 0.25, 1);
+}
+
+/* Gotham Noir. Contrast (WCAG) on midnight: fog 13.9, steel 9.7, gold 11.1;
+   on graphite: fog 11.9, steel 8.3, gold 9.5. Blood red is 2.3 on midnight, so it
+   is never text: only small marks (a fault light, a pulse). */
+html[data-theme='gotham'] {
+  color-scheme: dark;
+  --midnight: #090b10;
+  --graphite: #191d25;
+  --steel: #aeb7c4;
+  --gold: #e7bd52;
+  --blood: #822f39;
+  --fog: #d5d9df;
+
+  --bg: var(--midnight);
+  --fg: var(--fog);
+  --fg-muted: var(--steel);
+  --rule: #2a303b;
+  --surface: var(--graphite);
+  --accent: var(--gold);
+  --olive-text: #8e97a5;
+
+  --night-bg: #040508;
+  --night-surface: #10131a;
+  --night-line: #262b35;
+  --night-fg: var(--fog);
+  --night-fg-muted: var(--steel);
+  --night-accent: var(--gold);
+  --night-olive: #8e97a5;
+}
+
 html[data-tone='night'],
 .tone-night {
   --bg: var(--night-bg);
-  --fg: var(--bone);
-  --fg-muted: var(--night-muted);
+  --fg: var(--night-fg);
+  --fg-muted: var(--night-fg-muted);
   --rule: var(--night-line);
   --surface: var(--night-surface);
-  --accent: var(--rust-night);
-  --olive-text: var(--olive-night);
+  --accent: var(--night-accent);
+  --olive-text: var(--night-olive);
 }
 
 /* ==========================================================================
@@ -510,10 +582,10 @@ html.has-cursor .cursor {
 
 .cursor[data-night],
 .cursor[data-media] {
-  --c-dot: var(--bone);
-  --c-ring: var(--olive-night);
-  --c-label-bg: var(--bone);
-  --c-label-fg: var(--ink);
+  --c-dot: var(--night-fg);
+  --c-ring: var(--night-olive);
+  --c-label-bg: var(--night-fg);
+  --c-label-fg: var(--night-bg);
 }
 
 .cursor[data-hidden],

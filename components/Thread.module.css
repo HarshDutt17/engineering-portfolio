@@ -118,3 +118,91 @@
 .climber[data-on] {
   opacity: 1;
 }
+
+/* Speed lines trail above the climber while it slides down. */
+.speed line {
+  stroke: var(--thread);
+  stroke-width: 0.9px;
+  stroke-linecap: round;
+}
+
+.speed {
+  opacity: 0;
+  transition: opacity var(--dur-1) ease;
+}
+
+.climber[data-sliding] .speed {
+  opacity: 0.8;
+}
+
+/* --- Rose Riot: a hot-pink line with berry strands and lime signal nodes ---- */
+
+:global(html[data-theme='rose']) .thread {
+  --thread: #ff4fa3;
+  --thread-light: #ffc4df;
+  --thread-deep: #7d1648;
+}
+
+:global(html[data-theme='rose'][data-tone='night']) .thread {
+  --thread: #ff6fb3;
+  --thread-light: #ffd6e8;
+}
+
+:global(html[data-theme='rose']) .line {
+  stroke-width: 1.5px;
+}
+
+:global(html[data-theme='rose']) .strand {
+  stroke: var(--thread-deep);
+  opacity: 0.55;
+}
+
+:global(html[data-theme='rose'][data-tone='night']) .strand {
+  stroke: #c7a9b8;
+}
+
+:global(html[data-theme='rose']) .marker line {
+  stroke: var(--thread-deep);
+  stroke-width: 1.5px;
+}
+
+:global(html[data-theme='rose']) .node circle:not(.pulse) {
+  fill: var(--lime);
+  stroke: var(--espresso);
+  stroke-width: 1px;
+}
+
+:global(html[data-theme='rose']) .node .pulse {
+  stroke: var(--hot);
+}
+
+:global(html[data-theme='rose']) .end circle {
+  fill: var(--lime);
+  stroke: var(--thread-deep);
+  stroke-width: 1px;
+}
+
+/* --- Gotham Noir: a steel cable with a gold glint; a gold node, a red pulse - */
+
+:global(html[data-theme='gotham']) .thread {
+  --thread: #8e97a5;
+  --thread-light: #e7bd52;
+  --thread-deep: #2a303b;
+}
+
+:global(html[data-theme='gotham']) .marker line {
+  stroke: #e7bd52;
+}
+
+:global(html[data-theme='gotham']) .node circle:not(.pulse) {
+  fill: #e7bd52;
+}
+
+/* The one place the line uses red: the On Call signal. */
+:global(html[data-theme='gotham']) .node .pulse {
+  stroke: #c25a66;
+}
+
+:global(html[data-theme='gotham']) .end circle {
+  fill: #e7bd52;
+}

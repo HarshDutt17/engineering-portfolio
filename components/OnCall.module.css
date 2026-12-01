@@ -307,3 +307,50 @@
     columns: 1;
   }
 }
+
+/* --- Rose Riot (on espresso): "3 a.m." is set on a hot-pink bar; figures go
+   heavy; incident numbers become small stickers. -------------------------- */
+
+:global(html[data-theme='rose']) .title {
+  font-weight: 700;
+}
+
+:global(html[data-theme='rose']) .title .time {
+  padding: 0 0.12em 0.04em 0.05em;
+  background: var(--hot);
+  color: var(--espresso);
+  font-weight: 420;
+}
+
+:global(html[data-theme='rose']) .figures {
+  border-top-width: 2px;
+}
+
+:global(html[data-theme='rose']) .value {
+  font-weight: 640;
+  letter-spacing: -0.04em;
+}
+
+:global(html[data-theme='rose']) .stepNo {
+  display: inline-block;
+  padding: 0.12rem 0.4rem 0.08rem;
+  border: 1px solid var(--fg);
+  color: var(--fg);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+:global(html[data-theme='rose']) .stepTitle {
+  font-weight: 600;
+  letter-spacing: -0.03em;
+}
+
+:global(html[data-theme='rose']) .trackLine {
+  height: 2px;
+}
+
+:global(html[data-theme='rose']) .safeguards li::before {
+  content: '✶';
+  color: var(--lime);
+  font-size: 0.8em;
+}

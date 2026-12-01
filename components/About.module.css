@@ -93,3 +93,10 @@
     grid-column: 1 / -1;
   }
 }
+
+/* --- Rose Riot: the pull quote as a large typographic callout ------------- */
+
+:global(html[data-theme='rose']) .pull {
+  font-weight: 620;
+  letter-spacing: -0.05em;
+}

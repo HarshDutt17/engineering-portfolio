@@ -291,9 +291,12 @@ export function Thread() {
       const tilt = clamp((-Math.atan2(b.x - a.x, b.y - a.y) * 180) / Math.PI, -12, 12);
       climber.setAttribute('transform', `translate(${a.x.toFixed(1)} ${a.y.toFixed(1)}) rotate(${tilt.toFixed(1)})`);
       climber.toggleAttribute('data-on', !live || y < tip - 20);
+      // Down: it slides, like a fireman's pole. Up: it climbs back, hand over hand.
       const moving = live && Math.abs(target - y) > 0.6;
+      const down = target > y;
       const toy = climber.querySelector<SVGGElement>('[data-who]');
-      if (toy) toy.dataset.pose = moving ? 'climb' : 'hang';
+      if (toy) toy.dataset.pose = !moving ? 'hang' : down ? 'slide' : 'climb';
+      climber.toggleAttribute('data-sliding', moving && down);
       if (moving && !raf.current) raf.current = requestAnimationFrame(update);
     }
   }, [g]);
@@ -394,9 +397,14 @@ export function Thread() {
         </g>
       )}
 
-      <g className={`${crew.scene} ${styles.climber}`} data-climber="">
+      <g className={`${crew.scene} ${crew.airborne} ${styles.climber}`} data-climber="">
         <CeramicDefs id="thread-climber" />
         <g transform="scale(0.82)">
+          <g className={styles.speed} aria-hidden="true">
+            <line x1={-4} y1={-12} x2={-4} y2={-26} />
+            <line x1={0} y1={-16} x2={0} y2={-34} />
+            <line x1={4} y1={-12} x2={4} y2={-24} />
+          </g>
           <Toy who="gemini" id="thread-climber" x={0} y={40} face="l" pose="hang" />
         </g>
       </g>

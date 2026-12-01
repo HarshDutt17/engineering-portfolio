@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react';
 import { navLinks, site } from '@/content/site';
+import { ThemeSwitcher } from './ThemeSwitcher';
 import styles from './Nav.module.css';
 
 export function Nav() {
@@ -70,17 +71,8 @@ export function Nav() {
     };
     window.addEventListener('scroll', onScroll, { passive: true });
 
-    // Follow the OS theme live, unless the visitor has picked one here.
-    const mq = window.matchMedia('(prefers-color-scheme: dark)');
-    const onScheme = (e: MediaQueryListEvent) => {
-      if (localStorage.getItem('theme')) return;
-      document.documentElement.dataset.theme = e.matches ? 'dark' : 'light';
-    };
-    mq.addEventListener('change', onScheme);
-
     return () => {
       window.removeEventListener('scroll', onScroll);
-      mq.removeEventListener('change', onScheme);
     };
   }, []);
 
@@ -110,16 +102,6 @@ export function Nav() {
       localStorage.setItem('motion', 'off');
     }
     window.dispatchEvent(new CustomEvent('motionchange', { detail: next }));
-  };
-
-  const toggleTheme = () => {
-    const root = document.documentElement;
-    const next = root.dataset.theme === 'dark' ? 'light' : 'dark';
-    root.dataset.theme = next;
-    const os = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-    // Store only a deliberate override; matching the OS again returns control to it.
-    if (next === os) localStorage.removeItem('theme');
-    else localStorage.setItem('theme', next);
   };
 
   return (
@@ -156,13 +138,7 @@ export function Nav() {
               />
             </ul>
             <div className={styles.prefs}>
-              <button type="button" className={styles.pref} onClick={toggleTheme}>
-                <span className={styles.themeIcon} aria-hidden="true" />
-                {/* Label is chosen by CSS from html[data-theme], so it is right before hydration. */}
-                <span className={styles.toDark}>Dark</span>
-                <span className={styles.toLight}>Light</span>
-                <span className="sr-only"> theme</span>
-              </button>
+              <ThemeSwitcher />
               <button type="button" className={styles.pref} aria-pressed={!motion} onClick={toggleMotion}>
                 <span className={styles.motionDot} aria-hidden="true" data-off={!motion ? '' : undefined} />
                 {motion ? 'Pause motion' : 'Motion paused'}
