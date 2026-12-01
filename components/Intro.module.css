@@ -197,3 +197,34 @@
 :global(html[data-theme='gotham']) .dot {
   background: var(--gold);
 }
+
+
+/* --- Spider-Verse: a red comic button with an ink shadow ------------------- */
+
+:global(html[data-theme='spider']) .primary {
+  border: 2px solid #000;
+  background: var(--spider-red);
+  color: var(--navy);
+  font-weight: 700;
+  box-shadow: 4px 4px 0 #000;
+  transition:
+    transform var(--dur-1) ease,
+    box-shadow var(--dur-1) ease,
+    background-color var(--dur-1) ease;
+}
+
+@media (hover: hover) {
+  :global(html[data-theme='spider']) .primary:hover {
+    background: var(--spider-yellow);
+    color: var(--navy);
+    box-shadow: 6px 6px 0 #000;
+  }
+
+  :global(html[data-theme='spider']) .secondary:hover {
+    color: var(--spider-blue);
+  }
+}
+
+:global(html[data-theme='spider']) .dot {
+  background: var(--spider-red);
+}

@@ -299,3 +299,45 @@
     color: var(--hot);
   }
 }
+
+
+/* --- Spider-Verse: the closing panel. The copy button is the web shooter. -- */
+
+:global(html[data-theme='spider']) .title {
+  font-weight: 800;
+}
+
+:global(html[data-theme='spider']) .address {
+  font-weight: 760;
+  letter-spacing: -0.05em;
+}
+
+:global(html[data-theme='spider']) .copy {
+  padding: 0.45rem 0.8rem;
+  border: 2px solid #000;
+  background: var(--spider-red);
+  color: var(--navy);
+  font-weight: 700;
+  box-shadow: 3px 3px 0 #000;
+}
+
+:global(html[data-theme='spider']) .copy:hover {
+  background: var(--spider-yellow);
+  color: var(--navy);
+}
+
+:global(html[data-theme='spider']) .copy::after {
+  content: ' · Shoot';
+  font-weight: 500;
+  opacity: 0.8;
+}
+
+:global(html[data-theme='spider']) .dot {
+  background: var(--spider-red);
+}
+
+@media (hover: hover) {
+  :global(html[data-theme='spider']) .address:hover {
+    color: var(--spider-yellow);
+  }
+}

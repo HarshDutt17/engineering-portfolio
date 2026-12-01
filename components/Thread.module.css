@@ -206,3 +206,35 @@
 :global(html[data-theme='gotham']) .end circle {
   fill: #e7bd52;
 }
+
+
+/* --- Spider-Verse: the thread is a web strand, with a red signal knot ------ */
+
+:global(html[data-theme='spider']) .thread {
+  --thread: #c9cee6;
+  --thread-light: #ffffff;
+  --thread-deep: #4da3ff;
+}
+
+:global(html[data-theme='spider']) .node circle:not(.pulse) {
+  fill: var(--spider-red);
+  stroke: #000;
+}
+
+:global(html[data-theme='spider']) .node .pulse {
+  stroke: var(--spider-blue);
+}
+
+:global(html[data-theme='spider']) .end circle {
+  fill: var(--spider-red);
+}
+
+/* Spider-Verse has its own web lines; the page-long thread steps aside. */
+:global(html[data-theme='spider']) .thread {
+  display: none;
+}
+
+/* Gallery keeps the thread unaccompanied. */
+:global(html[data-theme='light']) .climber {
+  display: none;
+}

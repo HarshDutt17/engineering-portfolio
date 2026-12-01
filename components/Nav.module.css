@@ -261,3 +261,19 @@
 :global(html[data-theme='gotham']) .links a::after {
   background: var(--gold);
 }
+
+
+/* --- Spider-Verse: the monogram printed off-register ------------------------ */
+
+:global(html[data-theme='spider']) .mark {
+  border: 2px solid #000;
+  background: var(--spider-ink-red);
+  color: #fff;
+  box-shadow: -2px 2px 0 var(--spider-blue);
+  font-weight: 700;
+}
+
+:global(html[data-theme='spider']) .activeMark {
+  height: 2px;
+  background: var(--spider-red);
+}

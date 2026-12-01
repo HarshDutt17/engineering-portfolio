@@ -603,6 +603,12 @@
 }
 
 :global(html[data-theme='gotham']) .nameLine {
+  /* The text is painted through its background, and the tight line-height makes
+     that box shorter than the capitals: extend it up, then shift it back, so the
+     tops aren't cut and the layout doesn't move. */
+  padding-top: 0.16em;
+  margin-bottom: -0.16em;
+  translate: 0 -0.16em;
   background: linear-gradient(100deg, var(--fog) 0 42%, #fff4d6 48%, var(--gold) 50%, var(--fog) 58% 100%) 100% 0 / 300% 100% no-repeat;
   -webkit-background-clip: text;
   background-clip: text;
@@ -664,5 +670,65 @@
 @media (hover: hover) {
   :global(html[data-theme='gotham']) .toc a:hover .tocNo {
     color: var(--gold);
+  }
+}
+
+
+/* --- Spider-Verse: a comic cover. Heavy name printed off-register, the
+   headline's last word on a red bar, the portrait in an inked frame. ------ */
+
+:global(html[data-theme='spider']) .name {
+  font-weight: 800;
+  letter-spacing: -0.06em;
+  font-style: italic;
+}
+
+:global(html[data-theme='spider']) .nameIndent {
+  font-style: normal;
+}
+
+:global(html[data-theme='spider']) .stop {
+  color: var(--spider-red);
+}
+
+:global(html[data-theme='spider']) .statement {
+  font-weight: 640;
+  letter-spacing: -0.035em;
+}
+
+:global(html[data-theme='spider']) .statement em {
+  padding: 0 0.14em 0.04em 0.06em;
+  background: var(--spider-ink-red);
+  color: #fff;
+  box-shadow: 3px 3px 0 #000;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+
+:global(html[data-theme='spider']) .frame {
+  border: 3px solid #000;
+  box-shadow:
+    6px 6px 0 var(--spider-ink-red),
+    -4px -4px 0 var(--spider-blue);
+}
+
+:global(html[data-theme='spider']) .dot {
+  background: var(--spider-red);
+  box-shadow: 0 0 0 2px var(--navy), 0 0 0 3px var(--spider-blue);
+}
+
+:global(html[data-theme='spider']) .meta::after,
+:global(html[data-theme='spider']) .contents {
+  border-top-color: #262b52;
+}
+
+@media (hover: hover) {
+  :global(html[data-theme='spider']) .toc a:hover .tocNo {
+    color: var(--spider-yellow);
+  }
+
+  :global(html[data-theme='spider']) .toc a:hover .tocLabel {
+    font-style: italic;
+    text-shadow: -2px 1px 0 rgb(232 35 58 / 0.8), 2px -1px 0 rgb(77 163 255 / 0.8);
   }
 }

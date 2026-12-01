@@ -763,3 +763,170 @@
     display: block;
   }
 }
+
+
+/* --- Spider-Verse: case studies as comic covers -----------------------------
+   A 2x2 grid of panels, each with its own colour-cut cover (the system sketch
+   as cover art), an issue number, and speed lines that kick in on hover. */
+
+:global(html[data-theme='spider']) .index {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.1rem;
+  border-top: 0;
+}
+
+:global(html[data-theme='spider']) .index > li {
+  display: grid;
+}
+
+:global(html[data-theme='spider']) .row {
+  position: relative;
+  grid-template-columns: 1fr auto;
+  grid-template-areas:
+    'shot shot'
+    'case period'
+    'title title'
+    'kicker kicker';
+  align-items: start;
+  gap: 0.5rem 1rem;
+  padding: 0 0 1.2rem;
+  border: 3px solid #000;
+  background: var(--panel);
+  box-shadow: 6px 6px 0 #000;
+  overflow: hidden;
+  transition:
+    transform var(--dur-2) var(--ease-out),
+    box-shadow var(--dur-2) var(--ease-out);
+}
+
+:global(html[data-theme='spider']) .index > li:nth-child(1) .row { --cover: linear-gradient(135deg, #e8233a, #7a1030); }
+:global(html[data-theme='spider']) .index > li:nth-child(2) .row { --cover: linear-gradient(135deg, #2357d9, #12205e); }
+:global(html[data-theme='spider']) .index > li:nth-child(3) .row { --cover: linear-gradient(135deg, #7c3aed, #2a1458); }
+:global(html[data-theme='spider']) .index > li:nth-child(4) .row { --cover: linear-gradient(135deg, #f5b700, #b4370e); }
+
+:global(html[data-theme='spider']) .preview {
+  grid-area: shot;
+  position: relative;
+  top: auto;
+  right: auto;
+  width: auto;
+  display: block;
+  padding: 1.2rem 16% 1rem;
+  opacity: 1;
+  transform: none;
+  clip-path: none;
+  border: 0;
+  border-bottom: 3px solid #000;
+  background:
+    radial-gradient(circle, rgb(0 0 0 / 0.28) 1px, transparent 1.6px) 0 0 / 7px 7px,
+    var(--cover);
+}
+
+:global(html[data-theme='spider']) .schematic rect {
+  fill: rgb(255 255 255 / 0.92);
+  stroke: #000;
+  stroke-width: 1.5;
+}
+
+:global(html[data-theme='spider']) .schematic .schAccent {
+  fill: var(--spider-yellow);
+  stroke: #000;
+}
+
+:global(html[data-theme='spider']) .schematic .schMuted {
+  fill: transparent;
+  stroke: rgb(255 255 255 / 0.7);
+}
+
+/* Speed lines behind the cover art on hover. */
+:global(html[data-theme='spider']) .preview::before {
+  content: '';
+  position: absolute;
+  inset: -40%;
+  background: repeating-conic-gradient(from 0deg at 50% 50%, rgb(255 255 255 / 0.16) 0 2deg, transparent 2deg 9deg);
+  opacity: 0;
+  transition: opacity var(--dur-2) ease;
+}
+
+:global(html[data-theme='spider']) .caseNo {
+  grid-area: case;
+  display: block;
+  justify-self: start;
+  margin-left: 1.1rem;
+  padding: 0.18rem 0.5rem;
+  border: 2px solid #000;
+  background: var(--spider-yellow);
+  color: var(--navy);
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  box-shadow: 2px 2px 0 #000;
+}
+
+:global(html[data-theme='spider']) .rowNo {
+  display: none;
+}
+
+:global(html[data-theme='spider']) .rowPeriod {
+  grid-area: period;
+  margin-right: 1.1rem;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+}
+
+:global(html[data-theme='spider']) .rowTitle {
+  grid-area: title;
+  padding-inline: 1.1rem;
+  font-size: var(--step-2);
+  font-weight: 760;
+  letter-spacing: -0.04em;
+}
+
+:global(html[data-theme='spider']) .rowKicker {
+  grid-area: kicker;
+  padding-inline: 1.1rem;
+  color: var(--spider-blue);
+}
+
+:global(html[data-theme='spider']) .rowArrow {
+  color: var(--spider-yellow);
+}
+
+@media (hover: hover) and (min-width: 900px) {
+  :global(html[data-theme='spider']) .row:hover {
+    transform: translate(-3px, -3px) rotate(-0.6deg);
+    box-shadow: 10px 10px 0 #000;
+  }
+
+  :global(html[data-theme='spider']) .row:hover .preview::before {
+    opacity: 1;
+  }
+
+  :global(html[data-theme='spider']) .row:hover .rowTitle {
+    transform: none;
+    text-shadow: -2px 1px 0 rgb(232 35 58 / 0.9), 2px -1px 0 rgb(77 163 255 / 0.9);
+  }
+
+  :global(html[data-theme='spider']) .row:hover .rowKicker,
+  :global(html[data-theme='spider']) .row:hover .rowPeriod {
+    clip-path: none;
+  }
+}
+
+@media (max-width: 900px) {
+  :global(html[data-theme='spider']) .index {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 760px) {
+  :global(html[data-theme='spider']) .preview {
+    display: block;
+  }
+
+  :global(html[data-theme='spider']) .rowPeriod {
+    display: block;
+  }
+}

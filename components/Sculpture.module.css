@@ -39,6 +39,10 @@
   background-image: image-set(url('/images/sculpture/interlock-dark-520.webp') 1x, url('/images/sculpture/interlock-dark-1040.webp') 2x);
 }
 
+:global(html[data-theme='spider']) .poster {
+  background-image: image-set(url('/images/sculpture/interlock-spider-520.webp') 1x, url('/images/sculpture/interlock-spider-1040.webp') 2x);
+}
+
 :global(html[data-theme='gotham']) .poster {
   background-image: image-set(url('/images/sculpture/interlock-gotham-520.webp') 1x, url('/images/sculpture/interlock-gotham-1040.webp') 2x);
 }

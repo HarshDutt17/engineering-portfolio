@@ -100,3 +100,33 @@
   font-weight: 620;
   letter-spacing: -0.05em;
 }
+
+
+/* --- Spider-Verse: the pull quote as an origin-story caption --------------- */
+
+:global(html[data-theme='spider']) .pull {
+  position: relative;
+  padding: 2.4rem clamp(1rem, 3vw, 2.5rem) 1.6rem;
+  border: 3px solid #000;
+  background:
+    radial-gradient(circle, rgb(255 255 255 / 0.05) 0.8px, transparent 1.2px) 0 0 / 6px 6px,
+    linear-gradient(160deg, #1b2050, #0d0f2a);
+  box-shadow: 6px 6px 0 #000;
+  font-weight: 700;
+}
+
+:global(html[data-theme='spider']) .pull::before {
+  content: 'Origin story';
+  position: absolute;
+  left: -3px;
+  top: -3px;
+  padding: 0.3rem 0.7rem;
+  border: 2px solid #000;
+  background: var(--spider-yellow);
+  color: #0a0c1f;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 400;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}

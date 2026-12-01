@@ -8,6 +8,8 @@
             rose.css for the art direction that goes with it)
      gotham: midnight pages, with near-black "night" chapters ("Gotham Noir",
             see gotham.css)
+     spider: midnight-navy pages, comic red and electric blue ("Spider-Verse",
+            see spider.css)
    Night chapters always read as a step darker than the page around them.
    Change colours here and nowhere else.
    ========================================================================== */
@@ -153,6 +155,39 @@ html[data-theme='gotham'] {
   --night-fg-muted: var(--steel);
   --night-accent: var(--gold);
   --night-olive: #8e97a5;
+}
+
+/* Spider-Verse. Contrast (WCAG) on navy: web-white 17.8, muted 8.9, red 6.0,
+   blue 7.4, yellow 13.6. Navy text on the red 6.0. The deeper print red (#e8233a)
+   is 4.4 on navy, so it is only ever ink: fills, strokes, shadows. */
+html[data-theme='spider'] {
+  color-scheme: dark;
+  --navy: #0a0c1f;
+  --panel: #141836;
+  --web: #f3f5fb;
+  --spider-red: #ff4d5e;
+  --spider-ink-red: #e8233a;
+  --spider-blue: #4da3ff;
+  --spider-yellow: #ffd43b;
+  --spider-purple: #9b6bff;
+
+  --bg: var(--navy);
+  --fg: var(--web);
+  --fg-muted: #a7aed0;
+  --rule: #262b52;
+  --surface: var(--panel);
+  --accent: var(--spider-red);
+  --olive-text: var(--spider-blue);
+
+  --night-bg: #070818;
+  --night-surface: #10132b;
+  --night-line: #23284d;
+  --night-fg: var(--web);
+  --night-fg-muted: #a7aed0;
+  --night-accent: var(--spider-red);
+  --night-olive: var(--spider-blue);
+
+  --dur-1: 160ms;
 }
 
 html[data-tone='night'],

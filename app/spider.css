@@ -1,0 +1,610 @@
+/* ==========================================================================
+   Spider-Verse: a comic-book city at night.
+   Everything here applies only under html[data-theme='spider']; the scene
+   itself (characters, swings, web shooter) is SpiderScene.tsx, loaded only
+   in this theme. Section-specific treatments live in each component's CSS.
+   ========================================================================== */
+
+html:not([data-theme='spider']) .spider-only {
+  display: none !important;
+}
+
+html[data-theme='spider'] ::selection {
+  background: var(--spider-red);
+  color: var(--navy);
+}
+
+html[data-theme='spider'] :focus-visible {
+  outline: 2px solid var(--spider-yellow);
+  outline-offset: 3px;
+}
+
+html[data-theme='spider'] .progress {
+  height: 3px;
+  background: linear-gradient(90deg, var(--spider-blue), var(--spider-red));
+}
+
+/* Print: a fine halftone over the page, and a soft red/blue city glow. */
+html[data-theme='spider'] body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  pointer-events: none;
+  opacity: 0.07;
+  background-image: radial-gradient(circle, #fff 0.7px, transparent 1.1px);
+  background-size: 5px 5px;
+  mix-blend-mode: overlay;
+}
+
+/* On the root, not the body: a body background would paint over the swing layer. */
+html[data-theme='spider'] {
+  background-image:
+    radial-gradient(60% 40% at 0% 0%, rgb(232 35 58 / 0.1), transparent 70%),
+    radial-gradient(50% 40% at 100% 30%, rgb(77 163 255 / 0.08), transparent 70%);
+  background-attachment: fixed;
+}
+
+/* Night chapters keep the page's own colour, so the swing stays visible. */
+html[data-theme='spider'].js.motion .tone-night::before {
+  display: none;
+}
+
+/* --- Type: heavy, inked, printed slightly off-register --------------------- */
+
+html[data-theme='spider'] h1.display,
+html[data-theme='spider'] h2.display {
+  font-weight: 780;
+  letter-spacing: -0.05em;
+  text-shadow:
+    -0.03em 0.012em 0 rgb(232 35 58 / 0.75),
+    0.03em -0.012em 0 rgb(77 163 255 / 0.75);
+}
+
+html[data-theme='spider'] h2.display em,
+html[data-theme='spider'] h1.display em {
+  font-weight: 560;
+  color: var(--spider-yellow);
+}
+
+/* Chapter labels as caption boxes. */
+html[data-theme='spider'] .label[data-reveal='label'] {
+  justify-self: start;
+  width: fit-content;
+  padding: 0.35rem 0.75rem;
+  border: 2px solid #000;
+  background: var(--spider-yellow);
+  color: var(--navy);
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  box-shadow: 4px 4px 0 #000;
+  rotate: -2deg;
+}
+
+html[data-theme='spider'] .label[data-reveal='label'] > .num {
+  color: var(--spider-ink-red);
+}
+
+/* Comic-panel wipes for headings: each line uncovered on a diagonal. */
+html[data-theme='spider'].motion [data-reveal='lines'] .ln > span {
+  clip-path: polygon(0 0, 0 0, -20% 100%, -20% 100%);
+  transform: translate3d(-0.3em, 0, 0) skewX(-8deg);
+  transition:
+    clip-path 900ms cubic-bezier(0.7, 0, 0.2, 1),
+    transform 900ms var(--ease-expo);
+  transition-delay: calc(var(--i, 0) * 120ms + 60ms);
+}
+
+html[data-theme='spider'].motion [data-reveal='lines'].is-in .ln > span {
+  clip-path: polygon(0 -20%, 130% -20%, 120% 120%, -20% 120%);
+  transform: none;
+}
+
+/* --- Cursor: a red dot, a blue ring, a web on targets ---------------------- */
+
+html[data-theme='spider'].has-cursor .cursor,
+html[data-theme='spider'] .cursor[data-night],
+html[data-theme='spider'] .cursor[data-media] {
+  --c-dot: var(--spider-red);
+  --c-ring: var(--spider-blue);
+  --c-label-bg: var(--spider-yellow);
+  --c-label-fg: var(--navy);
+}
+
+html[data-theme='spider'] .cursor[data-state='link'] .cursor-ring > span,
+html[data-theme='spider'] .cursor[data-state='label'] .cursor-ring > span {
+  border-style: dashed;
+  background: radial-gradient(circle, transparent 40%, rgb(77 163 255 / 0.15) 41% 43%, transparent 44% 64%, rgb(77 163 255 / 0.15) 65% 67%, transparent 68%);
+}
+
+html[data-theme='spider'] .cursor-label {
+  border: 1.5px solid #000;
+  box-shadow: 2px 2px 0 #000;
+}
+
+/* --- The swing layer ------------------------------------------------------- */
+
+.sv-layer,
+.sv-shots {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  overflow: visible;
+}
+
+/* Behind all content. */
+.sv-layer {
+  z-index: -1;
+}
+
+/* Web shots are brief and sit above content, but never take pointer events. */
+.sv-shots {
+  z-index: 120;
+}
+
+.sv-web {
+  stroke: #f3f5fb;
+  stroke-width: 1.4;
+  stroke-linecap: round;
+  fill: none;
+  filter: drop-shadow(0 0 2px rgb(243 245 251 / 0.5));
+}
+
+.sv-swinger {
+  filter: drop-shadow(-2.5px 1px 0 rgb(77 163 255 / 0.7)) drop-shadow(2px -1px 0 rgb(255 212 59 / 0.35));
+}
+
+.sv-word {
+  font-family: var(--font-body);
+  font-size: 30px;
+  font-weight: 800;
+  font-style: italic;
+  letter-spacing: 0.02em;
+  fill: var(--spider-yellow);
+  stroke: #000;
+  stroke-width: 1.6px;
+  paint-order: stroke;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.sv-word--small {
+  font-size: 20px;
+}
+
+.sv-shot line {
+  stroke: #f3f5fb;
+  stroke-width: 2;
+  stroke-linecap: round;
+  filter: drop-shadow(0 0 3px rgb(243 245 251 / 0.6));
+}
+
+.sv-splat path {
+  fill: none;
+  stroke: #f3f5fb;
+  stroke-width: 1.2;
+}
+
+/* --- Hero dressing --------------------------------------------------------- */
+
+.sv-hero {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.sv-hero__glow {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(40% 50% at 18% 30%, rgb(232 35 58 / 0.16), transparent 70%),
+    radial-gradient(35% 45% at 70% 25%, rgb(77 163 255 / 0.14), transparent 70%),
+    radial-gradient(circle at 50% 120%, rgb(155 107 255 / 0.2), transparent 50%);
+}
+
+.sv-hero__web {
+  position: absolute;
+  left: 0;
+  top: 4.25rem;
+  width: clamp(12rem, 22vw, 20rem);
+}
+
+.sv-corner-web {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.sv-corner-web path {
+  fill: none;
+  stroke: rgb(243 245 251 / 0.22);
+  stroke-width: 0.9;
+}
+
+.sv-city {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  width: 100%;
+  height: clamp(140px, 26vh, 260px);
+}
+
+.sv-city__far {
+  fill: #1a1f48;
+}
+
+.sv-city__near {
+  fill: #05061a;
+}
+
+.sv-city__win {
+  fill: var(--spider-yellow);
+  opacity: 0.55;
+}
+
+html.motion .sv-city__win:nth-child(3n) {
+  animation: svWindow 6s steps(1) infinite;
+  animation-delay: calc(var(--i) * -0.7s);
+}
+
+@keyframes svWindow {
+  0%,
+  60% {
+    opacity: 0.6;
+  }
+  61%,
+  80% {
+    fill: var(--spider-red);
+    opacity: 0.4;
+  }
+  81% {
+    opacity: 0.1;
+  }
+}
+
+/* The cover's issue box. */
+.sv-issue {
+  position: absolute;
+  z-index: 1;
+  left: var(--gutter);
+  bottom: clamp(9rem, 22vh, 14rem);
+  display: grid;
+  justify-items: center;
+  padding: 0.4rem 0.6rem;
+  border: 2px solid #000;
+  background: var(--web);
+  color: var(--navy);
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.14em;
+  line-height: 1.1;
+  text-transform: uppercase;
+  box-shadow: 4px 4px 0 var(--spider-ink-red);
+  rotate: -4deg;
+}
+
+.sv-issue strong {
+  font-family: var(--font-display);
+  font-size: 1.8rem;
+  letter-spacing: -0.02em;
+}
+
+/* A thread hanging from the top, with a spider that climbs and drops. */
+.sv-thread {
+  position: absolute;
+  top: 4.25rem;
+  width: 1px;
+  height: var(--len);
+  background: linear-gradient(rgb(243 245 251 / 0.5), rgb(243 245 251 / 0.15));
+}
+
+.sv-thread__spider {
+  position: absolute;
+  left: -9px;
+  bottom: -14px;
+  width: 18px;
+}
+
+html.motion .sv-thread {
+  animation: svThread 9s ease-in-out infinite alternate;
+  transform-origin: top;
+}
+
+@keyframes svThread {
+  0%,
+  20% {
+    transform: scaleY(1);
+  }
+  60%,
+  100% {
+    transform: scaleY(0.45);
+  }
+}
+
+/* Speech bubbles. */
+.sv-bubble {
+  position: relative;
+  width: max-content;
+  max-width: 15rem;
+  padding: 0.55rem 0.8rem;
+  border: 2px solid #000;
+  border-radius: 1.2rem;
+  background: #fff;
+  color: #0a0c1f;
+  font-family: var(--font-body);
+  font-size: 0.82rem;
+  font-weight: 600;
+  line-height: 1.3;
+  box-shadow: 3px 3px 0 #000;
+}
+
+.sv-bubble em {
+  font-style: normal;
+  color: #c4122a;
+}
+
+.sv-bubble::after {
+  content: '';
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  background: #fff;
+  border-right: 2px solid #000;
+  border-bottom: 2px solid #000;
+}
+
+.sv-bubble--portrait {
+  position: absolute;
+  left: -2.5rem;
+  top: -2.6rem;
+  z-index: 3;
+  rotate: -3deg;
+}
+
+.sv-bubble--portrait::after {
+  left: 2.2rem;
+  bottom: -9px;
+  rotate: 45deg;
+}
+
+html.motion .sv-bubble--portrait {
+  animation: svPop 500ms cubic-bezier(0.3, 1.6, 0.5, 1) 3.2s both;
+}
+
+@keyframes svPop {
+  from {
+    opacity: 0;
+    transform: scale(0.5);
+  }
+}
+
+/* --- Cameo panels ------------------------------------------------------------ */
+
+.sv-cameo {
+  position: relative;
+  margin: clamp(2.5rem, 5vw, 4rem) 0 0;
+  padding: 2.6rem 1rem 1rem;
+  border: 3px solid #000;
+  background:
+    radial-gradient(circle, rgb(255 255 255 / 0.08) 0.9px, transparent 1.3px) 0 0 / 6px 6px,
+    linear-gradient(160deg, #1b2050, #0d0f2a);
+  box-shadow: 6px 6px 0 #000;
+  overflow: hidden;
+}
+
+.sv-cameo--dp {
+  grid-column: 7 / 13;
+  rotate: 0.8deg;
+}
+
+.sv-cameo--hulk {
+  grid-column: 7 / 13;
+  rotate: -0.8deg;
+  background:
+    radial-gradient(circle, rgb(255 255 255 / 0.08) 0.9px, transparent 1.3px) 0 0 / 6px 6px,
+    linear-gradient(160deg, #2a1a52, #0d0f2a);
+}
+
+.sv-caption {
+  position: absolute;
+  left: -3px;
+  top: -3px;
+  padding: 0.3rem 0.7rem;
+  border: 2px solid #000;
+  background: var(--spider-yellow);
+  color: #0a0c1f;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.sv-cameo__art {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.sv-ledge {
+  fill: #05061a;
+  stroke: #000;
+  stroke-width: 2;
+}
+
+.sv-bubble--dp {
+  position: absolute;
+  left: 4%;
+  top: 2.4rem;
+  rotate: -2deg;
+}
+
+.sv-bubble--dp::after {
+  left: 40%;
+  bottom: -9px;
+  rotate: 45deg;
+}
+
+.sv-bubble--sm {
+  position: absolute;
+  right: 3%;
+  bottom: 22%;
+  font-size: 0.74rem;
+  rotate: 2deg;
+}
+
+.sv-bubble--sm::after {
+  right: 1.2rem;
+  top: -9px;
+  rotate: 225deg;
+}
+
+.sv-bubble--hulk {
+  position: absolute;
+  right: 4%;
+  top: 2.6rem;
+  max-width: 12rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  rotate: 2deg;
+}
+
+.sv-bubble--hulk::after {
+  left: 1.2rem;
+  bottom: -9px;
+  rotate: 45deg;
+}
+
+.sv-burst {
+  fill: var(--spider-yellow);
+  stroke: #000;
+  stroke-width: 2;
+}
+
+.sv-burst__word {
+  font-family: var(--font-body);
+  font-size: 26px;
+  font-weight: 900;
+  font-style: italic;
+  text-anchor: middle;
+  fill: var(--spider-ink-red);
+  stroke: #000;
+  stroke-width: 1.2px;
+  paint-order: stroke;
+}
+
+.sv-web--pin {
+  stroke-width: 1.6;
+}
+
+/* Hanging-around motion, and the action when a panel comes into view. */
+html.motion .sv-dangle {
+  transform-box: fill-box;
+  transform-origin: 50% 0;
+  animation: svDangle 1.4s ease-in-out infinite alternate;
+}
+
+html.motion .sv-dangle--b {
+  animation-delay: -0.7s;
+}
+
+@keyframes svDangle {
+  from {
+    transform: rotate(-10deg);
+  }
+  to {
+    transform: rotate(12deg);
+  }
+}
+
+html.motion .sv-cameo .sv-burst,
+html.motion .sv-cameo .sv-burst__word {
+  transform-box: fill-box;
+  transform-origin: center;
+  transform: scale(0.2);
+  opacity: 0;
+  transition:
+    transform 420ms cubic-bezier(0.3, 1.8, 0.5, 1),
+    opacity 200ms ease;
+}
+
+html.motion .sv-cameo[data-on] .sv-burst,
+html.motion .sv-cameo[data-on] .sv-burst__word {
+  transform: none;
+  opacity: 1;
+}
+
+html.motion .sv-cameo .sv-web--pin {
+  stroke-dasharray: 120;
+  stroke-dashoffset: 120;
+  transition: stroke-dashoffset 380ms ease-out 450ms;
+}
+
+html.motion .sv-cameo[data-on] .sv-web--pin {
+  stroke-dashoffset: 0;
+}
+
+html.motion .sv-cameo .sv-bubble {
+  opacity: 0;
+  transform: scale(0.6);
+  transition:
+    opacity 200ms ease 700ms,
+    transform 420ms cubic-bezier(0.3, 1.6, 0.5, 1) 700ms;
+}
+
+html.motion .sv-cameo[data-on] .sv-bubble {
+  opacity: 1;
+  transform: none;
+}
+
+html.motion .sv-cameo .sv-bubble--sm {
+  transition-delay: 1.6s;
+}
+
+html.motion .sv-cameo .sv-cameo__hang {
+  transform: translate(62px, -150px);
+  transition: transform 700ms cubic-bezier(0.3, 1.4, 0.5, 1) 1.2s;
+}
+
+html.motion .sv-cameo[data-on] .sv-cameo__hang {
+  transform: translate(62px, -80px);
+}
+
+/* The contact chapter's web, in its lower-right corner. */
+html[data-theme='spider'] #contact {
+  position: relative;
+}
+
+.sv-contact-web {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: clamp(10rem, 20vw, 17rem);
+  rotate: 180deg;
+  pointer-events: none;
+  z-index: 0;
+}
+
+@media (max-width: 1100px) {
+  .sv-cameo--dp,
+  .sv-cameo--hulk {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 760px) {
+  .sv-issue,
+  .sv-bubble--portrait {
+    display: none;
+  }
+
+  .sv-hero__web {
+    width: 9rem;
+  }
+}

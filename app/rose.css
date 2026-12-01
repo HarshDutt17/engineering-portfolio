@@ -233,6 +233,6 @@ html[data-theme='rose'].motion .riot-marquee__track {
 }
 
 /* Extras that only the two art-directed editions show (Rose Riot, Gotham Noir). */
-html:not([data-theme='rose']):not([data-theme='gotham']) .themed-extra {
+html:not([data-theme='rose']):not([data-theme='gotham']):not([data-theme='spider']) .themed-extra {
   display: none !important;
 }

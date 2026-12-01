@@ -80,7 +80,7 @@ export function Sculpture({ className }: { className?: string }) {
 
     const mode = (): SculptureTheme => {
       const t = root.dataset.theme;
-      return t === 'dark' || t === 'rose' || t === 'gotham' ? t : 'light';
+      return t === 'dark' || t === 'rose' || t === 'gotham' || t === 'spider' ? t : 'light';
     };
     const onTheme = new MutationObserver(() => s?.theme(mode()));
     onTheme.observe(root, { attributes: true, attributeFilter: ['data-theme'] });

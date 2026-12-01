@@ -75,7 +75,8 @@
 :global(html[data-theme='light']) .current > [data-name='light'],
 :global(html[data-theme='dark']) .current > [data-name='dark'],
 :global(html[data-theme='rose']) .current > [data-name='rose'],
-:global(html[data-theme='gotham']) .current > [data-name='gotham'] {
+:global(html[data-theme='gotham']) .current > [data-name='gotham'],
+:global(html[data-theme='spider']) .current > [data-name='spider'] {
   display: inline;
 }
 
@@ -244,6 +245,17 @@
   --p-accent: #ff4fa3;
 }
 
+.item[data-opt='spider'] {
+  --p-bg: #0a0c1f;
+  --p-fg: #f3f5fb;
+  --p-accent: #ff4d5e;
+}
+
+/* Spider-Verse: the accent dot printed slightly off-register in blue. */
+.item[data-opt='spider'] .preview > span:nth-child(3) {
+  box-shadow: -2px 1px 0 #4da3ff;
+}
+
 .item[data-opt='gotham'] {
   --p-bg: #090b10;
   --p-fg: #d5d9df;
@@ -299,14 +311,16 @@
 :global(html[data-theme='light']) .item[data-opt='light'] .check,
 :global(html[data-theme='dark']) .item[data-opt='dark'] .check,
 :global(html[data-theme='rose']) .item[data-opt='rose'] .check,
-:global(html[data-theme='gotham']) .item[data-opt='gotham'] .check {
+:global(html[data-theme='gotham']) .item[data-opt='gotham'] .check,
+:global(html[data-theme='spider']) .item[data-opt='spider'] .check {
   stroke-dashoffset: 0;
 }
 
 :global(html[data-theme='light']) .item[data-opt='light'] .name,
 :global(html[data-theme='dark']) .item[data-opt='dark'] .name,
 :global(html[data-theme='rose']) .item[data-opt='rose'] .name,
-:global(html[data-theme='gotham']) .item[data-opt='gotham'] .name {
+:global(html[data-theme='gotham']) .item[data-opt='gotham'] .name,
+:global(html[data-theme='spider']) .item[data-opt='spider'] .name {
   font-style: italic;
 }
 
@@ -371,4 +385,31 @@
 :global(html[data-theme='gotham']) .item:hover,
 :global(html[data-theme='gotham']) .item:focus-visible {
   background: color-mix(in srgb, var(--gold) 9%, transparent);
+}
+
+/* Reopens the full theme discovery screen. */
+.explore {
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+  margin-top: 0.35rem;
+  padding: 0.7rem 0.65rem 0.6rem;
+  border-top: 1px solid color-mix(in srgb, var(--fg) 12%, transparent);
+  border-radius: 0 0 9px 9px;
+  font-size: var(--step--1);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--fg-muted);
+  transition: color var(--dur-1) ease, background-color var(--dur-1) ease;
+}
+
+.explore:hover,
+.explore:focus-visible {
+  color: var(--fg);
+  background: color-mix(in srgb, var(--fg) 7%, transparent);
+}
+
+.explore:focus-visible {
+  outline: 1.5px solid var(--accent);
+  outline-offset: -1.5px;
 }

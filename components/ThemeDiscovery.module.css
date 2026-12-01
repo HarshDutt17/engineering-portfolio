@@ -1,0 +1,478 @@
+/* The discovery screen keeps its own palette, independent of the active theme:
+   deep ink with bone type, so all five covers sit on neutral ground.
+   Contrast: bone on ink 15.6, muted 7.4, rust-lift 5.6. */
+
+.discovery {
+  position: fixed;
+  inset: 0;
+  z-index: 150;
+  display: none;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background:
+    radial-gradient(80% 60% at 50% 0%, rgb(255 255 255 / 0.05), transparent 70%),
+    #121110;
+  color: #f1eee7;
+  font-family: var(--font-body);
+}
+
+:global(html.discover) .discovery {
+  display: block;
+}
+
+/* Hold the page's own intro until the visitor has chosen, and keep it still. */
+:global(html.discover) {
+  overflow: hidden;
+}
+
+:global(html.discover) :global(main),
+:global(html.discover) :global(main) * {
+  animation-play-state: paused !important;
+}
+
+.inner {
+  min-height: 100%;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  gap: clamp(1.5rem, 4vh, 3rem);
+  max-width: 1440px;
+  margin-inline: auto;
+  padding: clamp(1.5rem, 5vh, 4rem) var(--gutter) clamp(1.25rem, 4vh, 2.5rem);
+}
+
+/* --- Heading ------------------------------------------------------------- */
+
+.kicker {
+  font-size: var(--step--1);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #a9a398;
+}
+
+.title {
+  margin-top: 0.6rem;
+  font-family: var(--font-display);
+  font-size: clamp(2.8rem, 1.6rem + 5vw, 6.2rem);
+  font-weight: 300;
+  line-height: 0.95;
+  letter-spacing: -0.04em;
+}
+
+.title em {
+  font-style: italic;
+  color: #c4836b;
+}
+
+.sub {
+  margin-top: 0.9rem;
+  font-family: var(--font-display);
+  font-size: var(--step-1);
+  font-style: italic;
+  color: #cfc9bd;
+}
+
+/* --- Cards --------------------------------------------------------------- */
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: clamp(0.75rem, 1.4vw, 1.25rem);
+  align-content: center;
+}
+
+.cards li {
+  display: grid;
+}
+
+.card {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  gap: 0.9rem;
+  width: 100%;
+  padding: 0;
+  text-align: left;
+  color: inherit;
+  transition:
+    transform 600ms var(--ease-out),
+    opacity 400ms ease;
+}
+
+.card:focus-visible {
+  outline: 2px solid #f1eee7;
+  outline-offset: 6px;
+  border-radius: 4px;
+}
+
+.preview {
+  display: block;
+  border-radius: 6px;
+  overflow: hidden;
+  box-shadow:
+    0 0 0 1px rgb(255 255 255 / 0.08),
+    0 24px 50px -24px rgb(0 0 0 / 0.9);
+  transition:
+    box-shadow 500ms var(--ease-out),
+    transform 600ms var(--ease-out);
+}
+
+@media (hover: hover) {
+  .card:hover .preview,
+  .card:focus-visible .preview {
+    transform: translateY(-8px) rotate(-0.6deg);
+    box-shadow:
+      0 0 0 1px rgb(255 255 255 / 0.2),
+      0 36px 60px -24px rgb(0 0 0 / 0.95);
+  }
+
+  .card:hover .sculpture,
+  .card:focus-visible .sculpture {
+    transform: translate(-50%, -50%) rotate(-8deg) scale(1.06);
+  }
+
+  .card:hover .name,
+  .card:focus-visible .name {
+    font-style: italic;
+  }
+}
+
+.meta {
+  display: grid;
+  gap: 0.25rem;
+}
+
+.no {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: #a9a398;
+}
+
+.name {
+  font-family: var(--font-display);
+  font-size: var(--step-2);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+.tag {
+  font-size: 0.85rem;
+  line-height: 1.45;
+  color: #b8b2a7;
+  max-width: 28ch;
+}
+
+/* --- The covers: each in its own theme's paper, type and motif ------------- */
+
+.cover {
+  position: relative;
+  display: block;
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.sculpture {
+  position: absolute;
+  left: 58%;
+  top: 56%;
+  width: 78%;
+  height: auto;
+  transform: translate(-50%, -50%) rotate(0deg);
+  transition: transform 900ms var(--ease-out);
+  z-index: 1;
+}
+
+.mini {
+  position: absolute;
+  left: 9%;
+  top: 8%;
+  z-index: 2;
+  display: grid;
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 0.8rem + 1.6vw, 2.4rem);
+  line-height: 0.88;
+  letter-spacing: -0.045em;
+}
+
+.miniIndent {
+  padding-left: 0.9em;
+}
+
+.cover[data-t='light'] {
+  background: #f1eee7;
+  color: #1d1b18;
+}
+.cover[data-t='light'] .mini {
+  font-weight: 300;
+}
+.cover[data-t='light'] .miniStop {
+  color: #9a5a45;
+}
+
+.cover[data-t='dark'] {
+  background: #272622;
+  color: #f1eee7;
+}
+.cover[data-t='dark'] .mini {
+  font-weight: 300;
+}
+.cover[data-t='dark'] .miniStop {
+  color: #c4836b;
+}
+
+.cover[data-t='rose'] {
+  background: #f7e8ef;
+  color: #21151d;
+}
+.cover[data-t='rose'] .mini {
+  font-weight: 720;
+  letter-spacing: -0.065em;
+}
+.cover[data-t='rose'] .miniIndent {
+  font-style: italic;
+  font-weight: 420;
+}
+.cover[data-t='rose'] .miniStop {
+  color: #ff4fa3;
+  font-style: normal;
+  font-weight: 800;
+}
+
+.halftone {
+  position: absolute;
+  left: 20%;
+  top: 16%;
+  width: 55%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle, #ff4fa3 0.9px, transparent 1.3px) 0 0 / 6px 6px;
+  -webkit-mask-image: radial-gradient(closest-side, #000 55%, transparent);
+  mask-image: radial-gradient(closest-side, #000 55%, transparent);
+}
+
+.sticker {
+  position: absolute;
+  right: 8%;
+  bottom: 9%;
+  z-index: 3;
+  padding: 0.2rem 0.5rem;
+  border: 1px solid #21151d;
+  background: #d7f171;
+  color: #21151d;
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  box-shadow: 2px 2px 0 #21151d;
+  rotate: -6deg;
+}
+
+.cover[data-t='gotham'] {
+  background:
+    radial-gradient(70% 50% at 50% 100%, rgb(174 183 196 / 0.12), transparent 70%),
+    #090b10;
+  color: #d5d9df;
+}
+.cover[data-t='gotham'] .mini {
+  font-weight: 300;
+}
+.cover[data-t='gotham'] .miniStop {
+  color: #e7bd52;
+}
+
+.moon {
+  position: absolute;
+  right: 12%;
+  top: 9%;
+  width: 22%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle at 40% 35%, #e9ecf1, #b9c1cc 60%, #8f98a6);
+  opacity: 0.5;
+  box-shadow: 0 0 30px 4px rgb(213 217 223 / 0.12);
+}
+
+.sky {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  width: 100%;
+  height: 26%;
+  fill: #05060a;
+  z-index: 2;
+}
+
+.cover[data-t='spider'] {
+  background:
+    radial-gradient(60% 50% at 0% 0%, rgb(232 35 58 / 0.25), transparent 70%),
+    radial-gradient(60% 50% at 100% 100%, rgb(77 163 255 / 0.22), transparent 70%),
+    #0a0c1f;
+  color: #f3f5fb;
+}
+.cover[data-t='spider'] .mini {
+  font-weight: 800;
+  font-style: italic;
+  letter-spacing: -0.06em;
+  text-shadow:
+    -0.03em 0.012em 0 rgb(232 35 58 / 0.8),
+    0.03em -0.012em 0 rgb(77 163 255 / 0.8);
+}
+.cover[data-t='spider'] .miniIndent {
+  font-style: normal;
+}
+.cover[data-t='spider'] .miniStop {
+  color: #ff4d5e;
+}
+
+.web {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 55%;
+  z-index: 0;
+}
+
+.web :global(.sv-corner-web) path {
+  fill: none;
+  stroke: rgb(243 245 251 / 0.25);
+  stroke-width: 1;
+}
+
+/* --- Footer --------------------------------------------------------------- */
+
+.foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 2rem;
+  padding-top: 1rem;
+  border-top: 1px solid rgb(255 255 255 / 0.12);
+}
+
+.skip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.85rem 1.3rem;
+  border: 1px solid rgb(241 238 231 / 0.4);
+  border-radius: 999px;
+  color: #f1eee7;
+  font-size: var(--step--1);
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  transition:
+    background-color 200ms ease,
+    color 200ms ease;
+}
+
+.skip:hover,
+.skip:focus-visible {
+  background: #f1eee7;
+  color: #121110;
+}
+
+.skip:focus-visible {
+  outline: 2px solid #f1eee7;
+  outline-offset: 4px;
+}
+
+.note {
+  font-size: var(--step--1);
+  color: #a9a398;
+}
+
+/* --- Motion: an entrance, and the way out ---------------------------------- */
+
+:global(html.motion) .discovery[data-open] .head > * {
+  animation: tdRise 1s var(--ease-expo) both;
+}
+
+:global(html.motion) .discovery[data-open] .title {
+  animation-delay: 80ms;
+}
+
+:global(html.motion) .discovery[data-open] .sub {
+  animation-delay: 180ms;
+}
+
+:global(html.motion) .discovery[data-open] .cards li {
+  animation: tdRise 1.1s var(--ease-expo) both;
+  animation-delay: calc(260ms + var(--i) * 80ms);
+}
+
+:global(html.motion) .discovery[data-open] .foot {
+  animation: tdFade 900ms ease 700ms both;
+}
+
+@keyframes tdRise {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 1.6rem, 0);
+  }
+}
+
+@keyframes tdFade {
+  from {
+    opacity: 0;
+  }
+}
+
+/* Leaving: the chosen cover steps forward, the rest fall away, the screen fades. */
+.discovery[data-leaving] {
+  transition: opacity 650ms ease 100ms;
+  opacity: 0;
+}
+
+.discovery[data-leaving] .card:not([data-chosen]) {
+  opacity: 0;
+  transform: translateY(12px);
+}
+
+.discovery[data-leaving] .card[data-chosen] {
+  transform: scale(1.05);
+}
+
+/* --- Responsive ------------------------------------------------------------ */
+
+@media (max-width: 1100px) {
+  .cards {
+    grid-template-columns: repeat(5, minmax(13rem, 1fr));
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    padding-bottom: 0.5rem;
+    margin-inline: calc(-1 * var(--gutter));
+    padding-inline: var(--gutter);
+    scroll-padding-inline: var(--gutter);
+  }
+
+  .cards li {
+    scroll-snap-align: start;
+  }
+}
+
+@media (max-width: 760px) {
+  .cards {
+    grid-template-columns: repeat(5, 72vw);
+  }
+
+  .cover {
+    aspect-ratio: 4 / 3;
+  }
+
+  .sculpture {
+    left: 70%;
+    width: 50%;
+  }
+
+  .note {
+    display: none;
+  }
+}
+
+@media (max-height: 760px) and (min-width: 1101px) {
+  .cover {
+    aspect-ratio: 4 / 4.2;
+  }
+}

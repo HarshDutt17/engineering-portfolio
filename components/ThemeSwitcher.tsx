@@ -3,16 +3,17 @@
 import { useCallback, useEffect, useId, useRef, useState } from 'react';
 import styles from './ThemeSwitcher.module.css';
 
-type Theme = 'light' | 'dark' | 'rose' | 'gotham';
+type Theme = 'light' | 'dark' | 'rose' | 'gotham' | 'spider';
 
 const THEMES: { id: Theme; label: string; note: string }[] = [
   { id: 'light', label: 'Gallery', note: 'Warm ivory, espresso and muted olive' },
   { id: 'dark', label: 'Dark', note: 'Cinematic charcoal, warm typography' },
   { id: 'rose', label: 'Rose Riot', note: 'Punk editorial: hot pink, blush, berry' },
   { id: 'gotham', label: 'Gotham Noir', note: 'Midnight noir: graphite, steel, gold' },
+  { id: 'spider', label: 'Spider-Verse', note: 'Comic-book city: navy, red, electric blue' },
 ];
 
-const isTheme = (v: unknown): v is Theme => v === 'light' || v === 'dark' || v === 'rose' || v === 'gotham';
+const isTheme = (v: unknown): v is Theme => v === 'light' || v === 'dark' || v === 'rose' || v === 'gotham' || v === 'spider';
 
 /**
  * The theme switcher in the header: a compact button showing the current theme,
@@ -23,9 +24,8 @@ const isTheme = (v: unknown): v is Theme => v === 'light' || v === 'dark' || v =
  * swatch, the check mark) is drawn by CSS from that attribute, so it is right
  * before hydration; React state only carries aria-checked and focus.
  *
- * Persistence: only a deliberate choice that differs from the OS is stored, so
- * Gallery/Dark keep following the OS until someone picks otherwise. Rose Riot and
- * Gotham Noir are never the OS preference, so choosing it is always stored.
+ * Persistence: every pick is stored (localStorage "theme"); a stored choice is
+ * also what tells the boot script this isn't a first visit (see ThemeDiscovery).
  */
 export function ThemeSwitcher() {
   const [open, setOpen] = useState(false);
@@ -38,6 +38,9 @@ export function ThemeSwitcher() {
   useEffect(() => {
     const root = document.documentElement;
     setTheme(isTheme(root.dataset.theme) ? root.dataset.theme : 'light');
+    // Stay in step with changes made elsewhere (the discovery screen).
+    const sync = new MutationObserver(() => setTheme(isTheme(root.dataset.theme) ? root.dataset.theme : 'light'));
+    sync.observe(root, { attributes: true, attributeFilter: ['data-theme'] });
 
     // Follow the OS theme live, unless the visitor has picked one (or a ?theme= link set it).
     const mq = window.matchMedia('(prefers-color-scheme: dark)');
@@ -48,10 +51,13 @@ export function ThemeSwitcher() {
       setTheme(next);
     };
     mq.addEventListener('change', onScheme);
-    return () => mq.removeEventListener('change', onScheme);
+    return () => {
+      mq.removeEventListener('change', onScheme);
+      sync.disconnect();
+    };
   }, []);
 
-  const items = () => Array.from(menu.current?.querySelectorAll<HTMLButtonElement>('[role="menuitemradio"]') ?? []);
+  const items = () => Array.from(menu.current?.querySelectorAll<HTMLButtonElement>('[role^="menuitem"]') ?? []);
 
   const close = useCallback((refocus: boolean) => {
     setOpen(false);
@@ -98,10 +104,8 @@ export function ThemeSwitcher() {
   const pick = (next: Theme) => {
     document.documentElement.dataset.theme = next;
     setTheme(next);
-    const os = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
     try {
-      if (next === os) localStorage.removeItem('theme');
-      else localStorage.setItem('theme', next);
+      localStorage.setItem('theme', next);
     } catch {
       /* storage unavailable: the choice still applies to this page */
     }
@@ -199,6 +203,18 @@ export function ThemeSwitcher() {
             </svg>
           </button>
         ))}
+        <button
+          type="button"
+          role="menuitem"
+          tabIndex={-1}
+          className={styles.explore}
+          onClick={() => {
+            close(false);
+            window.dispatchEvent(new Event('themediscover'));
+          }}
+        >
+          Explore themes <span aria-hidden="true">→</span>
+        </button>
       </div>
     </div>
   );

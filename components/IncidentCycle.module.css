@@ -311,3 +311,24 @@
     transform: rotate(360deg);
   }
 }
+
+
+/* --- Spider-Verse: red where the signal is, blue once it's handled --------- */
+
+:global(html[data-theme='spider']) .arc {
+  stroke: var(--spider-blue);
+}
+
+:global(html[data-theme='spider']) .stage[data-state='done'] .node {
+  fill: var(--spider-blue);
+  stroke: #000;
+}
+
+:global(html[data-theme='spider']) .stage[data-state='active'] .node {
+  fill: var(--spider-red);
+  stroke: #000;
+}
+
+:global(html[data-theme='spider']) .name {
+  font-weight: 700;
+}

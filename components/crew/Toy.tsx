@@ -13,6 +13,8 @@ import styles from './Crew.module.css';
  * In Rose Riot each wears a small pink neckerchief; in Gotham Noir a short black
  * cape, a cowl and a utility belt with a gold buckle. Both are hidden in the
  * other themes, and each toy keeps its own colour mark (chest plate, visor, collar).
+ * In Spider-Verse each wears a suit: a web-lined red mask with white lenses, and
+ * a red chest panel with a small spider (the suit's blue is the ceramic, recoloured).
  *
  * Drawn around the feet at (0, 0), about 46 units tall. Pose and facing are data
  * attributes so scenes can change them without re-rendering.
@@ -133,6 +135,19 @@ export function Toy({ who, id, x, y, face = 'r', pose = 'stand', item, carrying 
             <circle cx={rx * 0.3} cy={cy - ry + 2.2} r="0.85" className={styles.pin} />
           </g>
 
+          {/* Spider-Verse only: red chest panel with web lines and a small spider. */}
+          <g className={styles.spidey}>
+            <ellipse cx="0" cy={cy - ry * 0.28} rx={rx * 0.72} ry={ry * 0.58} className={styles.suitRed} />
+            <path
+              d={`M0 ${cy - ry * 0.86} L0 ${cy + ry * 0.3} M${-rx * 0.7} ${cy - ry * 0.28} L${rx * 0.7} ${cy - ry * 0.28} M${-rx * 0.5} ${cy - ry * 0.7} L${rx * 0.5} ${cy + ry * 0.14} M${rx * 0.5} ${cy - ry * 0.7} L${-rx * 0.5} ${cy + ry * 0.14}`}
+              className={styles.suitWeb}
+            />
+            <g transform={`translate(0 ${cy - ry * 0.28})`} className={styles.emblem}>
+              <ellipse rx="0.8" ry="1.4" />
+              <path d="M-0.5 -0.6 L-2.1 -2.1 M0.5 -0.6 L2.1 -2.1 M-0.6 0 L-2.3 0 M0.6 0 L2.3 0 M-0.5 0.7 L-2.1 2.3 M0.5 0.7 L2.1 2.3" />
+            </g>
+          </g>
+
           {who === 'claude' && <rect x="-3.6" y={cy - 2} width="7.2" height="5" rx="1.4" className={styles.accent} />}
           {who === 'chatgpt' && (
             <ellipse cx="0" cy={cy - ry + 1.5} rx="6.5" ry="2.1" className={styles.accent} />
@@ -162,6 +177,18 @@ export function Toy({ who, id, x, y, face = 'r', pose = 'stand', item, carrying 
               className={`${styles.gotham} ${styles.cowl}`}
               d={`M -8.1 ${hy + 0.9} A 8.1 8.1 0 0 1 -5.6 ${hy - 5.8} L -5.2 ${hy - 10.8} L -2.6 ${hy - 7.6} A 8.1 8.1 0 0 1 2.6 ${hy - 7.6} L 5.2 ${hy - 10.8} L 5.6 ${hy - 5.8} A 8.1 8.1 0 0 1 8.1 ${hy + 0.9} Q 0 ${hy + 3.4} -8.1 ${hy + 0.9} Z`}
             />
+            {/* Spider-Verse only: the mask, web-lined, with white lenses. */}
+            <g className={styles.spidey}>
+              <circle cx="0" cy={hy} r="8.1" className={styles.suitRed} />
+              <path
+                d={`M0 ${hy - 8} L0 ${hy + 8} M-8 ${hy} L8 ${hy} M-5.7 ${hy - 5.7} L5.7 ${hy + 5.7} M5.7 ${hy - 5.7} L-5.7 ${hy + 5.7}`}
+                className={styles.suitWeb}
+              />
+              <circle cx="0" cy={hy} r="4.2" className={styles.suitWebRing} />
+              <circle cx="0" cy={hy} r="6.6" className={styles.suitWebRing} />
+              <path d={`M-0.6 ${hy - 1.6} Q 1.2 ${hy - 3.6} 2.6 ${hy - 0.6} Q 1.6 ${hy + 1.4} -0.4 ${hy + 0.8} Z`} className={styles.lens} />
+              <path d={`M4 ${hy - 0.8} Q 6 ${hy - 3.2} 7.4 ${hy - 0.4} Q 6.6 ${hy + 1.4} 4.4 ${hy + 1} Z`} className={styles.lens} />
+            </g>
             {who === 'gemini' && (
               <rect x="-6.4" y={hy - 2.6} width="14" height="5.4" rx="2.7" className={styles.accent} />
             )}

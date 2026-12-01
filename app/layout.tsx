@@ -3,6 +3,8 @@ import { Caveat, Instrument_Sans, JetBrains_Mono, Newsreader } from 'next/font/g
 import { site } from '@/content/site';
 import { Cursor } from '@/components/Cursor';
 import { Bats } from '@/components/gotham/Bats';
+import { SpiderLayer } from '@/components/spider/SpiderLayer';
+import { ThemeDiscovery } from '@/components/ThemeDiscovery';
 import { MotionController } from '@/components/MotionController';
 import { Nav } from '@/components/Nav';
 import { ScrollEffects } from '@/components/ScrollEffects';
@@ -10,6 +12,7 @@ import { isIndexable } from '@/lib/seo';
 import './globals.css';
 import './rose.css';
 import './gotham.css';
+import './spider.css';
 
 const newsreader = Newsreader({
   subsets: ['latin'],
@@ -99,12 +102,15 @@ export const viewport: Viewport = {
 };
 
 // Runs before first paint: enables JS-only styles, applies the theme (a ?theme=
-// link for this page view, else the saved choice, else the OS preference), decides whether motion is allowed and skips the intro
+// link for this page view, else the visitor's saved choice, else Gallery), and
+// marks a first visit (no saved choice) with html.discover, which opens the
+// theme discovery screen (never for ?theme= links or crawlers), decides whether motion is allowed and skips the intro
 // on repeat visits. Nothing flashes the wrong theme.
 // 'fine' = a mouse or trackpad (custom cursor); 'gl' = desktop that gets the live
 // WebGL sculpture rather than its still image.
 const boot = `(function(){try{var d=document.documentElement;d.classList.add('js');
-var ok=function(v){return v==='light'||v==='dark'||v==='rose'||v==='gotham'},q=new URLSearchParams(location.search).get('theme'),t=ok(q)?q:localStorage.getItem('theme');if(!ok(t)){t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}d.dataset.theme=t;
+var ok=function(v){return v==='light'||v==='dark'||v==='rose'||v==='gotham'||v==='spider'},q=new URLSearchParams(location.search).get('theme'),s=localStorage.getItem('theme'),t=ok(q)?q:ok(s)?s:'light';d.dataset.theme=t;
+if(!ok(q)&&!ok(s)&&!/bot|crawl|spider|slurp|lighthouse|headless|preview/i.test(navigator.userAgent)){d.classList.add('discover')}
 var off=localStorage.getItem('motion')==='off'||matchMedia('(prefers-reduced-motion: reduce)').matches;
 if(off){d.dataset.motion='off'}else{d.classList.add('motion')}
 var fine=matchMedia('(hover: hover) and (pointer: fine)').matches,c=navigator.connection;
@@ -133,6 +139,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <ScrollEffects />
         <Cursor />
         <Bats />
+        <SpiderLayer />
+        <ThemeDiscovery />
       </body>
     </html>
   );

@@ -485,3 +485,97 @@
     display: none;
   }
 }
+
+
+/* --- Spider-Verse: a vertical comic timeline. A web strand runs down the
+   left; each employer is a milestone pinned to it. ------------------------- */
+
+:global(html[data-theme='spider']) .table {
+  position: relative;
+  padding-left: clamp(1.6rem, 3vw, 2.6rem);
+}
+
+:global(html[data-theme='spider']) .table::before {
+  content: '';
+  position: absolute;
+  left: 0.45rem;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: repeating-linear-gradient(to bottom, rgb(243 245 251 / 0.6) 0 10px, rgb(243 245 251 / 0.25) 10px 12px);
+  box-shadow: 0 0 6px rgb(243 245 251 / 0.25);
+}
+
+:global(html[data-theme='spider']) .headRow {
+  border-bottom-color: #262b52;
+}
+
+:global(html[data-theme='spider']) .employer {
+  position: relative;
+  margin-top: 1.25rem;
+  padding: 0 clamp(1rem, 2.5vw, 2rem);
+  border: 2px solid #000;
+  background:
+    radial-gradient(circle, rgb(255 255 255 / 0.05) 0.8px, transparent 1.2px) 0 0 / 6px 6px,
+    var(--panel);
+  box-shadow: 5px 5px 0 #000;
+}
+
+/* The milestone: a web knot on the strand, tied to the card. */
+:global(html[data-theme='spider']) .employer::before {
+  content: '';
+  position: absolute;
+  left: calc(-1 * clamp(1.6rem, 3vw, 2.6rem) + 0.1rem);
+  top: 2rem;
+  width: 0.85rem;
+  height: 0.85rem;
+  border-radius: 50%;
+  background: var(--spider-red);
+  border: 2px solid #000;
+  box-shadow: -2px 1px 0 var(--spider-blue);
+}
+
+:global(html[data-theme='spider']) .employer::after {
+  content: '';
+  position: absolute;
+  left: calc(-1 * clamp(1.6rem, 3vw, 2.6rem) + 0.9rem);
+  top: 2.4rem;
+  width: calc(clamp(1.6rem, 3vw, 2.6rem) - 0.9rem);
+  height: 1px;
+  background: rgb(243 245 251 / 0.6);
+}
+
+:global(html[data-theme='spider']) .fileRef {
+  display: inline-block;
+  margin-top: 1rem;
+  padding: 0.15rem 0.5rem;
+  border: 1.5px solid #000;
+  background: var(--spider-yellow);
+  color: var(--navy);
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+:global(html[data-theme='spider']) .company .display {
+  font-weight: 760;
+  letter-spacing: -0.04em;
+}
+
+:global(html[data-theme='spider']) .period {
+  color: var(--spider-blue);
+}
+
+:global(html[data-theme='spider']) .entry + .entry {
+  border-top-color: #262b52;
+}
+
+:global(html[data-theme='spider']) .points li::before {
+  content: '✱';
+  color: var(--spider-red);
+}
+
+:global(html[data-theme='spider']) .pointLink {
+  color: var(--spider-yellow);
+}
