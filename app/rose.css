@@ -8,13 +8,14 @@
    "Keep the engineering serious. Let the art direction be rebellious."
    ========================================================================== */
 
-/* --- Texture: a faint photocopier grain over the whole page ------------------
-   One static tile, multiplied, so it darkens blush slightly and vanishes on ink. */
+/* --- Texture: a faint photocopier grain on the paper ---------------------------
+   One static tile, multiplied, behind the content: it textures the blush page
+   but never the sculpture, the thread or the type. */
 html[data-theme='rose'] body::after {
   content: '';
   position: fixed;
   inset: 0;
-  z-index: 90;
+  z-index: -1;
   pointer-events: none;
   opacity: 0.11;
   mix-blend-mode: multiply;

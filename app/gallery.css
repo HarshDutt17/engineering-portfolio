@@ -26,12 +26,13 @@ html[data-theme='light'] {
   --stagger-line: 150ms;
 }
 
-/* Fine paper: a faint warm grain, multiplied so it never greys the page. */
+/* Fine paper: a faint warm grain on the page itself, behind the content, so the
+   sculpture, the thread and the type stay perfectly clean on top of it. */
 html[data-theme='light'] body::after {
   content: '';
   position: fixed;
   inset: 0;
-  z-index: 90;
+  z-index: -1;
   pointer-events: none;
   opacity: 0.05;
   mix-blend-mode: multiply;
