@@ -401,6 +401,26 @@ html.js .tone-night {
 }
 
 /* ==========================================================================
+   Theme-only elements
+   Markup that belongs to one theme carries one of these classes and is hidden
+   in every other theme, whatever display its own class gives it. Each theme's
+   art direction lives in its own sheet: gallery.css, rose.css, gotham.css,
+   spider.css.
+   ========================================================================== */
+
+html:not([data-theme='light']) .gallery-only,
+html:not([data-theme='rose']) .riot-only,
+html:not([data-theme='gotham']) .gotham-only,
+html:not([data-theme='spider']) .spider-only {
+  display: none !important;
+}
+
+/* Shown in the three art-directed editions (Rose Riot, Gotham Noir, Spider-Verse). */
+html:not([data-theme='rose']):not([data-theme='gotham']):not([data-theme='spider']) .themed-extra {
+  display: none !important;
+}
+
+/* ==========================================================================
    Reveal system (motion on only)
    html.motion is set before paint when the visitor allows motion.
    ========================================================================== */
@@ -738,7 +758,7 @@ html.has-cursor .cursor {
 /* ==========================================================================
    Page transitions (cross-document view transitions; links are plain <a>).
    A short fade out, a slightly longer rise in.
-   Skipped when motion is paused (see the boot script in layout.tsx).
+   Skipped when motion is paused (see the boot script, lib/boot.ts).
    ========================================================================== */
 
 @media (prefers-reduced-motion: no-preference) {

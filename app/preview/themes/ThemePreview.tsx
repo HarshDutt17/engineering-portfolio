@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
+import { THEMES } from '@/lib/themes';
 
 const SECTIONS = [
   { id: 'top', label: 'Hero', path: '/' },
@@ -9,12 +10,6 @@ const SECTIONS = [
   { id: 'on-call', label: 'On Call', path: '/' },
   { id: 'contact', label: 'Contact', path: '/' },
   { id: '', label: 'Case study page', path: '/work/vendor-credential-platform' },
-];
-const THEMES = [
-  { id: 'light', label: 'Gallery' },
-  { id: 'dark', label: 'Dark' },
-  { id: 'rose', label: 'Rose Riot' },
-  { id: 'gotham', label: 'Gotham Noir' },
 ];
 const SIZES = [
   { w: 1440, h: 900, label: 'Desktop' },

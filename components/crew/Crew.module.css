@@ -528,7 +528,7 @@
 }
 
 :global(html[data-theme='rose']) .eye {
-  fill: #21151d;
+  fill: var(--espresso);
 }
 
 :global(html[data-theme='rose']) .roll rect {
@@ -537,7 +537,7 @@
 }
 
 :global(html[data-theme='rose']) .partTop {
-  fill: #ff4fa3;
+  fill: var(--hot);
 }
 
 :global(html[data-theme='rose']) .module .faceTop,
@@ -548,21 +548,21 @@
 
 /* Status lights: lime when healthy, hot pink when something's broken. */
 :global(html[data-theme='rose']) .status {
-  fill: #d7f171;
-  stroke: #21151d;
+  fill: var(--lime);
+  stroke: var(--espresso);
   stroke-width: 0.6;
 }
 
 :global(html[data-theme='rose']) .status[data-state='fault'] {
-  fill: #ff4fa3;
+  fill: var(--hot);
 }
 
 :global(html[data-theme='rose']) .statusRing {
-  stroke: #d7f171;
+  stroke: var(--lime);
 }
 
 :global(html[data-theme='rose']) .link[data-broken] {
-  stroke: #ff4fa3;
+  stroke: var(--hot);
 }
 
 /* --- Gotham Noir: cool porcelain, black capes and cowls, gold buckles ------ */
@@ -625,16 +625,16 @@
 }
 
 :global(html[data-theme='gotham']) .partTop {
-  fill: #e7bd52;
+  fill: var(--gold);
 }
 
 :global(html[data-theme='gotham']) .roll line {
-  stroke: #e7bd52;
+  stroke: var(--gold);
 }
 
 /* Health lights: gold when healthy; the rare red is a fault. */
 :global(html[data-theme='gotham']) .status {
-  fill: #e7bd52;
+  fill: var(--gold);
 }
 
 :global(html[data-theme='gotham']) .status[data-state='fault'],
@@ -648,7 +648,7 @@
 }
 
 :global(html[data-theme='gotham']) .statusRing {
-  stroke: #e7bd52;
+  stroke: var(--gold);
 }
 
 /* The cape streams out behind a runner and flutters on a walk or slide. */
@@ -733,25 +733,25 @@
 }
 
 :global(html[data-theme='spider']) .status {
-  fill: #4da3ff;
+  fill: var(--spider-blue);
   stroke: #000;
   stroke-width: 0.5;
 }
 
 :global(html[data-theme='spider']) .status[data-state='fault'] {
-  fill: #ff4d5e;
+  fill: var(--spider-red);
 }
 
 :global(html[data-theme='spider']) .link[data-broken] {
-  stroke: #ff4d5e;
+  stroke: var(--spider-red);
 }
 
 :global(html[data-theme='spider']) .partTop {
-  fill: #ffd43b;
+  fill: var(--spider-yellow);
 }
 
 :global(html[data-theme='spider']) .faceTop {
-  fill: #f3f5fb;
+  fill: var(--web);
 }
 
 :global(html[data-theme='spider']) .faceLeft {

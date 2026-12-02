@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react';
 import { NODE_H, type Diagram as DiagramData, type DiagramEdge, type DiagramNode, type EdgeKind } from '@/content/diagrams';
+import { motionAllowed, onMotionChange } from '@/lib/motion';
 import styles from './Diagram.module.css';
 
 const DEFAULT_W = 196;
@@ -117,7 +118,7 @@ export function Diagram({ data, id, stack }: { data: DiagramData; id: string; st
     let cancelled = false;
 
     const start = async () => {
-      if (!document.documentElement.classList.contains('motion')) return;
+      if (!motionAllowed()) return;
       const [{ gsap }, { ScrollTrigger }] = await Promise.all([import('gsap'), import('gsap/ScrollTrigger')]);
       if (cancelled) return;
       gsap.registerPlugin(ScrollTrigger);
@@ -160,17 +161,16 @@ export function Diagram({ data, id, stack }: { data: DiagramData; id: string; st
     };
 
     start();
-    const onMotion = (ev: Event) => {
-      if ((ev as CustomEvent<boolean>).detail) start();
+    const offMotion = onMotionChange((on) => {
+      if (on) start();
       else {
         cleanup?.();
         cleanup = undefined;
       }
-    };
-    window.addEventListener('motionchange', onMotion);
+    });
     return () => {
       cancelled = true;
-      window.removeEventListener('motionchange', onMotion);
+      offMotion();
       cleanup?.();
     };
   }, [data]);

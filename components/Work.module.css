@@ -800,7 +800,7 @@
     box-shadow var(--dur-2) var(--ease-out);
 }
 
-:global(html[data-theme='spider']) .index > li:nth-child(1) .row { --cover: linear-gradient(135deg, #e8233a, #7a1030); }
+:global(html[data-theme='spider']) .index > li:nth-child(1) .row { --cover: linear-gradient(135deg, var(--spider-ink-red), #7a1030); }
 :global(html[data-theme='spider']) .index > li:nth-child(2) .row { --cover: linear-gradient(135deg, #2357d9, #12205e); }
 :global(html[data-theme='spider']) .index > li:nth-child(3) .row { --cover: linear-gradient(135deg, #7c3aed, #2a1458); }
 :global(html[data-theme='spider']) .index > li:nth-child(4) .row { --cover: linear-gradient(135deg, #f5b700, #b4370e); }

@@ -3,23 +3,16 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { CornerWeb } from './spider/Figures';
 import { SKY_NEAR } from './gotham/skyline';
+import { useRootClass } from '@/lib/hooks';
+import { motionAllowed } from '@/lib/motion';
+import { getTheme, setTheme, THEMES, type ThemeId } from '@/lib/themes';
 import styles from './ThemeDiscovery.module.css';
-
-type Theme = 'light' | 'dark' | 'rose' | 'gotham' | 'spider';
-
-const THEMES: { id: Theme; label: string; tagline: string }[] = [
-  { id: 'light', label: 'Gallery', tagline: 'Warm ivory and espresso. The original editorial edition.' },
-  { id: 'dark', label: 'Dark', tagline: 'Cinematic charcoal and warm type, for after hours.' },
-  { id: 'rose', label: 'Rose Riot', tagline: 'Punk editorial scrapbook: hot pink, tape and stickers.' },
-  { id: 'gotham', label: 'Gotham Noir', tagline: 'Midnight noir: case files, blueprints and bats.' },
-  { id: 'spider', label: 'Spider-Verse', tagline: 'A comic-book city with a web-slinger overhead.' },
-];
 
 /**
  * First-visit theme discovery: "Choose your universe."
  *
- * Whether it opens is decided before first paint by the boot script in
- * layout.tsx (html.discover is set when no theme has been chosen yet), so the
+ * Whether it opens is decided before first paint by the boot script
+ * (lib/boot.ts: html.discover is set when no theme has been chosen yet), so the
  * markup is always server-rendered and simply shown or hidden by CSS: no flash,
  * no hydration mismatch. Choosing a theme saves it (localStorage "theme", the
  * same key the header switcher uses), applies it at once, and fades into the
@@ -29,43 +22,34 @@ const THEMES: { id: Theme; label: string; tagline: string }[] = [
  * sculpture's real poster images (small WebPs, loaded only when this opens).
  */
 export function ThemeDiscovery() {
-  const [open, setOpen] = useState(false);
-  const [leaving, setLeaving] = useState<Theme | null>(null);
-  const reopened = useRef(false);
+  // Open while <html> carries .discover: set by the boot script on a first visit,
+  // or by "Explore themes" in the header (the themediscover event).
+  const open = useRootClass('discover');
+  const [leaving, setLeaving] = useState<ThemeId | null>(null);
+  const [reopened, setReopened] = useState(false);
   const box = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    const root = document.documentElement;
-    if (root.classList.contains('discover')) setOpen(true);
     const onOpen = () => {
-      reopened.current = true;
-      root.classList.add('discover');
-      setOpen(true);
+      setReopened(true);
+      document.documentElement.classList.add('discover');
     };
     window.addEventListener('themediscover', onOpen);
     return () => window.removeEventListener('themediscover', onOpen);
   }, []);
 
-  const finish = useCallback((id: Theme | null) => {
+  const finish = useCallback((id: ThemeId | null) => {
     const root = document.documentElement;
-    if (id) {
-      root.dataset.theme = id;
-      try {
-        localStorage.setItem('theme', id);
-      } catch {
-        /* storage unavailable: the choice still applies to this page */
-      }
-    }
+    if (id) setTheme(id);
     const done = () => {
       // Give the page back at once (the effect's cleanup also does this, a frame later).
       [document.querySelector('header'), document.getElementById('main')].forEach((el) => el?.removeAttribute('inert'));
       root.classList.remove('discover');
-      setOpen(false);
       setLeaving(null);
       document.getElementById('main')?.focus({ preventScroll: true });
     };
-    if (root.classList.contains('motion')) {
-      setLeaving(id ?? (root.dataset.theme as Theme));
+    if (motionAllowed()) {
+      setLeaving(id ?? getTheme());
       window.setTimeout(done, 750);
     } else done();
   }, []);
@@ -83,7 +67,7 @@ export function ThemeDiscovery() {
     const onKey = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
         e.preventDefault();
-        finish((document.documentElement.dataset.theme as Theme) ?? 'light');
+        finish(getTheme());
       }
     };
     document.addEventListener('keydown', onKey);
@@ -154,8 +138,8 @@ export function ThemeDiscovery() {
         </ul>
 
         <footer className={styles.foot}>
-          <button type="button" className={styles.skip} onClick={() => finish(reopened.current ? null : 'light')}>
-            {reopened.current ? 'Back to the portfolio' : 'Enter in Gallery'} <span aria-hidden="true">→</span>
+          <button type="button" className={styles.skip} onClick={() => finish(reopened ? null : 'light')}>
+            {reopened ? 'Back to the portfolio' : 'Enter in Gallery'} <span aria-hidden="true">→</span>
           </button>
           <p className={styles.note}>You can change it any time from the theme menu in the header.</p>
         </footer>
@@ -165,7 +149,7 @@ export function ThemeDiscovery() {
 }
 
 /** A small cover for each theme: its paper, its type, its sculpture, one motif. */
-function Preview({ id, load }: { id: Theme; load: boolean }) {
+function Preview({ id, load }: { id: ThemeId; load: boolean }) {
   return (
     <span className={styles.cover} data-t={id}>
       {id === 'rose' && <span className={styles.halftone} />}

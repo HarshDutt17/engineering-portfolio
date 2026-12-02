@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
+import { motionAllowed, onMotionChange } from '@/lib/motion';
 import { CornerWeb, Deadpool, HangHero, Hulk, SwingHero, TinySpider } from './Figures';
 import { CITY_FAR, CITY_NEAR, CITY_WINDOWS } from './skyline';
 
@@ -238,31 +239,22 @@ function shootWeb(layer: SVGSVGElement, target: Element) {
 export default function SpiderScene() {
   const layer = useRef<SVGSVGElement>(null);
   const shots = useRef<SVGSVGElement>(null);
-  const [mounts, setMounts] = useState<{
-    hero: Element | null;
-    portrait: Element | null;
-    contact: Element | null;
-    work: Element | null;
-    onCall: Element | null;
-  } | null>(null);
-
-  // Where the section dressing goes (present on the homepage only).
-  useEffect(() => {
-    setMounts({
-      hero: document.getElementById('top'),
-      portrait: document.querySelector('#top figure > div'),
-      contact: document.getElementById('contact'),
-      work: document.querySelector('#work > .wrap'),
-      onCall: document.querySelector('#on-call > .wrap'),
-    });
-  }, []);
+  // Where the section dressing goes (present on the homepage only). This
+  // component only ever renders in the browser (SpiderLayer mounts it after
+  // hydration), so the targets can be read once, when it first renders.
+  const [mounts] = useState(() => ({
+    hero: document.getElementById('top'),
+    portrait: document.querySelector('#top figure > div'),
+    contact: document.getElementById('contact'),
+    work: document.querySelector('#work > .wrap'),
+    onCall: document.querySelector('#on-call > .wrap'),
+  }));
 
   // The swings.
   useEffect(() => {
     const root = layer.current;
     if (!root) return;
-    const docEl = document.documentElement;
-    if (!docEl.classList.contains('motion')) return;
+    if (!motionAllowed()) return;
     let cancelled = false;
     let cleanup: (() => void) | undefined;
 
@@ -312,17 +304,16 @@ export default function SpiderScene() {
     })();
 
     // Pause Motion while the theme is active: stop everything and hide the swingers.
-    const onMotion = (ev: Event) => {
-      if (!(ev as CustomEvent<boolean>).detail) {
+    const offMotion = onMotionChange((on) => {
+      if (!on) {
         cleanup?.();
         root.querySelectorAll<SVGGElement>('[data-swinger]').forEach((g) => (g.style.display = 'none'));
         root.querySelectorAll<SVGLineElement>('[data-web]').forEach((l) => (l.style.display = 'none'));
       }
-    };
-    window.addEventListener('motionchange', onMotion);
+    });
     return () => {
       cancelled = true;
-      window.removeEventListener('motionchange', onMotion);
+      offMotion();
       cleanup?.();
     };
   }, []);
@@ -331,7 +322,7 @@ export default function SpiderScene() {
   useEffect(() => {
     const onClick = (e: MouseEvent) => {
       const t = (e.target as Element | null)?.closest?.('[data-web-target]');
-      if (!t || !shots.current || !document.documentElement.classList.contains('motion')) return;
+      if (!t || !shots.current || !motionAllowed()) return;
       shootWeb(shots.current, t);
     };
     document.addEventListener('click', onClick);
@@ -373,7 +364,7 @@ export default function SpiderScene() {
       {/* Above the page, briefly: web shots. Never takes pointer events. */}
       <svg ref={shots} className="sv-shots" aria-hidden="true" />
 
-      {mounts?.hero &&
+      {mounts.hero &&
         createPortal(
           <div className="sv-hero" aria-hidden="true">
             <div className="sv-hero__glow" />
@@ -403,7 +394,7 @@ export default function SpiderScene() {
           mounts.hero,
         )}
 
-      {mounts?.portrait &&
+      {mounts.portrait &&
         createPortal(
           <p className="sv-bubble sv-bubble--portrait" aria-hidden="true">
             Your friendly neighbourhood <em>backend engineer.</em>
@@ -411,7 +402,7 @@ export default function SpiderScene() {
           mounts.portrait,
         )}
 
-      {mounts?.work &&
+      {mounts.work &&
         createPortal(
           <figure className="sv-cameo sv-cameo--dp" aria-hidden="true">
             <span className="sv-caption">Meanwhile, in the case files…</span>
@@ -433,7 +424,7 @@ export default function SpiderScene() {
           mounts.work,
         )}
 
-      {mounts?.onCall &&
+      {mounts.onCall &&
         createPortal(
           <figure className="sv-cameo sv-cameo--hulk" aria-hidden="true">
             <span className="sv-caption">Load test, unscheduled.</span>
@@ -457,7 +448,7 @@ export default function SpiderScene() {
           mounts.onCall,
         )}
 
-      {mounts?.contact &&
+      {mounts.contact &&
         createPortal(
           <div className="sv-contact-web" aria-hidden="true">
             <CornerWeb size={260} />

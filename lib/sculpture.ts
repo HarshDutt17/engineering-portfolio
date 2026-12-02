@@ -10,6 +10,8 @@
  * tinted by the page colour, cheap analytic contact occlusion, ACES tone mapping.
  */
 
+import type { ThemeId } from './themes';
+
 const VERT = /* glsl */ `#version 300 es
 precision highp float;
 layout(location = 0) in vec4 aP;   // t (0..1), s (-1..1 across), h (-1..1 through), ring
@@ -295,7 +297,7 @@ export type Sculpture = {
   destroy(): void;
 };
 
-export type SculptureTheme = 'light' | 'dark' | 'rose' | 'gotham' | 'spider';
+export type SculptureTheme = ThemeId;
 
 type Options = { theme: SculptureTheme; preserve?: boolean; onFirstFrame?: () => void; onLost?: () => void };
 

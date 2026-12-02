@@ -19,6 +19,21 @@ export function motionAllowed() {
   return document.documentElement.classList.contains('motion');
 }
 
+/** Turn motion on or off (the Pause motion control), remember it, and tell every listener. */
+export function setMotion(on: boolean) {
+  const root = document.documentElement;
+  root.classList.toggle('motion', on);
+  if (on) delete root.dataset.motion;
+  else root.dataset.motion = 'off';
+  try {
+    if (on) localStorage.removeItem('motion');
+    else localStorage.setItem('motion', 'off');
+  } catch {
+    /* storage unavailable: applies to this page only */
+  }
+  window.dispatchEvent(new CustomEvent('motionchange', { detail: on }));
+}
+
 /** Subscribe to the Pause motion control. Returns an unsubscribe function. */
 export function onMotionChange(cb: (on: boolean) => void) {
   const h = (e: Event) => cb((e as CustomEvent<boolean>).detail);

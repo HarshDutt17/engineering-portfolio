@@ -8,6 +8,7 @@ import { ThemeDiscovery } from '@/components/ThemeDiscovery';
 import { MotionController } from '@/components/MotionController';
 import { Nav } from '@/components/Nav';
 import { ScrollEffects } from '@/components/ScrollEffects';
+import { bootScript } from '@/lib/boot';
 import { isIndexable } from '@/lib/seo';
 import './globals.css';
 import './rose.css';
@@ -105,23 +106,7 @@ export const viewport: Viewport = {
   initialScale: 1,
 };
 
-// Runs before first paint: enables JS-only styles, applies the theme (a ?theme=
-// link for this page view, else the visitor's saved choice, else Gallery), and
-// marks a first visit (no saved choice) with html.discover, which opens the
-// theme discovery screen (never for ?theme= links or crawlers), decides whether motion is allowed and skips the intro
-// on repeat visits. Nothing flashes the wrong theme.
-// 'fine' = a mouse or trackpad (custom cursor); 'gl' = desktop that gets the live
-// WebGL sculpture rather than its still image.
-const boot = `(function(){try{var d=document.documentElement;d.classList.add('js');
-var ok=function(v){return v==='light'||v==='dark'||v==='rose'||v==='gotham'||v==='spider'},q=new URLSearchParams(location.search).get('theme'),s=localStorage.getItem('theme'),t=ok(q)?q:ok(s)?s:'light';d.dataset.theme=t;
-if(!ok(q)&&!ok(s)&&!/bot|crawl|spider|slurp|lighthouse|headless|preview/i.test(navigator.userAgent)){d.classList.add('discover')}
-var off=localStorage.getItem('motion')==='off'||matchMedia('(prefers-reduced-motion: reduce)').matches;
-if(off){d.dataset.motion='off'}else{d.classList.add('motion')}
-var fine=matchMedia('(hover: hover) and (pointer: fine)').matches,c=navigator.connection;
-if(fine){d.classList.add('fine')}
-if(fine&&window.WebGL2RenderingContext&&!(c&&c.saveData)&&!((navigator.deviceMemory||8)<4)){d.classList.add('gl')}
-if(sessionStorage.getItem('seen')){d.classList.add('seen')}else{sessionStorage.setItem('seen','1')}
-var skip=function(e){if(e.viewTransition&&localStorage.getItem('motion')==='off')e.viewTransition.skipTransition()};addEventListener('pageswap',skip);addEventListener('pagereveal',skip)}catch(e){}})();`;
+
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
@@ -131,7 +116,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       suppressHydrationWarning
     >
       <head>
-        <script dangerouslySetInnerHTML={{ __html: boot }} />
+        <script dangerouslySetInnerHTML={{ __html: bootScript }} />
       </head>
       <body>
         <a className="skip" href="#main">

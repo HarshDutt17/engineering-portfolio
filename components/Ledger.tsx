@@ -59,7 +59,7 @@ export function Ledger() {
                 <span className="display">{emp.company}</span>
                 {emp.note && <span className={styles.companyNote}>{emp.note}</span>}
               </h3>
-              {emp.roles.map((r, ri) => (
+              {emp.roles.map((r) => (
                 <div key={r.title + r.start} className={styles.entry}>
                   <span className={`gallery-only ${styles.year}`} aria-hidden="true">
                     {(r.startISO ?? '').slice(0, 4)}

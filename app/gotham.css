@@ -5,11 +5,6 @@
    as a few small marks. All bat shapes are original drawings.
    ========================================================================== */
 
-/* Hidden in every other theme, whatever display the element's own class gives it. */
-html:not([data-theme='gotham']) .gotham-only {
-  display: none !important;
-}
-
 html[data-theme='gotham'] ::selection {
   background: var(--gold);
   color: var(--midnight);

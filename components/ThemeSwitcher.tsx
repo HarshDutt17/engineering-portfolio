@@ -1,26 +1,16 @@
 'use client';
 
 import { useCallback, useEffect, useId, useRef, useState } from 'react';
+import { useTheme } from '@/lib/hooks';
+import { setTheme, THEMES, THEME_KEY, type ThemeId } from '@/lib/themes';
 import styles from './ThemeSwitcher.module.css';
-
-type Theme = 'light' | 'dark' | 'rose' | 'gotham' | 'spider';
-
-const THEMES: { id: Theme; label: string; note: string }[] = [
-  { id: 'light', label: 'Gallery', note: 'Warm ivory, espresso and muted olive' },
-  { id: 'dark', label: 'Dark', note: 'Cinematic charcoal, warm typography' },
-  { id: 'rose', label: 'Rose Riot', note: 'Punk editorial: hot pink, blush, berry' },
-  { id: 'gotham', label: 'Gotham Noir', note: 'Midnight noir: graphite, steel, gold' },
-  { id: 'spider', label: 'Spider-Verse', note: 'Comic-book city: navy, red, electric blue' },
-];
-
-const isTheme = (v: unknown): v is Theme => v === 'light' || v === 'dark' || v === 'rose' || v === 'gotham' || v === 'spider';
 
 /**
  * The theme switcher in the header: a compact button showing the current theme,
- * opening a small floating menu of the three.
+ * opening a small floating menu of the themes, plus "Explore themes".
  *
  * The theme itself is html[data-theme], set before first paint by the boot script
- * in layout.tsx. Everything visible here that depends on it (the button's name and
+ * (lib/boot.ts). Everything visible here that depends on it (the button's name and
  * swatch, the check mark) is drawn by CSS from that attribute, so it is right
  * before hydration; React state only carries aria-checked and focus.
  *
@@ -29,7 +19,7 @@ const isTheme = (v: unknown): v is Theme => v === 'light' || v === 'dark' || v =
  */
 export function ThemeSwitcher() {
   const [open, setOpen] = useState(false);
-  const [theme, setTheme] = useState<Theme | null>(null);
+  const theme = useTheme();
   const box = useRef<HTMLDivElement>(null);
   const button = useRef<HTMLButtonElement>(null);
   const menu = useRef<HTMLDivElement>(null);
@@ -37,24 +27,14 @@ export function ThemeSwitcher() {
 
   useEffect(() => {
     const root = document.documentElement;
-    setTheme(isTheme(root.dataset.theme) ? root.dataset.theme : 'light');
-    // Stay in step with changes made elsewhere (the discovery screen).
-    const sync = new MutationObserver(() => setTheme(isTheme(root.dataset.theme) ? root.dataset.theme : 'light'));
-    sync.observe(root, { attributes: true, attributeFilter: ['data-theme'] });
-
     // Follow the OS theme live, unless the visitor has picked one (or a ?theme= link set it).
     const mq = window.matchMedia('(prefers-color-scheme: dark)');
     const onScheme = (e: MediaQueryListEvent) => {
-      if (localStorage.getItem('theme') || new URLSearchParams(location.search).has('theme')) return;
-      const next = e.matches ? 'dark' : 'light';
-      root.dataset.theme = next;
-      setTheme(next);
+      if (localStorage.getItem(THEME_KEY) || new URLSearchParams(location.search).has('theme')) return;
+      root.dataset.theme = e.matches ? 'dark' : 'light';
     };
     mq.addEventListener('change', onScheme);
-    return () => {
-      mq.removeEventListener('change', onScheme);
-      sync.disconnect();
-    };
+    return () => mq.removeEventListener('change', onScheme);
   }, []);
 
   const items = () => Array.from(menu.current?.querySelectorAll<HTMLButtonElement>('[role^="menuitem"]') ?? []);
@@ -101,14 +81,8 @@ export function ThemeSwitcher() {
     });
   };
 
-  const pick = (next: Theme) => {
-    document.documentElement.dataset.theme = next;
+  const pick = (next: ThemeId) => {
     setTheme(next);
-    try {
-      localStorage.setItem('theme', next);
-    } catch {
-      /* storage unavailable: the choice still applies to this page */
-    }
     close(true);
   };
 

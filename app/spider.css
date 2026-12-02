@@ -5,10 +5,6 @@
    in this theme. Section-specific treatments live in each component's CSS.
    ========================================================================== */
 
-html:not([data-theme='spider']) .spider-only {
-  display: none !important;
-}
-
 html[data-theme='spider'] ::selection {
   background: var(--spider-red);
   color: var(--navy);
@@ -151,7 +147,7 @@ html[data-theme='spider'] .cursor-label {
 }
 
 .sv-web {
-  stroke: #f3f5fb;
+  stroke: var(--web);
   stroke-width: 1.4;
   stroke-linecap: round;
   fill: none;
@@ -181,7 +177,7 @@ html[data-theme='spider'] .cursor-label {
 }
 
 .sv-shot line {
-  stroke: #f3f5fb;
+  stroke: var(--web);
   stroke-width: 2;
   stroke-linecap: round;
   filter: drop-shadow(0 0 3px rgb(243 245 251 / 0.6));
@@ -189,7 +185,7 @@ html[data-theme='spider'] .cursor-label {
 
 .sv-splat path {
   fill: none;
-  stroke: #f3f5fb;
+  stroke: var(--web);
   stroke-width: 1.2;
 }
 
@@ -342,7 +338,7 @@ html.motion .sv-thread {
   border: 2px solid #000;
   border-radius: 1.2rem;
   background: #fff;
-  color: #0a0c1f;
+  color: var(--navy);
   font-family: var(--font-body);
   font-size: 0.82rem;
   font-weight: 600;
@@ -424,7 +420,7 @@ html.motion .sv-bubble--portrait {
   padding: 0.3rem 0.7rem;
   border: 2px solid #000;
   background: var(--spider-yellow);
-  color: #0a0c1f;
+  color: var(--navy);
   font-family: var(--font-mono);
   font-size: 0.68rem;
   letter-spacing: 0.08em;

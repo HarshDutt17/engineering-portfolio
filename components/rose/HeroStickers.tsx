@@ -1,6 +1,8 @@
 'use client';
 
 import { useEffect, useRef } from 'react';
+import { motionAllowed } from '@/lib/motion';
+import { getTheme } from '@/lib/themes';
 import styles from './HeroStickers.module.css';
 
 /**
@@ -16,11 +18,10 @@ export function HeroStickers() {
   useEffect(() => {
     const el = box.current;
     if (!el) return;
-    const root = document.documentElement;
     let raf = 0;
     let x = 0;
     let y = 0;
-    const live = () => root.dataset.theme === 'rose' && root.classList.contains('motion');
+    const live = () => getTheme() === 'rose' && motionAllowed();
     const paint = () => {
       raf = 0;
       el.style.setProperty('--px', x.toFixed(3));

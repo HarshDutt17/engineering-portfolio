@@ -138,9 +138,9 @@
 /* --- Rose Riot: a hot-pink line with berry strands and lime signal nodes ---- */
 
 :global(html[data-theme='rose']) .thread {
-  --thread: #ff4fa3;
+  --thread: var(--hot);
   --thread-light: #ffc4df;
-  --thread-deep: #7d1648;
+  --thread-deep: var(--berry);
 }
 
 :global(html[data-theme='rose'][data-tone='night']) .thread {
@@ -186,16 +186,16 @@
 
 :global(html[data-theme='gotham']) .thread {
   --thread: #8e97a5;
-  --thread-light: #e7bd52;
+  --thread-light: var(--gold);
   --thread-deep: #2a303b;
 }
 
 :global(html[data-theme='gotham']) .marker line {
-  stroke: #e7bd52;
+  stroke: var(--gold);
 }
 
 :global(html[data-theme='gotham']) .node circle:not(.pulse) {
-  fill: #e7bd52;
+  fill: var(--gold);
 }
 
 /* The one place the line uses red: the On Call signal. */
@@ -204,7 +204,7 @@
 }
 
 :global(html[data-theme='gotham']) .end circle {
-  fill: #e7bd52;
+  fill: var(--gold);
 }
 
 
@@ -213,7 +213,7 @@
 :global(html[data-theme='spider']) .thread {
   --thread: #c9cee6;
   --thread-light: #ffffff;
-  --thread-deep: #4da3ff;
+  --thread-deep: var(--spider-blue);
 }
 
 :global(html[data-theme='spider']) .node circle:not(.pulse) {

@@ -1,7 +1,9 @@
 'use client';
 
 import { useEffect, useRef } from 'react';
-import type { Sculpture as SculptureApi, SculptureTheme } from '@/lib/sculpture';
+import { motionAllowed, onMotionChange } from '@/lib/motion';
+import type { Sculpture as SculptureApi } from '@/lib/sculpture';
+import { getTheme, onThemeChange } from '@/lib/themes';
 import styles from './Sculpture.module.css';
 
 /**
@@ -30,7 +32,6 @@ export function Sculpture({ className }: { className?: string }) {
     let disposed = false;
     let raf = 0;
     let rect = el.getBoundingClientRect();
-    const motionOn = () => root.classList.contains('motion');
     const capture = process.env.NODE_ENV !== 'production' && new URLSearchParams(location.search).has('capture');
 
     // Scroll: the object turns and drifts up out of the composition as the hero leaves.
@@ -63,13 +64,13 @@ export function Sculpture({ className }: { className?: string }) {
 
     const sync = () => {
       if (!s) return;
-      if (visible && motionOn() && !document.hidden) s.start();
-      else if (!motionOn()) s.still();
+      if (visible && motionAllowed() && !document.hidden) s.start();
+      else if (!motionAllowed()) s.still();
       else s.stop();
     };
 
     const onPointer = (e: PointerEvent) => {
-      if (!s || e.pointerType !== 'mouse' || !motionOn()) return;
+      if (!s || e.pointerType !== 'mouse' || !motionAllowed()) return;
       const cx = rect.left + rect.width / 2;
       const cy = rect.top + rect.height / 2;
       const dx = e.clientX - cx;
@@ -78,12 +79,7 @@ export function Sculpture({ className }: { className?: string }) {
       s.pointer(dx / (window.innerWidth / 2), dy / (window.innerHeight / 2), near);
     };
 
-    const mode = (): SculptureTheme => {
-      const t = root.dataset.theme;
-      return t === 'dark' || t === 'rose' || t === 'gotham' || t === 'spider' ? t : 'light';
-    };
-    const onTheme = new MutationObserver(() => s?.theme(mode()));
-    onTheme.observe(root, { attributes: true, attributeFilter: ['data-theme'] });
+    const offTheme = onThemeChange((id) => s?.theme(id));
 
     const resize = new ResizeObserver(() => {
       rect = el.getBoundingClientRect();
@@ -97,7 +93,7 @@ export function Sculpture({ className }: { className?: string }) {
       const { createSculpture } = await import('@/lib/sculpture');
       if (disposed) return;
       s = createSculpture(cv, {
-        theme: mode(),
+        theme: getTheme(),
         preserve: capture,
         onFirstFrame: () => (el.dataset.state = 'ready'),
         onLost: fallback,
@@ -130,19 +126,19 @@ export function Sculpture({ className }: { className?: string }) {
     else window.addEventListener('load', schedule, { once: true });
 
     window.addEventListener('pointermove', onPointer, { passive: true });
-    window.addEventListener('motionchange', sync);
+    const offMotion = onMotionChange(sync);
     document.addEventListener('visibilitychange', sync);
 
     return () => {
       disposed = true;
       io.disconnect();
       resize.disconnect();
-      onTheme.disconnect();
+      offTheme();
       window.cancelIdleCallback?.(idle);
       window.removeEventListener('load', schedule);
       window.removeEventListener('scroll', onScroll);
       window.removeEventListener('pointermove', onPointer);
-      window.removeEventListener('motionchange', sync);
+      offMotion();
       document.removeEventListener('visibilitychange', sync);
       cancelAnimationFrame(raf);
       s?.destroy();

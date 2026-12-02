@@ -1,6 +1,8 @@
 'use client';
 
 import { useEffect } from 'react';
+import { motionAllowed, onMotionChange } from '@/lib/motion';
+import { getTheme, onThemeChange } from '@/lib/themes';
 
 /**
  * Gotham Noir only: a few small bats, now and then.
@@ -41,13 +43,12 @@ function makeBat(size: number) {
 
 export function Bats() {
   useEffect(() => {
-    const root = document.documentElement;
     let layer: HTMLDivElement | null = null;
     const timers = new Set<number>();
     let heroOn = false;
     let lastFormation = -Infinity;
 
-    const live = () => root.dataset.theme === 'gotham' && root.classList.contains('motion') && !document.hidden;
+    const live = () => getTheme() === 'gotham' && motionAllowed() && !document.hidden;
     const later = (fn: () => void, ms: number) => {
       const t = window.setTimeout(() => {
         timers.delete(t);
@@ -168,9 +169,8 @@ export function Bats() {
       if (live()) start();
       else clear();
     };
-    const themeWatch = new MutationObserver(onChange);
-    themeWatch.observe(root, { attributes: true, attributeFilter: ['data-theme'] });
-    window.addEventListener('motionchange', onChange);
+    const offTheme = onThemeChange(onChange);
+    const offMotion = onMotionChange(onChange);
     document.addEventListener('visibilitychange', onChange);
 
     start();
@@ -180,8 +180,8 @@ export function Bats() {
       timers.forEach((t) => clearTimeout(t));
       heroIo.disconnect();
       chapters.disconnect();
-      themeWatch.disconnect();
-      window.removeEventListener('motionchange', onChange);
+      offTheme();
+      offMotion();
       document.removeEventListener('visibilitychange', onChange);
       clear();
       layer?.remove();

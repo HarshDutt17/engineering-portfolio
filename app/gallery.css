@@ -8,10 +8,6 @@
    uppercase metadata, large faded numerals, slow entrances, a little paper.
    ========================================================================== */
 
-html:not([data-theme='light']) .gallery-only {
-  display: none !important;
-}
-
 html[data-theme='light'] {
   /* Night chapters close on warm espresso rather than charcoal.
      Contrast: bone on espresso 14.9, night-muted 7.0, rust-night 4.9. */

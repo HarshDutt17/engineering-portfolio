@@ -99,11 +99,6 @@ html[data-theme='rose'].motion [data-reveal='lines'][data-variant='tilt'].is-in 
 
 /* --- Small stickers and annotations (markup carries .riot-only) ----------- */
 
-/* Hidden in every other theme, whatever display the element's own class gives it. */
-html:not([data-theme='rose']) .riot-only {
-  display: none !important;
-}
-
 .sticker {
   display: inline-block;
   padding: 0.32rem 0.6rem 0.26rem;
@@ -237,9 +232,4 @@ html[data-theme='rose'].motion .riot-marquee__track {
   to {
     transform: translate3d(-50%, 0, 0);
   }
-}
-
-/* Extras that only the two art-directed editions show (Rose Riot, Gotham Noir). */
-html:not([data-theme='rose']):not([data-theme='gotham']):not([data-theme='spider']) .themed-extra {
-  display: none !important;
 }

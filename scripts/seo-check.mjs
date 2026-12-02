@@ -23,6 +23,8 @@ const warn = (msg) => {
   warnings++;
   console.log(`  warn  ${msg}`);
 };
+/** Report a check: `pass` logs okMsg, otherwise failMsg counts as a failure. */
+const check = (pass, okMsg, failMsg) => (pass ? ok(okMsg) : fail(failMsg));
 const local = (u) => u.replace(PROD, base);
 
 async function get(url) {
@@ -40,10 +42,10 @@ console.log(`\nSEO check: ${base}${expectNoindex ? ' (expecting noindex)' : ''}\
 console.log('robots.txt');
 {
   const { res, body } = await get(`${base}/robots.txt`);
-  res.status === 200 ? ok('200') : fail(`status ${res.status}`);
-  /^Disallow:\s*\/\s*$/m.test(body) ? fail('blocks the whole site (Disallow: /)') : ok('does not block the site');
+  check(res.status === 200, '200', `status ${res.status}`);
+  check(!/^Disallow:\s*\/\s*$/m.test(body), 'does not block the site', 'blocks the whole site (Disallow: /)');
   const sm = attr(body, /^Sitemap:\s*(\S+)/m);
-  sm === `${PROD}/sitemap.xml` ? ok(`sitemap → ${sm}`) : fail(`sitemap line is ${sm}`);
+  check(sm === `${PROD}/sitemap.xml`, `sitemap → ${sm}`, `sitemap line is ${sm}`);
 }
 
 // sitemap.xml
@@ -51,9 +53,9 @@ console.log('\nsitemap.xml');
 const urls = [];
 {
   const { res, body } = await get(`${base}/sitemap.xml`);
-  res.status === 200 ? ok('200') : fail(`status ${res.status}`);
-  /xml/.test(res.headers.get('content-type') ?? '') ? ok('served as XML') : fail(`content-type ${res.headers.get('content-type')}`);
-  body.includes('xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"') ? ok('sitemaps.org namespace') : fail('missing urlset namespace');
+  check(res.status === 200, '200', `status ${res.status}`);
+  check(/xml/.test(res.headers.get('content-type') ?? ''), 'served as XML', `content-type ${res.headers.get('content-type')}`);
+  check(body.includes('xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"'), 'sitemaps.org namespace', 'missing urlset namespace');
   for (const m of body.matchAll(/<url>([\s\S]*?)<\/url>/g)) {
     const loc = attr(m[1], /<loc>(.*?)<\/loc>/);
     const lastmod = attr(m[1], /<lastmod>(.*?)<\/lastmod>/);
@@ -61,8 +63,8 @@ const urls = [];
     if (!loc?.startsWith('https://')) fail(`non-absolute or non-HTTPS loc: ${loc}`);
     if (lastmod && Number.isNaN(Date.parse(lastmod))) fail(`invalid lastmod ${lastmod}`);
   }
-  new Set(urls).size === urls.length ? ok(`${urls.length} unique URLs`) : fail('duplicate URLs');
-  urls.every((u) => u.startsWith(PROD)) ? ok('all on the production host') : fail('URL outside production host');
+  check(new Set(urls).size === urls.length, `${urls.length} unique URLs`, 'duplicate URLs');
+  check(urls.every((u) => u.startsWith(PROD)), 'all on the production host', 'URL outside production host');
 }
 
 // Pages
@@ -76,20 +78,24 @@ for (const url of urls) {
   ok('200');
   const html = body;
   const canonical = attr(html, /<link rel="canonical" href="([^"]+)"/);
-  canonical === url ? ok('self-referencing canonical') : fail(`canonical is ${canonical}`);
+  check(canonical === url, 'self-referencing canonical', `canonical is ${canonical}`);
 
   const robots = attr(html, /<meta name="robots" content="([^"]+)"/) ?? '';
-  if (expectNoindex) robots.includes('noindex') ? ok('noindex (as expected)') : fail(`robots meta "${robots}"`);
-  else robots.includes('noindex') ? fail(`unexpected noindex: "${robots}"`) : ok(`indexable (${robots || 'no robots meta'})`);
+  if (expectNoindex) check(robots.includes('noindex'), 'noindex (as expected)', `robots meta "${robots}"`);
+  else check(!robots.includes('noindex'), `indexable (${robots || 'no robots meta'})`, `unexpected noindex: "${robots}"`);
 
   const title = decode(attr(html, /<title>([^<]*)<\/title>/));
-  !title ? fail('no <title>') : title.length > 65 ? warn(`title ${title.length} chars: ${title}`) : ok(`title (${title.length}): ${title}`);
+  if (!title) fail('no <title>');
+  else if (title.length > 65) warn(`title ${title.length} chars: ${title}`);
+  else ok(`title (${title.length}): ${title}`);
   const desc = decode(attr(html, /<meta name="description" content="([^"]*)"/));
-  !desc ? fail('no meta description') : desc.length > 160 ? warn(`description ${desc.length} chars`) : ok(`description (${desc.length})`);
+  if (!desc) fail('no meta description');
+  else if (desc.length > 160) warn(`description ${desc.length} chars`);
+  else ok(`description (${desc.length})`);
 
   const h1s = html.match(/<h1[\s>]/g)?.length ?? 0;
-  h1s === 1 ? ok('exactly one <h1>') : fail(`${h1s} <h1> elements`);
-  /<html[^>]*lang="en"/.test(html) ? ok('lang="en"') : fail('missing lang');
+  check(h1s === 1, 'exactly one <h1>', `${h1s} <h1> elements`);
+  check(/<html[^>]*lang="en"/.test(html), 'lang="en"', 'missing lang');
 
   const og = decode(attr(html, /<meta property="og:image" content="([^"]+)"/));
   const tw = decode(attr(html, /<meta name="twitter:image" content="([^"]+)"/));
@@ -99,14 +105,16 @@ for (const url of urls) {
       continue;
     }
     const r = await fetch(local(img));
-    r.status === 200 && r.headers.get('content-type')?.startsWith('image/')
-      ? ok(`${name} 200 ${r.headers.get('content-type')}`)
-      : fail(`${name} ${r.status} ${img}`);
+    check(
+      r.status === 200 && !!r.headers.get('content-type')?.startsWith('image/'),
+      `${name} 200 ${r.headers.get('content-type')}`,
+      `${name} ${r.status} ${img}`,
+    );
   }
   for (const p of ['og:title', 'og:description', 'og:url', 'og:type']) {
-    html.includes(`property="${p}"`) ? null : fail(`missing ${p}`);
+    if (!html.includes(`property="${p}"`)) fail(`missing ${p}`);
   }
-  attr(html, /<meta name="twitter:card" content="([^"]+)"/) === 'summary_large_image' ? ok('twitter:card summary_large_image') : fail('twitter:card');
+  check(attr(html, /<meta name="twitter:card" content="([^"]+)"/) === 'summary_large_image', 'twitter:card summary_large_image', 'twitter:card');
 
   const blocks = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)];
   if (!blocks.length) fail('no JSON-LD');
@@ -114,7 +122,7 @@ for (const url of urls) {
     try {
       const data = JSON.parse(b[1]);
       const types = (data['@graph'] ?? [data]).map((n) => n['@type']).join(', ');
-      data['@context'] === 'https://schema.org' ? ok(`JSON-LD parses: ${types}`) : fail('JSON-LD missing @context');
+      check(data['@context'] === 'https://schema.org', `JSON-LD parses: ${types}`, 'JSON-LD missing @context');
     } catch (e) {
       fail(`JSON-LD does not parse: ${e.message}`);
     }
@@ -122,16 +130,17 @@ for (const url of urls) {
 
   const imgs = [...html.matchAll(/<img [^>]*>/g)].map((m) => m[0]);
   const noAlt = imgs.filter((i) => !/ alt="/.test(i));
-  noAlt.length ? fail(`${noAlt.length} <img> without alt`) : ok(`${imgs.length} <img>, all with alt`);
+  check(noAlt.length === 0, `${imgs.length} <img>, all with alt`, `${noAlt.length} <img> without alt`);
   const noSize = imgs.filter((i) => !/ width="/.test(i) || !/ height="/.test(i));
-  noSize.length ? warn(`${noSize.length} <img> without width/height`) : ok('all <img> have width and height');
+  if (noSize.length) warn(`${noSize.length} <img> without width/height`);
+  else ok('all <img> have width and height');
 }
 
 // Unknown URL must be a real 404
 console.log('\nerrors');
 {
   const { res } = await get(`${base}/work/this-does-not-exist`);
-  res.status === 404 ? ok('unknown case study → 404') : fail(`unknown URL returned ${res.status}`);
+  check(res.status === 404, 'unknown case study → 404', `unknown URL returned ${res.status}`);
 }
 
 console.log(`\n${failures ? `${failures} failure(s)` : 'All checks passed'}${warnings ? `, ${warnings} warning(s)` : ''}.\n`);

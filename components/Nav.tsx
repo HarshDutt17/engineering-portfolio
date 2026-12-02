@@ -1,7 +1,10 @@
 'use client';
 
+import { usePathname } from 'next/navigation';
 import { useEffect, useRef, useState } from 'react';
 import { navLinks, site } from '@/content/site';
+import { useMotionAllowed } from '@/lib/hooks';
+import { setMotion } from '@/lib/motion';
 import { ThemeSwitcher } from './ThemeSwitcher';
 import styles from './Nav.module.css';
 
@@ -9,20 +12,18 @@ export function Nav() {
   const [hidden, setHidden] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
-  const [motion, setMotion] = useState(true);
-  const [active, setActive] = useState<string | null>(null);
+  const motion = useMotionAllowed();
+  const pathname = usePathname();
+  const [reading, setReading] = useState<string | null>(null);
   const [mark, setMark] = useState<{ x: number; w: number } | null>(null);
   const menuButton = useRef<HTMLButtonElement>(null);
   const list = useRef<HTMLUListElement>(null);
 
   // Which chapter is being read: the section crossing a line just above the middle
   // of the viewport. On a case-study page, Work stays marked.
+  const active = pathname.startsWith('/work/') ? 'work' : reading;
   useEffect(() => {
-    if (location.pathname.startsWith('/work/')) {
-      setActive('work');
-      return;
-    }
-    if (location.pathname !== '/') return;
+    if (pathname !== '/') return;
     const ids = navLinks.map((l) => l.id);
     const seen = new Set<string>();
     const io = new IntersectionObserver(
@@ -31,7 +32,7 @@ export function Nav() {
           if (e.isIntersecting) seen.add(e.target.id);
           else seen.delete(e.target.id);
         }
-        setActive(ids.find((id) => seen.has(id)) ?? null);
+        setReading(ids.find((id) => seen.has(id)) ?? null);
       },
       { rootMargin: '-42% 0px -57% 0px' },
     );
@@ -40,7 +41,7 @@ export function Nav() {
       if (el) io.observe(el);
     });
     return () => io.disconnect();
-  }, []);
+  }, [pathname]);
 
   // Slide one hairline under the active link instead of toggling separate underlines.
   useEffect(() => {
@@ -54,7 +55,6 @@ export function Nav() {
   }, [active]);
 
   useEffect(() => {
-    setMotion(document.documentElement.dataset.motion !== 'off');
     let last = window.scrollY;
     let ticking = false;
     const onScroll = () => {
@@ -88,21 +88,7 @@ export function Nav() {
     return () => document.removeEventListener('keydown', onKey);
   }, [open]);
 
-  const toggleMotion = () => {
-    const root = document.documentElement;
-    const next = !motion;
-    setMotion(next);
-    if (next) {
-      root.classList.add('motion');
-      delete root.dataset.motion;
-      localStorage.removeItem('motion');
-    } else {
-      root.classList.remove('motion');
-      root.dataset.motion = 'off';
-      localStorage.setItem('motion', 'off');
-    }
-    window.dispatchEvent(new CustomEvent('motionchange', { detail: next }));
-  };
+  const toggleMotion = () => setMotion(!motion);
 
   return (
     <header

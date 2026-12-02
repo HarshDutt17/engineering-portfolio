@@ -1,6 +1,7 @@
 'use client';
 
-import { lazy, Suspense, useEffect, useState } from 'react';
+import { lazy, Suspense } from 'react';
+import { useMotionAllowed, useTheme } from '@/lib/hooks';
 
 // The scene (characters, swing engine, GSAP) is a separate chunk, fetched only
 // when Spider-Verse is the active theme.
@@ -12,27 +13,13 @@ const SpiderScene = lazy(() => import('./SpiderScene'));
  * Remounts on a change of motion preference so the swings start or stop cleanly.
  */
 export function SpiderLayer() {
-  const [on, setOn] = useState(false);
-  const [gen, setGen] = useState(0);
-
-  useEffect(() => {
-    const root = document.documentElement;
-    const check = () => setOn(root.dataset.theme === 'spider');
-    check();
-    const mo = new MutationObserver(check);
-    mo.observe(root, { attributes: true, attributeFilter: ['data-theme'] });
-    const onMotion = () => setGen((g) => g + 1);
-    window.addEventListener('motionchange', onMotion);
-    return () => {
-      mo.disconnect();
-      window.removeEventListener('motionchange', onMotion);
-    };
-  }, []);
+  const on = useTheme() === 'spider';
+  const motion = useMotionAllowed();
 
   if (!on) return null;
   return (
     <Suspense fallback={null}>
-      <SpiderScene key={gen} />
+      <SpiderScene key={motion ? 'motion' : 'still'} />
     </Suspense>
   );
 }

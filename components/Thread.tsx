@@ -305,6 +305,10 @@ export function Thread() {
   const raf = useRef(0);
   const climbY = useRef<number | null>(null);
 
+  // update() schedules its own next frame while the line is drawing in or the
+  // climber is moving; it does so through a ref, so it always runs the latest version.
+  const updateRef = useRef<() => void>(() => {});
+  const next = useCallback(() => updateRef.current(), []);
   const update = useCallback(() => {
     raf.current = 0;
     const root = svg.current;
@@ -316,7 +320,7 @@ export function Thread() {
       const seen = document.documentElement.classList.contains('seen');
       const k = clamp((performance.now() - t0.current - (seen ? 250 : 1100)) / 2400, 0, 1);
       const e = k < 0.5 ? 4 * k ** 3 : 1 - (-2 * k + 2) ** 3 / 2;
-      if (k < 1) raf.current = requestAnimationFrame(update);
+      if (k < 1) raf.current = requestAnimationFrame(next);
       tip = g.top + (tip - g.top) * e;
     }
     for (const t of tables.current) {
@@ -356,9 +360,15 @@ export function Thread() {
       const toy = climber.querySelector<SVGGElement>('[data-who]');
       if (toy) toy.dataset.pose = !moving ? 'hang' : down ? 'slide' : 'climb';
       climber.toggleAttribute('data-sliding', moving && down);
-      if (moving && !raf.current) raf.current = requestAnimationFrame(update);
+      if (moving && !raf.current) raf.current = requestAnimationFrame(next);
     }
-  }, [g]);
+  }, [g, next]);
+
+  // A layout effect, declared before the one that first calls update(), so the ref
+  // is current before any frame it schedules can run.
+  useLayoutEffect(() => {
+    updateRef.current = update;
+  }, [update]);
 
   const schedule = useCallback(() => {
     if (!raf.current) raf.current = requestAnimationFrame(update);

@@ -614,7 +614,7 @@
   border: 2px solid #000;
   border-radius: 1rem;
   background: #fff;
-  color: #0a0c1f;
+  color: var(--navy);
   box-shadow: 3px 3px 0 #000;
 }
 
@@ -642,7 +642,7 @@
   padding: 0.2rem 0.55rem;
   border: 2px solid #000;
   background: var(--spider-yellow);
-  color: #0a0c1f;
+  color: var(--navy);
   font-family: var(--font-mono);
   font-size: 0.66rem;
   letter-spacing: 0.06em;
