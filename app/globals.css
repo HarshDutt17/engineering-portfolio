@@ -447,8 +447,8 @@ html.motion [data-reveal].is-in {
 /* Masked lines: each .ln > span rises from behind its own baseline. */
 .ln {
   display: block;
-  overflow: clip;
-  overflow-clip-margin: 0.12em;
+  /* A clip-path, not overflow-clip-margin: Safari ignores that, and cut the tops of the letters. */
+  clip-path: inset(-0.2em -0.2em -0.12em);
   padding-bottom: 0.06em;
   margin-bottom: -0.06em;
 }

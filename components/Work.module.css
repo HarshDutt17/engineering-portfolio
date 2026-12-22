@@ -54,9 +54,7 @@
 .rowTitle {
   display: block;
   /* Vertical mask for the reveal; sideways the italic hover shift stays free. */
-  overflow-x: visible;
-  overflow-y: clip;
-  overflow-clip-margin: 0.1em;
+  clip-path: inset(-0.1em -100vw);
   padding-bottom: 0.08em;
   margin-bottom: -0.08em;
   font-family: var(--font-display);
@@ -1073,7 +1071,7 @@
   max-width: 12ch;
   margin: 0;
   padding: 0;
-  overflow: visible;
+  clip-path: none;
   font-size: var(--step-3);
   font-weight: 800;
   line-height: 0.95;
