@@ -1,7 +1,5 @@
 import type { MetadataRoute } from 'next';
-import { offTheClock } from '@/content/profile';
-import { site } from '@/content/site';
-import { work } from '@/content/work';
+import { offTheClock, site, work } from '@/content/portfolio';
 import { absoluteUrl, workPath } from '@/lib/seo';
 
 // Every public, canonical, indexable URL. Case studies are added automatically

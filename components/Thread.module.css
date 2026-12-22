@@ -238,3 +238,8 @@
 :global(html[data-theme='light']) .climber {
   display: none;
 }
+
+/* Dark: the structure behind the page is the through-line. */
+:global(html[data-theme='dark']) .thread {
+  display: none;
+}

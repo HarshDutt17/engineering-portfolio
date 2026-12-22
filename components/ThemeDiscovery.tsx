@@ -5,7 +5,8 @@ import { CornerWeb } from './spider/Figures';
 import { SKY_NEAR } from './gotham/skyline';
 import { useRootClass } from '@/lib/hooks';
 import { motionAllowed } from '@/lib/motion';
-import { getTheme, setTheme, THEMES, type ThemeId } from '@/lib/themes';
+import { changeTheme } from '@/lib/curtain';
+import { getTheme, THEMES, type ThemeId } from '@/lib/themes';
 import styles from './ThemeDiscovery.module.css';
 
 /**
@@ -40,7 +41,6 @@ export function ThemeDiscovery() {
 
   const finish = useCallback((id: ThemeId | null) => {
     const root = document.documentElement;
-    if (id) setTheme(id);
     const done = () => {
       // Give the page back at once (the effect's cleanup also does this, a frame later).
       [document.querySelector('header'), document.getElementById('main')].forEach((el) => el?.removeAttribute('inert'));
@@ -48,10 +48,9 @@ export function ThemeDiscovery() {
       setLeaving(null);
       document.getElementById('main')?.focus({ preventScroll: true });
     };
-    if (motionAllowed()) {
-      setLeaving(id ?? getTheme());
-      window.setTimeout(done, 750);
-    } else done();
+    if (motionAllowed()) setLeaving(id ?? getTheme());
+    // The curtain closes over this screen, and opens on the finished page.
+    changeTheme(id ?? getTheme(), done);
   }, []);
 
   // While open: the page behind is inert, focus starts on the current theme,

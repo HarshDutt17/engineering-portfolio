@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from 'next';
 import { Caveat, Instrument_Sans, JetBrains_Mono, Newsreader } from 'next/font/google';
-import { site } from '@/content/site';
+import { site } from '@/content/portfolio';
+import { Curtain } from '@/components/Curtain';
 import { Cursor } from '@/components/Cursor';
 import { Bats } from '@/components/gotham/Bats';
 import { SpiderLayer } from '@/components/spider/SpiderLayer';
@@ -15,6 +16,7 @@ import './rose.css';
 import './gotham.css';
 import './spider.css';
 import './gallery.css';
+import './monolith.css';
 
 const newsreader = Newsreader({
   subsets: ['latin'],
@@ -100,7 +102,7 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   themeColor: [
     { media: '(prefers-color-scheme: light)', color: '#f1eee7' },
-    { media: '(prefers-color-scheme: dark)', color: '#272622' },
+    { media: '(prefers-color-scheme: dark)', color: '#101112' },
   ],
   width: 'device-width',
   initialScale: 1,
@@ -122,6 +124,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <a className="skip" href="#main">
           Skip to content
         </a>
+        <Curtain />
         <Nav />
         {children}
         <MotionController />

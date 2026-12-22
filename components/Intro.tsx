@@ -1,4 +1,4 @@
-import { links, site } from '@/content/site';
+import { intro, links, site } from '@/content/portfolio';
 import styles from './Intro.module.css';
 
 /** The practical part of the landing: who, what, and the two things a recruiter wants. */
@@ -8,17 +8,16 @@ export function Intro() {
   return (
     <section className={`wrap ${styles.band}`} aria-label="Introduction">
       <p className={styles.lede} data-reveal>
-        Software engineer at {site.company}. I work across backend engineering, distributed systems and platform
-        architecture, turning complex problems into dependable software.
+        {intro.lede}
       </p>
 
       <div className={styles.side} data-reveal style={{ ['--i' as string]: 1 }}>
         <div className={styles.actions}>
           <a href="#work" className={styles.primary} data-magnetic data-web-target>
-            Explore selected work <span aria-hidden="true">→</span>
+            {intro.primaryAction} <span aria-hidden="true">→</span>
           </a>
           <a href={site.resume} download="Harsh-Dutt-Resume.pdf" className={styles.secondary} data-magnetic>
-            Download résumé <span aria-hidden="true">↓</span>
+            {intro.resumeAction} <span aria-hidden="true">↓</span>
             <span className="sr-only"> (PDF)</span>
           </a>
         </div>

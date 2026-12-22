@@ -10,3 +10,6 @@ assets/
 
 # Working notes (mention internal names; keep out of the public repo)
 brief/
+
+# Screenshots from scripts/visual
+.visual/

@@ -1,7 +1,7 @@
 'use client';
 
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
-import { chapters } from '@/content/site';
+import { chapters } from '@/content/portfolio';
 import { clamp, motionAllowed, onMotionChange } from '@/lib/motion';
 import { CeramicDefs, Toy } from './crew/Toy';
 import crew from './crew/Crew.module.css';

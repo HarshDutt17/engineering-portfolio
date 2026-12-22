@@ -1,8 +1,8 @@
 import { readFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { ImageResponse } from 'next/og';
-import { site } from '@/content/site';
-import type { CaseStudy } from '@/content/work';
+import { site } from '@/content/portfolio';
+import type { CaseStudy } from '@/content/portfolio';
 
 // Shared renderer for Open Graph / Twitter images. Everything is generated at
 // build time in the site's palette and typefaces (static TTF cuts in /og/fonts).

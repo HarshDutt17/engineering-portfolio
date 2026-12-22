@@ -2,8 +2,7 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { CaseStudy } from '@/components/CaseStudy';
 import { Contact } from '@/components/Contact';
-import { site } from '@/content/site';
-import { work } from '@/content/work';
+import { site, work } from '@/content/portfolio';
 import { caseStudyJsonLd, jsonLdScript, workPath } from '@/lib/seo';
 import styles from './page.module.css';
 

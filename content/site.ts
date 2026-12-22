@@ -3,9 +3,13 @@
 
 export const site = {
   name: 'Harsh Dutt',
+  givenName: 'Harsh',
+  familyName: 'Dutt',
   role: 'Software Engineer II',
   company: 'Arcesium',
+  companyUrl: 'https://www.arcesium.com',
   location: 'Gurugram, India',
+  address: { city: 'Gurugram', region: 'Haryana', country: 'IN' },
   timeZone: 'Asia/Kolkata',
   // Production URL (override with NEXT_PUBLIC_SITE_URL for previews).
   url: (process.env.NEXT_PUBLIC_SITE_URL ?? 'https://hx4sh.vercel.app').replace(/\/+$/, ''),

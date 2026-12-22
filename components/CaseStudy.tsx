@@ -1,6 +1,7 @@
-import type { CaseStudy as CaseStudyData } from '@/content/work';
+import type { CaseStudy as CaseStudyData } from '@/content/portfolio';
 import { workPath } from '@/lib/seo';
 import { Diagram } from './Diagram';
+import { Relief } from './Relief';
 import { Rich } from './Rich';
 import styles from './CaseStudy.module.css';
 
@@ -31,7 +32,7 @@ export function CaseStudy({ cs, variant = 'summary' }: Props) {
       <Part id={`${cs.id}-outcome`} className="label" data-reveal>
         Outcome
       </Part>
-      <dl>
+      <dl data-mount="niches">
         {cs.outcomes.map((o, i) => (
           <div key={o.label} data-reveal style={{ ['--i' as string]: i }}>
             <dt className={`display num ${styles.value}`}>{o.value}</dt>
@@ -61,6 +62,8 @@ export function CaseStudy({ cs, variant = 'summary' }: Props) {
       aria-labelledby={titleId}
     >
       <span className={styles.rule} data-reveal="rule" aria-hidden="true" />
+
+      {!full && <Relief cs={cs} />}
 
       <header className={styles.opener}>
         <p className={`display num ${styles.no}`} aria-hidden="true" data-reveal>

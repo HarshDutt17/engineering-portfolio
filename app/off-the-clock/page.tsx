@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import { Contact } from '@/components/Contact';
 import { OffTheClock } from '@/components/OffTheClock';
-import { site } from '@/content/site';
+import { site } from '@/content/portfolio';
 import { jsonLdScript, simplePageJsonLd } from '@/lib/seo';
 import styles from '../work/[slug]/page.module.css';
 

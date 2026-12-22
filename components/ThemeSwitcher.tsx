@@ -2,7 +2,8 @@
 
 import { useCallback, useEffect, useId, useRef, useState } from 'react';
 import { useTheme } from '@/lib/hooks';
-import { setTheme, THEMES, THEME_KEY, type ThemeId } from '@/lib/themes';
+import { changeTheme } from '@/lib/curtain';
+import { THEMES, THEME_KEY, type ThemeId } from '@/lib/themes';
 import styles from './ThemeSwitcher.module.css';
 
 /**
@@ -82,8 +83,8 @@ export function ThemeSwitcher() {
   };
 
   const pick = (next: ThemeId) => {
-    setTheme(next);
     close(true);
+    changeTheme(next);
   };
 
   const onButtonKey = (e: React.KeyboardEvent) => {

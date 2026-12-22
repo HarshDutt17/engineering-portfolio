@@ -1,20 +1,12 @@
+import { themesOfWork } from '@/content/portfolio';
+
 /**
  * Rose Riot only: one slow ink band between the introduction and the chapters.
  * Decorative (aria-hidden). Still when motion is paused or reduced.
  */
-const PHRASES = [
-  'Built for complexity',
-  'Designed for reliability',
-  'Engineered to scale',
-  'Systems thinking',
-  'Backend engineering',
-  'Distributed architecture',
-  'Production reliability',
-];
-
 const RUN = (
   <>
-    {PHRASES.map((p, i) => (
+    {themesOfWork.map((p, i) => (
       <span key={p} className="riot-marquee__item">
         {i % 2 ? <em>{p}</em> : <span>{p}</span>}
         <span className="riot-marquee__star">✳</span>

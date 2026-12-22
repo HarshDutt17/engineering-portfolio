@@ -1,6 +1,7 @@
 import Image from 'next/image';
 import { plates } from '@/content/photos';
-import { offTheClock } from '@/content/profile';
+import { offTheClock, sections } from '@/content/portfolio';
+import { Em } from './Em';
 import { Lines } from './Lines';
 import { Rich } from './Rich';
 import styles from './OffTheClock.module.css';
@@ -18,12 +19,9 @@ export function OffTheClock() {
           as="h1"
           id="otc-title"
           className={`display ${styles.title}`}
-          lines={[
-            <>
-              Away from <em>the</em>
-            </>,
-            'terminal.',
-          ]}
+          lines={sections.offTheClock.title.map((l) => (
+            <Em key={l} text={l} />
+          ))}
         />
         <p className={styles.intro} data-reveal>
           <Rich text={offTheClock.intro} />

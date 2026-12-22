@@ -736,15 +736,11 @@
 
 /* --- Gallery: the monograph cover ------------------------------------------
    An edition line set vertically in the margin, the portrait mounted in a
-   passe-partout, a drawing note on the sculpture, a hairline orbit behind it. */
-
-.edition,
-.sculptNote {
-  position: relative;
-  pointer-events: none;
-}
+   passe-partout, a hairline orbit behind the sculpture. */
 
 .edition {
+  position: relative;
+  pointer-events: none;
   grid-column: 1 / 2;
   grid-row: 2;
   align-self: end;
@@ -770,32 +766,6 @@
   vertical-align: middle;
 }
 
-.sculptNote {
-  grid-column: 6 / 9;
-  grid-row: 2;
-  align-self: end;
-  justify-self: end;
-  display: grid;
-  gap: 0.2rem;
-  max-width: 12rem;
-  margin: 0 1.5rem 0.4rem 0;
-  padding-top: 0.6rem;
-  border-top: 1px solid var(--rule);
-  font-family: var(--font-display);
-  font-size: 0.92rem;
-  font-style: italic;
-  line-height: 1.35;
-  color: var(--fg-muted);
-}
-
-.sculptNo {
-  font-family: var(--font-mono);
-  font-size: 0.66rem;
-  font-style: normal;
-  letter-spacing: 0.08em;
-  color: var(--fg);
-}
-
 .caption .plateNote {
   padding: 0;
   background: none;
@@ -806,7 +776,31 @@
   color: var(--fg-muted);
 }
 
+:global(html[data-theme='light']) .sculpture {
+  isolation: isolate;
+}
+
+@media (max-width: 760px) {
+  :global(html[data-theme='light']) .sculpture {
+    grid-column: 1 / -1;
+    justify-self: center;
+    max-width: 21rem;
+    margin: -0.5rem 0 0;
+  }
+}
+
+/* Gallery's piece is the centrepiece: let it stand a little wider than its column
+   (its edges are feathered into the page, so the overlap is empty paper). */
+@media (min-width: 1101px) {
+  :global(html[data-theme='light']) .sculpture {
+    justify-self: center;
+    width: min(122%, 34rem, 33vw);
+    margin-top: 0;
+  }
+}
+
 :global(html[data-theme='light']) .sculpture::before {
+  z-index: -1;
   content: '';
   position: absolute;
   inset: 4%;
@@ -816,6 +810,7 @@
 }
 
 :global(html[data-theme='light']) .sculpture::after {
+  z-index: -1;
   content: '';
   position: absolute;
   left: 50%;
@@ -879,8 +874,7 @@
 }
 
 @media (max-width: 1100px) {
-  .edition,
-  .sculptNote {
+  .edition {
     display: none !important;
   }
 }
@@ -889,4 +883,29 @@
    keep it from widening the page. */
 :global(html[data-theme='rose']) .hero {
   overflow-x: clip;
+}
+
+/* --- Dark: the Infrastructure Core ------------------------------------------
+   The structure is tall and is the centrepiece: a portrait-format box, wider
+   than its column where there is room (its edges are feathered into the page). */
+
+:global(html[data-theme='dark']) .sculpture {
+  aspect-ratio: 5 / 6;
+}
+
+@media (min-width: 1101px) {
+  :global(html[data-theme='dark']) .sculpture {
+    justify-self: center;
+    width: min(132%, 36rem, 36vw);
+    margin-top: 0;
+  }
+}
+
+@media (max-width: 760px) {
+  :global(html[data-theme='dark']) .sculpture {
+    grid-column: 1 / -1;
+    justify-self: center;
+    max-width: 21rem;
+    margin: -0.5rem 0 0;
+  }
 }

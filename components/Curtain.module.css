@@ -1,0 +1,177 @@
+/* Shown only while html[data-curtain] is set. Colours are the incoming theme's, so
+   they are repeated here: the page underneath may still be wearing the old ones. */
+.curtain {
+  --c-bg: #f1eee7;
+  --c-fg: #272622;
+  --c-accent: #a4553a;
+  position: fixed;
+  inset: 0;
+  z-index: 190;
+  display: none;
+  place-content: center;
+  justify-items: center;
+  gap: 1.6rem;
+  background: var(--c-bg);
+  color: var(--c-fg);
+}
+
+:global(html[data-curtain]) .curtain {
+  display: grid;
+  /* If script never lifts it, it leaves on its own. */
+  animation: bail 400ms ease 9s forwards;
+}
+
+:global(html[data-curtain='dark']) .curtain {
+  --c-bg: #101112;
+  --c-fg: #e5e2db;
+  --c-accent: #a17c5b;
+}
+
+:global(html[data-curtain='rose']) .curtain {
+  --c-bg: #f7e8ef;
+  --c-fg: #21151d;
+  --c-accent: #ff4fa3;
+}
+
+:global(html[data-curtain='gotham']) .curtain {
+  --c-bg: #090b10;
+  --c-fg: #d5d9df;
+  --c-accent: #e7bd52;
+}
+
+:global(html[data-curtain='spider']) .curtain {
+  --c-bg: #0b0d24;
+  --c-fg: #f4f5ff;
+  --c-accent: #ff4d5e;
+}
+
+.mark {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 7.5rem;
+  aspect-ratio: 1;
+}
+
+.ring {
+  position: absolute;
+  inset: 0;
+  overflow: visible;
+}
+
+.ring circle {
+  fill: none;
+  stroke: var(--c-accent);
+  stroke-width: 1.5;
+  stroke-dasharray: 90 10;
+  transform-origin: 60px 60px;
+}
+
+.ring circle + circle {
+  stroke: var(--c-fg);
+  stroke-width: 0.75;
+  stroke-dasharray: 135 15;
+  opacity: 0.4;
+}
+
+:global(html.motion) .ring circle {
+  animation: turn 5s linear infinite;
+}
+
+:global(html.motion) .ring circle + circle {
+  animation: turn 8s linear infinite reverse;
+}
+
+.letter {
+  font-family: var(--font-display);
+  font-size: 2.6rem;
+  font-style: italic;
+  line-height: 1;
+}
+
+.names {
+  margin: 0;
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+.names span {
+  display: none;
+}
+
+:global(html[data-curtain='light']) .names [data-name='light'],
+:global(html[data-curtain='dark']) .names [data-name='dark'],
+:global(html[data-curtain='rose']) .names [data-name='rose'],
+:global(html[data-curtain='gotham']) .names [data-name='gotham'],
+:global(html[data-curtain='spider']) .names [data-name='spider'] {
+  display: inline;
+}
+
+/* --- Coming and going -------------------------------------------------------- */
+
+:global(html[data-curtain-state='cover']) .curtain {
+  animation: fade-in 160ms linear both;
+}
+
+:global(html[data-curtain-state='lift']) .curtain {
+  pointer-events: none;
+  animation: fade-out 200ms linear both;
+}
+
+:global(html.motion[data-curtain-state='cover']) .curtain {
+  animation: cover 480ms cubic-bezier(0.65, 0, 0.35, 1) both;
+}
+
+:global(html.motion[data-curtain-state='lift']) .curtain {
+  animation: lift 760ms cubic-bezier(0.65, 0, 0.35, 1) both;
+}
+
+:global(html.motion[data-curtain-state='lift']) :is(.mark, .names) {
+  opacity: 0;
+  transition: opacity 220ms ease;
+}
+
+@keyframes cover {
+  from {
+    clip-path: inset(100% 0 0 0);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+
+@keyframes lift {
+  from {
+    clip-path: inset(0);
+  }
+  to {
+    clip-path: inset(0 0 100% 0);
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes fade-out {
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes bail {
+  to {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+
+@keyframes turn {
+  to {
+    transform: rotate(360deg);
+  }
+}

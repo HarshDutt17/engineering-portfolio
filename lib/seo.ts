@@ -1,6 +1,5 @@
-import { education, experience } from '@/content/profile';
-import { links, site } from '@/content/site';
-import type { CaseStudy } from '@/content/work';
+import { education, experience, expertise, links, site } from '@/content/portfolio';
+import type { CaseStudy } from '@/content/portfolio';
 import portrait from '@/public/images/harsh-dutt-portrait.jpg';
 
 /**
@@ -32,37 +31,21 @@ const sameAs = links.filter((l) => l.href.startsWith('https://')).map((l) => l.h
 
 const currentRole = experience[0].roles[0];
 
-/** Skills listed on the résumé. Nothing here goes beyond it. */
-const knowsAbout = [
-  'Backend engineering',
-  'Distributed systems',
-  'Event-driven architecture',
-  'Microservices',
-  'Java',
-  'Spring Boot',
-  'Python',
-  'PostgreSQL',
-  'Kafka',
-  'Redis',
-  'Elasticsearch',
-  'AWS',
-];
-
 function personNode() {
   return {
     '@type': 'Person',
     '@id': ids.person,
     name: site.name,
-    givenName: 'Harsh',
-    familyName: 'Dutt',
+    givenName: site.givenName,
+    familyName: site.familyName,
     url: absoluteUrl('/'),
     image: absoluteUrl(portrait.src),
     jobTitle: currentRole.title,
     description: site.description,
-    worksFor: { '@type': 'Organization', name: 'Arcesium', url: 'https://www.arcesium.com' },
+    worksFor: { '@type': 'Organization', name: site.company, url: site.companyUrl },
     alumniOf: { '@type': 'CollegeOrUniversity', name: education.school },
-    address: { '@type': 'PostalAddress', addressLocality: 'Gurugram', addressRegion: 'Haryana', addressCountry: 'IN' },
-    knowsAbout,
+    address: { '@type': 'PostalAddress', addressLocality: site.address.city, addressRegion: site.address.region, addressCountry: site.address.country },
+    knowsAbout: expertise,
     sameAs,
   };
 }

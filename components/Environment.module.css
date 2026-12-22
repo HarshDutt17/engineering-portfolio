@@ -1,0 +1,75 @@
+/* Dark only. The canvas is laid into the page, behind the text and as tall as the
+   window plus a margin; scrolling carries both together. --light quiets the
+   structure under dense text. */
+.environment {
+  display: none;
+}
+
+:global(html[data-theme='dark'] main) {
+  position: relative;
+}
+
+:global(html[data-theme='dark']) .environment {
+  display: block;
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: clip;
+  pointer-events: none;
+}
+
+.canvas {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 136vh;
+  opacity: 0;
+  transition: opacity 0.9s ease;
+}
+
+.environment[data-state='ready'] .canvas {
+  opacity: var(--light, 1);
+}
+
+/* Without the live scene: stills, fixed behind the page. */
+.stills {
+  position: fixed;
+  inset: 0;
+  opacity: var(--light, 1);
+}
+
+.still {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  background: center / cover no-repeat;
+}
+
+.environment[data-state='ready'] .stills {
+  display: none;
+}
+
+:global(html[data-theme='dark']) .still[data-still='crown'] {
+  background-image: url('/images/environment/crown.webp');
+}
+
+:global(html[data-theme='dark']) .still[data-still='terraces'] {
+  background-image: url('/images/environment/terraces.webp');
+}
+
+:global(html[data-theme='dark']) .still[data-still='bay'] {
+  background-image: url('/images/environment/bay.webp');
+}
+
+:global(html[data-theme='dark']) .still[data-still='oncall'] {
+  background-image: url('/images/environment/oncall.webp');
+}
+
+:global(html[data-theme='dark']) .still[data-still='whole'] {
+  background-image: url('/images/environment/whole.webp');
+}
+
+:global(html[data-theme='dark']) .still[data-still='wall'] {
+  background-image: url('/images/environment/wall.webp');
+}

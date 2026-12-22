@@ -2,7 +2,7 @@
 
 import { usePathname } from 'next/navigation';
 import { useEffect, useRef, useState } from 'react';
-import { navLinks, site } from '@/content/site';
+import { navLinks, site } from '@/content/portfolio';
 import { useMotionAllowed } from '@/lib/hooks';
 import { setMotion } from '@/lib/motion';
 import { ThemeSwitcher } from './ThemeSwitcher';

@@ -115,6 +115,8 @@ export const education = {
   degree: 'B.Tech, Computer Science and Engineering',
   location: 'Chandigarh',
   detail: 'CGPA 8.79 / 10',
+  startISO: '2020-12',
+  endISO: '2024-05',
   start: 'Dec 2020',
   end: 'May 2024',
 };
@@ -189,3 +191,44 @@ export const offTheClock = {
     { word: 'The gym', meta: 'Strength', align: 'centre' },
   ] as const,
 };
+
+/** The working set, grouped. Same facts as about.workingSet and about.body; update them together. */
+export type SkillGroup = { name: string; items: string[] };
+
+export const skills: SkillGroup[] = [
+  {
+    name: 'Backend engineering',
+    items: ['Validation at the boundary', 'Rollouts that can be reversed', 'Retries and recovery that are safe to run', 'Self-service tooling'],
+  },
+  { name: 'Distributed systems', items: ['Kafka', 'Hazelcast', 'Event-driven ingestion'] },
+  { name: 'Data & storage', items: ['PostgreSQL', 'Redis', 'Elasticsearch / OpenSearch', 'SQL'] },
+  { name: 'Infrastructure & cloud', items: ['AWS', 'GCP', 'Docker', 'Linux'] },
+  { name: 'Languages & frameworks', items: ['Java', 'Python', 'C++', 'JavaScript', 'Spring Boot', 'React', 'Vue'] },
+];
+
+/** Skills listed on the résumé, for structured data. Nothing here goes beyond it. */
+export const expertise = [
+  'Backend engineering',
+  'Distributed systems',
+  'Event-driven architecture',
+  'Microservices',
+  'Java',
+  'Spring Boot',
+  'Python',
+  'PostgreSQL',
+  'Kafka',
+  'Redis',
+  'Elasticsearch',
+  'AWS',
+];
+
+/** about.notes, one distinction per entry; update them together. */
+export type Achievement = { title: string; detail: string; kind: string; year?: string };
+
+export const achievements: Achievement[] = [
+  { title: 'Global Rank 1', detail: 'CodeChef May Long Challenge, of 20,000+', kind: 'Competitive programming' },
+  { title: 'LeetCode Knight', detail: 'Peak rating 1969', kind: 'Competitive programming' },
+  { title: 'First place', detail: 'J.P. Morgan Chase Code for Good', kind: 'Hackathon', year: '2023' },
+  { title: 'Winner', detail: 'Codeblooded 4.0, a 24-hour hackathon', kind: 'Hackathon' },
+  { title: 'Finalist', detail: 'Smart India Hackathon', kind: 'Hackathon' },
+];

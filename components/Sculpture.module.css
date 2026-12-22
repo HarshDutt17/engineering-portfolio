@@ -18,25 +18,33 @@
 }
 
 .poster,
-.canvas,
+.slot,
 .shadow {
   position: absolute;
 }
 
 .poster,
+.slot {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
 .canvas {
+  position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
 }
 
 .poster {
-  background: image-set(url('/images/sculpture/interlock-light-520.webp') 1x, url('/images/sculpture/interlock-light-1040.webp') 2x)
+  background: image-set(url('/images/sculpture/counterpoise-520.webp') 1x, url('/images/sculpture/counterpoise-1040.webp') 2x)
     center / contain no-repeat;
 }
 
+/* Dark shows no object here, so nothing is downloaded. */
 :global(html[data-theme='dark']) .poster {
-  background-image: image-set(url('/images/sculpture/interlock-dark-520.webp') 1x, url('/images/sculpture/interlock-dark-1040.webp') 2x);
+  background-image: none;
 }
 
 :global(html[data-theme='spider']) .poster {
@@ -51,9 +59,16 @@
   background-image: image-set(url('/images/sculpture/interlock-rose-520.webp') 1x, url('/images/sculpture/interlock-rose-1040.webp') 2x);
 }
 
-/* With WebGL the poster is never shown (or downloaded); the live scene fades in. */
-:global(html.gl) .poster {
+/* With WebGL the poster is never shown (or downloaded); the live scene fades in.
+   Gallery is the exception: its scene is rendered on the page's own
+   colour, so the poster (the same frame the scene starts on) holds the place while
+   three.js loads, and the live scene dissolves in over it. */
+:global(html.gl:not([data-theme='light'])) .poster {
   display: none;
+}
+
+:global(html[data-theme='light']) .poster {
+  background-image: image-set(url('/images/sculpture/counterpoise-520.webp') 1x, url('/images/sculpture/counterpoise-1040.webp') 2x);
 }
 
 .canvas {
@@ -67,6 +82,24 @@
 
 :global(html.gl) .canvas {
   display: block;
+}
+
+/* Gallery and Dark: the scene is rendered on the page colour, so its edges are
+   feathered into the page (Gallery's cable fades up as if it ran to the ceiling). */
+:global(html[data-theme='light']) .body,
+:global(html[data-theme='dark']) .body {
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 14%, #000 86%, transparent),
+    linear-gradient(to bottom, transparent, #000 16%, #000 90%, transparent);
+  -webkit-mask-composite: source-in;
+  mask-image: linear-gradient(to right, transparent, #000 14%, #000 86%, transparent),
+    linear-gradient(to bottom, transparent, #000 16%, #000 90%, transparent);
+  mask-composite: intersect;
+}
+
+/* Those two scenes carry their own shadows. */
+:global(html[data-theme='light']) .shadow,
+:global(html[data-theme='dark']) .shadow {
+  display: none;
 }
 
 .sculpture[data-state='ready'] .canvas {
@@ -84,10 +117,6 @@
   background: radial-gradient(closest-side, rgb(29 27 24 / 0.13), rgb(29 27 24 / 0));
 }
 
-:global(html[data-theme='dark']) .shadow {
-  background: radial-gradient(closest-side, rgb(0 0 0 / 0.42), rgb(0 0 0 / 0));
-}
-
 /* Rose Riot: a deeper, cooler contact shadow under the pinker metal. */
 :global(html[data-theme='rose']) .shadow {
   background: radial-gradient(closest-side, rgb(33 21 29 / 0.22), rgb(33 21 29 / 0));
@@ -96,4 +125,10 @@
 /* Gotham Noir: a hard black pool under the object, with a faint gold rim light. */
 :global(html[data-theme='gotham']) .shadow {
   background: radial-gradient(closest-side, rgb(0 0 0 / 0.75), rgb(231 189 82 / 0.05) 70%, rgb(0 0 0 / 0));
+}
+
+/* Dark: the hero's object is the environment behind the whole page. The box stays
+   to hold its place in the composition. */
+:global(html[data-theme='dark']) .sculpture {
+  visibility: hidden;
 }

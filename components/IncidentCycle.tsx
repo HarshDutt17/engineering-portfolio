@@ -114,6 +114,8 @@ export function IncidentCycle({ className }: { className?: string }) {
       <svg
         viewBox="0 0 520 480"
         className={styles.svg}
+        data-mount="loop"
+        data-circle={`${CX / 520},${CY / 480},${R / 520}`}
         role="img"
         aria-labelledby="cycle-title cycle-desc"
       >

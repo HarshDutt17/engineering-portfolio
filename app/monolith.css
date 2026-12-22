@@ -1,0 +1,75 @@
+/* ==========================================================================
+   Dark: Quiet Industrial. Obsidian, graphite and warm ivory, with copper used
+   sparingly. The world behind the page is components/Environment; this sheet
+   sets the type and the few architectural lines that sit in front of it.
+   Contrast (WCAG) on obsidian: ivory 14.6, muted 8.6, copper 5.0.
+   ========================================================================== */
+
+html[data-theme='dark'] {
+  --bg: #101112;
+  --fg: #e5e2db;
+  --fg-muted: #aeb0ac;
+  --rule: #292e30;
+  --surface: #191c1e;
+  --accent: #a17c5b;
+  --olive-text: #9c9e9b;
+  --night-bg: #101112;
+  --night-surface: #191c1e;
+  --night-line: #292e30;
+  --night-fg: #e5e2db;
+  --night-fg-muted: #aeb0ac;
+  --night-accent: #a17c5b;
+  --night-olive: #9c9e9b;
+}
+
+/* Text keeps a soft pocket of shadow, so it holds over any part of the structure. */
+html[data-theme='dark'] main {
+  text-shadow: 0 0 0.7em rgb(16 17 18 / 0.9);
+}
+
+html[data-theme='dark'] main :is(a[class*='primary'], button) {
+  text-shadow: none;
+}
+
+/* Each chapter opens on a threshold: a stretch where the structure has the room. */
+html[data-theme='dark'] :is(#ledger, #work) {
+  padding-top: clamp(12rem, 48vh, 28rem);
+}
+
+html[data-theme='dark'] #about {
+  padding-top: clamp(16rem, 62vh, 38rem);
+}
+
+/* The frame under the skills needs room to stand in. */
+html[data-theme='dark'].gl [data-mount='lattice'] {
+  margin-bottom: 44vh;
+}
+
+/* The ground gives the closing view its stage. */
+html[data-theme='dark'].gl [data-mount='ground'] {
+  margin-top: 34vh;
+}
+
+/* A datum line with a copper index mark, at the head of every chapter. */
+html[data-theme='dark'] main section[id] .wrap > .label:first-child {
+  align-items: center;
+}
+
+html[data-theme='dark'] main section[id] .wrap > .label:first-child::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, var(--accent) 0 2.5rem, var(--rule) 2.5rem);
+}
+
+/* Night chapters elsewhere bring their own dark panel; here they stay open to the structure. */
+html[data-theme='dark'].js.motion .tone-night::before {
+  content: none;
+}
+
+/* Without the live scene, the content still stands on something: plain castings. */
+html[data-theme='dark']:not(.gl) :is([data-mount='slab'], [data-mount='niches']) {
+  padding: 1.1rem;
+  background: rgb(25 28 30 / 0.86);
+  border-top: 1px solid #555e60;
+}

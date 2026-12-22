@@ -1,5 +1,4 @@
-import { chapterNo } from '@/content/site';
-import { education, experience } from '@/content/profile';
+import { chapterNo, education, experience, sections } from '@/content/portfolio';
 import { ExperienceBuilder } from './crew/Scenes';
 import { Lines } from './Lines';
 import styles from './Ledger.module.css';
@@ -17,14 +16,14 @@ export function Ledger() {
           className={`display ${styles.title}`}
           lines={[
             <>
-              Experience<span className={styles.stop}>.</span>
+              {sections.ledger.title[0]}
+              <span className={styles.stop}>.</span>
               <ExperienceBuilder />
             </>,
           ]}
         />
         <p className={styles.note} data-reveal>
-          <span className={styles.noteLead}>Where I’ve worked, and what I’ve built.</span> A progression through
-          backend engineering, platform development, and increasingly complex engineering challenges.
+          <span className={styles.noteLead}>{sections.ledger.lead}</span> {sections.ledger.note}
         </p>
 
         {/* Rose Riot only: a scribbled margin note. Gotham Noir only: the file header. */}
@@ -41,7 +40,7 @@ export function Ledger() {
           <span>Status: active</span>
         </p>
 
-        <div className={styles.table}>
+        <div className={styles.table} data-mount="pier">
           <div className={styles.headRow} aria-hidden="true">
             <span>Period</span>
             <span>Role</span>
@@ -50,7 +49,7 @@ export function Ledger() {
           </div>
 
           {experience.map((emp, ei) => (
-            <div key={`${emp.company}-${ei}`} className={styles.employer} data-reveal>
+            <div key={`${emp.company}-${ei}`} className={styles.employer} data-reveal data-mount="deck">
               <span className={`themed-extra ${styles.fileRef}`} aria-hidden="true">
                 <span className="gotham-only">File {String(ei + 1).padStart(3, '0')} · </span>
                 {emp.roles.length > 1 ? `${emp.roles.length} roles` : '1 role'}
@@ -70,7 +69,7 @@ export function Ledger() {
                       {' – '}
                       {r.endISO ? <time dateTime={r.endISO}>{r.end}</time> : <span>{r.end}</span>}
                     </span>
-                    <span className={styles.role}>{r.title}</span>
+                    <span className={styles.role} data-mount="role">{r.title}</span>
                     <span className={styles.scope}>{r.scope}</span>
                     <span className={styles.place}>{emp.location}</span>
                   </div>
@@ -97,18 +96,18 @@ export function Ledger() {
             </div>
           ))}
 
-          <div className={styles.employer} data-reveal>
+          <div className={styles.employer} data-reveal data-mount="deck">
             <h3 className={styles.company}>
               <span className="display">Education</span>
             </h3>
             <span className={`gallery-only ${styles.year}`} aria-hidden="true">
-              2020
+              {education.startISO.slice(0, 4)}
             </span>
             <div className={`${styles.summary} ${styles.static}`}>
               <span className={`num ${styles.period}`}>
-                <time dateTime="2020-12">{education.start}</time>
+                <time dateTime={education.startISO}>{education.start}</time>
                 {' – '}
-                <time dateTime="2024-05">{education.end}</time>
+                <time dateTime={education.endISO}>{education.end}</time>
               </span>
               <span className={styles.role}>{education.degree}</span>
               <span className={styles.scope}>

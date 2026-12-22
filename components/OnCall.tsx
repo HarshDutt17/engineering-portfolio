@@ -1,5 +1,5 @@
-import { chapterNo } from '@/content/site';
-import { reliability } from '@/content/profile';
+import { chapterNo, reliability, sections } from '@/content/portfolio';
+import { Em } from './Em';
 import { IncidentCycle } from './IncidentCycle';
 import { RepairScene } from './crew/Scenes';
 import { Lines } from './Lines';
@@ -19,13 +19,9 @@ export function OnCall() {
           as="h2"
           id="oncall-title"
           className={`display ${styles.title}`}
-          lines={[
-            'Software that',
-            'holds up at',
-            <em key="t" className={styles.time}>
-              3 a.m.
-            </em>,
-          ]}
+          lines={sections['on-call'].title.map((l) => (
+            <Em key={l} text={l} className={styles.time} />
+          ))}
         />
 
         <IncidentCycle className={styles.plate} />
@@ -37,7 +33,7 @@ export function OnCall() {
 
           <dl className={styles.figures}>
             {reliability.figures.map((f, i) => (
-              <div key={f.label} data-reveal style={{ ['--i' as string]: i }}>
+              <div key={f.label} data-reveal data-mount="sill" style={{ ['--i' as string]: i }}>
                 <dt className={`display num ${styles.value}`}>{f.value}</dt>
                 <dd>{f.label}</dd>
               </div>
@@ -49,13 +45,13 @@ export function OnCall() {
 
         <div className={styles.sequence}>
           <p className="label" data-reveal>
-            Three incidents, recovered and prevented
+            {sections['on-call'].incidents}
           </p>
           <div className={styles.track}>
             <span className={styles.trackLine} data-reveal="rule" aria-hidden="true" />
             <ol>
               {reliability.incidents.map((inc, i) => (
-                <li key={inc.title} data-reveal style={{ ['--i' as string]: i + 1 }}>
+                <li key={inc.title} data-reveal data-mount="slab" style={{ ['--i' as string]: i + 1 }}>
                   <span className={`num ${styles.stepNo}`}>Incident {String(i + 1).padStart(2, '0')}</span>
                   <h3 className={styles.stepTitle}>{inc.title}</h3>
                   <dl className={styles.incident}>
@@ -80,7 +76,7 @@ export function OnCall() {
 
         <div className={styles.safeguards}>
           <p className="label" data-reveal>
-            Safeguards built into the services I work on
+            {sections['on-call'].safeguards}
           </p>
           <ul data-reveal style={{ ['--i' as string]: 1 }}>
             {reliability.safeguards.map((g) => (

@@ -290,8 +290,12 @@ export type Sculpture = {
   still(): void;
   /** Pointer position relative to the sculpture, each roughly -1..1, and closeness 0..1. */
   pointer(x: number, y: number, near: number): void;
+  /** Pointer position within the canvas, each -1..1 (y up), or null when it has left. Used by scenes with hover. */
+  aim?(nx: number | null, ny: number | null): void;
   /** Scroll progress through the hero, 0..1. */
   scroll(p: number): void;
+  /** Draw the animation as it is at time t (seconds). For capturing frames. */
+  seek?(t: number): void;
   theme(mode: SculptureTheme): void;
   resize(): void;
   destroy(): void;

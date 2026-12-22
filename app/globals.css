@@ -408,7 +408,9 @@ html.js .tone-night {
    spider.css.
    ========================================================================== */
 
+html:not([data-theme='light']):not([data-theme='dark']) .atelier-only,
 html:not([data-theme='light']) .gallery-only,
+html:not([data-theme='dark']) .dark-only,
 html:not([data-theme='rose']) .riot-only,
 html:not([data-theme='gotham']) .gotham-only,
 html:not([data-theme='spider']) .spider-only {
@@ -787,4 +789,9 @@ html.has-cursor .cursor {
     opacity: 0;
     transform: translate3d(0, 1rem, 0);
   }
+}
+
+/* While the curtain is up the entrance waits, so it plays once it can be seen. */
+html[data-curtain-state='hold'] main * {
+  animation-play-state: paused !important;
 }

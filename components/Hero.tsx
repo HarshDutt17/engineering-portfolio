@@ -1,6 +1,7 @@
 import Image from 'next/image';
-import { chapters, site } from '@/content/site';
+import { chapters, hero, site } from '@/content/portfolio';
 import portrait from '@/public/images/harsh-dutt-portrait.jpg';
+import { Em } from './Em';
 import { LocalClock } from './LocalClock';
 import { Sculpture } from './Sculpture';
 import { HeroCrew } from './crew/Scenes';
@@ -9,7 +10,7 @@ import { HeroStickers } from './rose/HeroStickers';
 import styles from './Hero.module.css';
 
 // The headline, set line by line; each word rises from behind its line's mask.
-const statement: React.ReactNode[][] = [['Making', 'complex'], ['systems', 'work,'], [<em key="s">seamlessly.</em>]];
+const statement = hero.statement.map((line) => line.split(' '));
 
 export function Hero() {
   let w = 0;
@@ -33,12 +34,13 @@ export function Hero() {
         <h1 className={`display ${styles.name}`} id="hero-name">
           <span className="ln">
             <span className={styles.nameLine} style={{ ['--d' as string]: 220 }}>
-              Harsh
+              {site.givenName}
             </span>
           </span>
           <span className="ln">
             <span className={`${styles.nameLine} ${styles.nameIndent}`} style={{ ['--d' as string]: 380 }}>
-              Dutt<span className={styles.stop}>.</span>
+              {site.familyName}
+              <span className={styles.stop}>.</span>
             </span>
           </span>
         </h1>
@@ -49,15 +51,11 @@ export function Hero() {
           ✶ Engineering, seriously.
         </span>
 
-        {/* Gallery only: the monograph's edition line, and a drawing note on the sculpture. */}
+        {/* Gallery only: the monograph's edition line. */}
         <p className={`gallery-only ${styles.edition}`} aria-hidden="true">
           <span>Monograph</span>
           <span>Vol. I</span>
           <span>MMXXVI</span>
-        </p>
-        <p className={`gallery-only ${styles.sculptNote}`} aria-hidden="true">
-          <span className={styles.sculptNo}>Fig. 01</span>
-          <span>Interlock: three ribbons, no two linked, none removable.</span>
         </p>
 
         <Sculpture className={styles.sculpture} />
@@ -65,10 +63,10 @@ export function Hero() {
 
         <figure className={styles.portrait}>
           <div className={styles.polaroid}>
-          <div className={styles.frame}>
+          <div className={styles.frame} data-mount="plaque">
             <Image
               src={portrait}
-              alt="Portrait of Harsh Dutt on a terrace in Mehrauli, Delhi, at night"
+              alt={hero.portraitAlt}
               loading="eager"
               fetchPriority="high"
               placeholder="blur"
@@ -79,8 +77,8 @@ export function Hero() {
           <HeroStickers />
           </div>
           <figcaption className={styles.caption} data-intro style={{ ['--d' as string]: 1300 }}>
-            <span>Fig. 00</span> Harsh Dutt.
-            <span className={`gallery-only ${styles.plateNote}`}>Mehrauli, Delhi, at night.</span>
+            <span>Fig. 00</span> {site.name}.
+            <span className={`gallery-only ${styles.plateNote}`}>{hero.portraitPlace}</span>
           </figcaption>
         </figure>
 
@@ -92,7 +90,7 @@ export function Hero() {
                   {words.map((word, wi) => (
                     <span key={wi}>
                       <span className={styles.word} style={{ ['--d' as string]: 760 + w++ * 70 + li * 60 }}>
-                        {word}
+                        <Em text={word} />
                       </span>
                       {wi < words.length - 1 ? ' ' : null}
                     </span>
@@ -106,7 +104,7 @@ export function Hero() {
         </div>
       </div>
 
-      <nav className={`wrap ${styles.contents}`} aria-label="Chapters" data-intro style={{ ['--d' as string]: 1400 }}>
+      <nav className={`wrap ${styles.contents}`} data-mount="sill" aria-label="Chapters" data-intro style={{ ['--d' as string]: 1400 }}>
         <p className="label">Contents</p>
         <ol className={styles.toc}>
           {chapters.map((c) => (

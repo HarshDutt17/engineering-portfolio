@@ -1,6 +1,7 @@
-import { chapterNo, links, site, vscodeEdition } from '@/content/site';
+import { chapterNo, links, sections, site, vscodeEdition } from '@/content/portfolio';
 import { CopyEmail } from './CopyEmail';
 import { FinaleScene } from './crew/Scenes';
+import { Em } from './Em';
 import { Lines } from './Lines';
 import { LocalClock } from './LocalClock';
 import styles from './Contact.module.css';
@@ -19,12 +20,9 @@ export function Contact() {
           as="h2"
           id="contact-title"
           className={`display ${styles.title}`}
-          lines={[
-            'Let’s build',
-            <>
-              something <em>durable.</em>
-            </>,
-          ]}
+          lines={sections.contact.title.map((l) => (
+            <Em key={l} text={l} />
+          ))}
         />
 
         <div className={styles.mail} data-reveal data-thread-end>
@@ -69,7 +67,7 @@ export function Contact() {
           <span className={styles.altNote}>{vscodeEdition.note}</span>
         </p>
 
-        <footer className={styles.footer}>
+        <footer className={styles.footer} data-mount="ground">
           <p>© {year} {site.name}</p>
           <p className={styles.footMid}>
             <a href="/off-the-clock" className="link-line">
@@ -79,7 +77,7 @@ export function Contact() {
             Set in Newsreader &amp; Instrument Sans
           </p>
           <p className={styles.footRight}>
-            Gurugram <LocalClock />
+            {site.address.city} <LocalClock />
             <a href="#top" className="link-line">
               Back to top
             </a>

@@ -1,6 +1,6 @@
-import { chapterNo } from '@/content/site';
-import { work, type CaseStudy as CaseStudyData } from '@/content/work';
+import { chapterNo, sections, work, type CaseStudy as CaseStudyData } from '@/content/portfolio';
 import { CaseStudy } from './CaseStudy';
+import { Em } from './Em';
 import { Lines } from './Lines';
 import styles from './Work.module.css';
 
@@ -46,21 +46,17 @@ export function Work() {
           as="h2"
           id="work-title"
           className={`display ${styles.title}`}
-          lines={[
-            'Four systems,',
-            <>
-              told <em>properly.</em>
-            </>,
-          ]}
+          lines={sections.work.title.map((l) => (
+            <Em key={l} text={l} />
+          ))}
         />
         <p className={styles.intro} data-reveal style={{ ['--i' as string]: 2 }}>
-          Most engineering work disappears into a bullet point. These are the longer versions: what was
-          broken, what I built, the decisions that mattered, and what changed.
+          {sections.work.note}
         </p>
 
         <ol className={styles.index} aria-label="Case studies">
           {work.map((cs, i) => (
-            <li key={cs.id} data-reveal="row" style={{ ['--i' as string]: i }}>
+            <li key={cs.id} data-reveal="row" data-mount="sill" style={{ ['--i' as string]: i }}>
               <a href={`#${cs.id}`} className={styles.row} data-cursor="View ↓">
                 {/* Rose Riot / Gotham Noir only: the case label (a pinned tag, or a case-file number). */}
                 <span className={`themed-extra ${styles.caseNo}`} aria-hidden="true">

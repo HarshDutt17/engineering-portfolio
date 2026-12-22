@@ -1,4 +1,4 @@
-import { work } from '@/content/work';
+import { work } from '@/content/portfolio';
 import { caseStudyOgImage, ogSize } from '@/lib/og';
 
 export const alt = 'Case study by Harsh Dutt, Software Engineer: Backend & Distributed Systems';
