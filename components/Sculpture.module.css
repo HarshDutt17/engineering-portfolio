@@ -48,11 +48,11 @@
 }
 
 :global(html[data-theme='spider']) .poster {
-  background-image: image-set(url('/images/sculpture/interlock-spider-520.webp') 1x, url('/images/sculpture/interlock-spider-1040.webp') 2x);
+  background-image: url('/images/sculpture/spider-rooftop-1700.webp');
 }
 
 :global(html[data-theme='gotham']) .poster {
-  background-image: image-set(url('/images/sculpture/interlock-gotham-520.webp') 1x, url('/images/sculpture/interlock-gotham-1040.webp') 2x);
+  background-image: image-set(url('/images/sculpture/gotham-city-520.webp') 1x, url('/images/sculpture/gotham-city-1040.webp') 2x);
 }
 
 :global(html[data-theme='rose']) .poster {
@@ -122,13 +122,76 @@
   background: radial-gradient(closest-side, rgb(33 21 29 / 0.22), rgb(33 21 29 / 0));
 }
 
-/* Gotham Noir: a hard black pool under the object, with a faint gold rim light. */
+/* Gotham Noir's city is taller than the shared square: the drawing runs past the box, which
+   itself keeps its size, so nothing around it moves. */
+:global(html[data-theme='gotham']) :is(.slot, .poster) {
+  inset: -34% -7% -14%;
+  width: auto;
+  height: auto;
+}
+
+/* The mist runs out before the drawing does. */
+:global(html[data-theme='gotham']) :is(.slot, .poster) {
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 9%, #000 91%, transparent), linear-gradient(to top, transparent 1%, #000 17%);
+  -webkit-mask-composite: source-in;
+  mask-image: linear-gradient(to right, transparent, #000 9%, #000 91%, transparent), linear-gradient(to top, transparent 1%, #000 17%);
+  mask-composite: intersect;
+}
+
+/* It hangs in the air: nothing to cast a contact shadow on. */
 :global(html[data-theme='gotham']) .shadow {
-  background: radial-gradient(closest-side, rgb(0 0 0 / 0.75), rgb(231 189 82 / 0.05) 70%, rgb(0 0 0 / 0));
+  display: none;
 }
 
 /* Dark: the hero's object is the environment behind the whole page. The box stays
    to hold its place in the composition. */
 :global(html[data-theme='dark']) .sculpture {
   visibility: hidden;
+}
+
+/* Spider-Verse: the drawing is the whole hero, behind the words. The box keeps its place
+   in the layout but stops being the frame, so the body fills the section instead. */
+:global(html[data-theme='spider']) .shadow {
+  display: none;
+}
+
+:global(html[data-theme='spider']) .canvas {
+  transform: none;
+}
+
+:global(html[data-theme='spider']) .poster {
+  background-size: cover;
+  background-position: 54.5% 100%;
+}
+
+@media (min-width: 1101px) {
+  :global(html[data-theme='spider']) .sculpture {
+    position: static;
+    /* An animated transform would make the box the frame again. */
+    animation: none !important;
+  }
+
+  :global(html[data-theme='spider']) .body {
+    z-index: -1;
+    overflow: hidden;
+    transform: none;
+  }
+}
+
+/* In a narrow window or on a phone it is a panel on the page, inked and framed. */
+@media (max-width: 1100px) {
+  :global(html[data-theme='spider']) .sculpture {
+    aspect-ratio: 500 / 646;
+  }
+
+  :global(html[data-theme='spider']) .body {
+    overflow: hidden;
+    border: 3px solid var(--web);
+    outline: 3px solid #000;
+    box-shadow: 9px 9px 0 3px var(--spider-ink-red);
+  }
+
+  :global(html[data-theme='spider']) .poster {
+    background-image: image-set(url('/images/sculpture/spider-panel-520.webp') 1x, url('/images/sculpture/spider-panel-1040.webp') 2x);
+  }
 }

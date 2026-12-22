@@ -4,7 +4,6 @@ import { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { motionAllowed, onMotionChange } from '@/lib/motion';
 import { CornerWeb, Deadpool, HangHero, Hulk, SwingHero, TinySpider } from './Figures';
-import { CITY_FAR, CITY_NEAR, CITY_WINDOWS } from './skyline';
 
 /**
  * Spider-Verse, loaded only while that theme is active (see SpiderLayer.tsx).
@@ -16,7 +15,8 @@ import { CITY_FAR, CITY_NEAR, CITY_WINDOWS } from './skyline';
  *    A hang-upside-down variant drops in beside Selected Work.
  *  - The web shooter: clicking an element marked [data-web-target] shoots a web
  *    to it from the nearest bottom corner, with a THWIP!.
- *  - Dressing portalled into sections: the hero's city and corner web, a speech
+ *  - Dressing portalled into sections: the hero's corner web and issue box (its city is
+ *    the 3D scene, lib/spider), a speech
  *    bubble on the portrait, and two comic panels (Deadpool, Hulk).
  * Everything sits behind content (z-index -1) or beside it, never over text.
  * With motion paused or reduced there is no swinging; the static art remains.
@@ -367,11 +367,10 @@ export default function SpiderScene() {
       {mounts.hero &&
         createPortal(
           <div className="sv-hero" aria-hidden="true">
-            <div className="sv-hero__glow" />
             <div className="sv-hero__web">
               <CornerWeb size={300} />
             </div>
-            <div className="sv-thread" style={{ left: '93%', ['--len' as string]: '38%' }}>
+            <div className="sv-thread" style={{ left: '98%', ['--len' as string]: '38%' }}>
               <span className="sv-thread__spider">
                 <svg viewBox="-9 -9 18 20">
                   <TinySpider />
@@ -383,13 +382,6 @@ export default function SpiderScene() {
               <strong>01</strong>
               <span>Engineering</span>
             </div>
-            <svg className="sv-city" viewBox="0 0 1440 260" preserveAspectRatio="xMidYMax slice">
-              <path d={CITY_FAR} className="sv-city__far" />
-              <path d={CITY_NEAR} className="sv-city__near" />
-              {CITY_WINDOWS.map(([x, y], i) => (
-                <rect key={i} x={x} y={y} width="3" height="4" className="sv-city__win" style={{ ['--i' as string]: i }} />
-              ))}
-            </svg>
           </div>,
           mounts.hero,
         )}

@@ -683,6 +683,17 @@
   font-style: italic;
 }
 
+@media (max-width: 760px) {
+  /* The rooftop is a full-width panel here. */
+  :global(html[data-theme='spider']) .sculpture {
+    grid-column: 1 / -1;
+    justify-self: stretch;
+    max-width: none;
+    margin: 0.5rem 9px 0 0;
+    width: auto;
+  }
+}
+
 :global(html[data-theme='spider']) .nameIndent {
   font-style: normal;
 }
@@ -710,6 +721,14 @@
   box-shadow:
     6px 6px 0 var(--spider-ink-red),
     -4px -4px 0 var(--spider-blue);
+}
+
+:global(html[data-theme='spider']) .caption {
+  /* A caption box: it may stand on the city. */
+  width: fit-content;
+  margin-top: 1rem;
+  padding: 0.15rem 0.6rem 0.25rem;
+  background: var(--navy);
 }
 
 :global(html[data-theme='spider']) .dot {

@@ -152,8 +152,8 @@ const ART: Record<ThemeId, string> = {
   light: '/images/sculpture/counterpoise-520.webp',
   dark: '/images/environment/whole.webp',
   rose: '/images/sculpture/interlock-rose-520.webp',
-  gotham: '/images/sculpture/interlock-gotham-520.webp',
-  spider: '/images/sculpture/interlock-spider-520.webp',
+  gotham: '/images/sculpture/gotham-city-520.webp',
+  spider: '/images/sculpture/spider-panel-520.webp',
 };
 
 /** A small cover for each theme: its paper, its type, its sculpture, one motif. */

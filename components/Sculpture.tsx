@@ -12,9 +12,9 @@ type SceneFactory = (canvas: HTMLCanvasElement, options: Parameters<typeof creat
  * The hero sculpture. Everyone first gets a still image (the poster). On desktops
  * that can afford it (html.gl, decided before paint) the WebGL scene is loaded
  * once the page is idle and fades in over it. Gallery (the hanging kinetic
- * sculpture) has a three.js scene of its own; Dark shows none here (see
- * Environment); the other themes keep the original "Interlock" (plain WebGL2). Each is loaded
- * only when its theme is active, and switching disposes one before the next.
+ * sculpture), Gotham Noir (the city) and Spider-Verse (a comic New York that fills the
+ * whole hero) have three.js scenes of their own; Dark shows none here (see Environment);
+ * Rose keeps the original "Interlock" (plain WebGL2). Each is loaded only when its theme is active, and switching disposes one before the next.
  *
  *  - renders only while on screen and the tab is visible
  *  - with motion paused or reduced it draws one resting frame and stops
@@ -104,6 +104,8 @@ export function Sculpture({ className }: { className?: string }) {
     // import() is its own chunk, fetched only when that theme is active.
     const scenes: Partial<Record<ThemeId, () => Promise<SceneFactory>>> = {
       light: () => import('@/lib/gallery/scene').then((m) => m.createGallerySculpture),
+      gotham: () => import('@/lib/gotham/scene').then((m) => m.createGothamSculpture),
+      spider: () => import('@/lib/spider/scene').then((m) => m.createSpiderSculpture),
     };
     const interlock = () => import('@/lib/sculpture').then((m) => m.createSculpture);
     const kindFor = (id: ThemeId) => (scenes[id] ? id : 'interlock');

@@ -199,15 +199,6 @@ html[data-theme='spider'] .cursor-label {
   pointer-events: none;
 }
 
-.sv-hero__glow {
-  position: absolute;
-  inset: 0;
-  background:
-    radial-gradient(40% 50% at 18% 30%, rgb(232 35 58 / 0.16), transparent 70%),
-    radial-gradient(35% 45% at 70% 25%, rgb(77 163 255 / 0.14), transparent 70%),
-    radial-gradient(circle at 50% 120%, rgb(155 107 255 / 0.2), transparent 50%);
-}
-
 .sv-hero__web {
   position: absolute;
   left: 0;
@@ -224,50 +215,8 @@ html[data-theme='spider'] .cursor-label {
 
 .sv-corner-web path {
   fill: none;
-  stroke: rgb(243 245 251 / 0.22);
+  stroke: rgb(243 245 251 / 0.14);
   stroke-width: 0.9;
-}
-
-.sv-city {
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  width: 100%;
-  height: clamp(140px, 26vh, 260px);
-}
-
-.sv-city__far {
-  fill: #1a1f48;
-}
-
-.sv-city__near {
-  fill: #05061a;
-}
-
-.sv-city__win {
-  fill: var(--spider-yellow);
-  opacity: 0.55;
-}
-
-html.motion .sv-city__win:nth-child(3n) {
-  animation: svWindow 6s steps(1) infinite;
-  animation-delay: calc(var(--i) * -0.7s);
-}
-
-@keyframes svWindow {
-  0%,
-  60% {
-    opacity: 0.6;
-  }
-  61%,
-  80% {
-    fill: var(--spider-red);
-    opacity: 0.4;
-  }
-  81% {
-    opacity: 0.1;
-  }
 }
 
 /* The cover's issue box. */

@@ -335,6 +335,18 @@
     #0a0c1f;
   color: #f3f5fb;
 }
+.cover[data-t='spider'] .sculpture {
+  /* Set low, so the name has the sky to itself. */
+  left: 0;
+  top: 19%;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 500 / 646;
+  transform: none;
+  -webkit-mask-image: linear-gradient(transparent, #000 16%);
+  mask-image: linear-gradient(transparent, #000 16%);
+}
+
 .cover[data-t='spider'] .mini {
   font-weight: 800;
   font-style: italic;

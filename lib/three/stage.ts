@@ -11,6 +11,8 @@ import type { Sculpture } from '../sculpture';
 export type StageOptions = { preserve?: boolean; onFirstFrame?: () => void; onLost?: () => void;
   /** Cap on the pixel ratio (full-page scenes need a lower one). */
   maxDpr?: number;
+  /** Let the page show through where nothing is drawn. */
+  alpha?: boolean;
 };
 
 export type Frame = {
@@ -56,7 +58,7 @@ export function createStage(
   // and the poster simply stays.
   const context = canvas.getContext('webgl2', {
     antialias: true,
-    alpha: false,
+    alpha: !!opts.alpha,
     powerPreference: 'high-performance',
     preserveDrawingBuffer: !!opts.preserve,
   });
