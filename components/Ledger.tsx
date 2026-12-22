@@ -1,11 +1,16 @@
 import { chapterNo, education, experience, sections } from '@/content/portfolio';
 import { ExperienceBuilder } from './crew/Scenes';
 import { Lines } from './Lines';
+import { Plate } from './spider/Plate';
 import styles from './Ledger.module.css';
 
 export function Ledger() {
   return (
     <section id="ledger" className={styles.section} aria-labelledby="ledger-title">
+      {/* Spider-Verse only: the tower the reader comes down, from its crown to its foundations. */}
+      <div className={`spider-only ${styles.shaft}`} aria-hidden="true">
+        <Plate name="climb" track="section" className={styles.tower} />
+      </div>
       <div className="wrap grid">
         <p className={`label ${styles.chapter}`} data-reveal="label">
           <span className="num">{chapterNo('ledger')}</span> Experience

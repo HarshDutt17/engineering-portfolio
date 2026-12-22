@@ -126,3 +126,14 @@
     grid-column: 2;
   }
 }
+
+/* --- Spider-Verse --- */
+
+:global(html[data-theme='spider']) .nextTitle {
+  font-weight: 800;
+  letter-spacing: -0.055em;
+}
+
+:global(html[data-theme='spider']) .listTitle {
+  font-weight: 700;
+}

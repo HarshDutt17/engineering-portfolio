@@ -8,7 +8,7 @@
             rose.css for the art direction that goes with it)
      gotham: midnight pages, with near-black "night" chapters ("Gotham Noir",
             see gotham.css)
-     spider: midnight-navy pages, comic red and electric blue ("Spider-Verse",
+     spider: ink and paper, comic red, electric blue ("Spider-Verse",
             see spider.css)
    Night chapters always read as a step darker than the page around them.
    Change colours here and nowhere else.
@@ -160,36 +160,39 @@ html[data-theme='gotham'] {
   --night-olive: #8e97a5;
 }
 
-/* Spider-Verse. Contrast (WCAG) on navy: web-white 17.8, muted 8.9, red 6.0,
-   blue 7.4, yellow 13.6. Navy text on the red 6.0. The deeper print red (#e8233a)
-   is 4.4 on navy, so it is only ever ink: fills, strokes, shadows. */
+/* Spider-Verse: ink, paper and three printing colours. The colours proper (#e52b36,
+   #2865d8, #553b87) are ink: fills, strokes, shadows. Type uses the readable tints here,
+   and the paper chapters set their own (spider.css). On ink: paper 16.4, grey 6.0,
+   red 6.1, blue 7.1. */
 html[data-theme='spider'] {
   color-scheme: dark;
-  --navy: #0a0c1f;
-  --panel: #141836;
-  --web: #f3f5fb;
-  --spider-red: #ff4d5e;
-  --spider-ink-red: #e8233a;
-  --spider-blue: #4da3ff;
-  --spider-yellow: #ffd43b;
-  --spider-purple: #9b6bff;
+  --ink: #101014;
+  --navy: var(--ink);
+  --panel: #1a1a26;
+  --web: #f1eee8;
+  --spider-red: #ff5661;
+  --spider-ink-red: #e52b36;
+  --spider-blue: #7aa2f7;
+  --spider-ink-blue: #2865d8;
+  --spider-purple: #553b87;
 
-  --bg: var(--navy);
+  --bg: var(--ink);
   --fg: var(--web);
-  --fg-muted: #a7aed0;
-  --rule: #262b52;
+  --fg-muted: #a3a1a8;
+  --rule: #34333c;
   --surface: var(--panel);
   --accent: var(--spider-red);
   --olive-text: var(--spider-blue);
 
-  --night-bg: #070818;
-  --night-surface: #10132b;
-  --night-line: #23284d;
+  --night-bg: var(--ink);
+  --night-surface: var(--panel);
+  --night-line: #34333c;
   --night-fg: var(--web);
-  --night-fg-muted: #a7aed0;
+  --night-fg-muted: #a3a1a8;
   --night-accent: var(--spider-red);
   --night-olive: var(--spider-blue);
 
+  --slant: clamp(2.2rem, 6.5vw, 7rem);
   --dur-1: 160ms;
 }
 
@@ -408,7 +411,7 @@ html.js .tone-night {
    spider.css.
    ========================================================================== */
 
-html:not([data-theme='light']):not([data-theme='dark']) .atelier-only,
+html:not([data-theme='light']):not([data-theme='dark']):not([data-theme='spider']) .atelier-only,
 html:not([data-theme='light']) .gallery-only,
 html:not([data-theme='dark']) .dark-only,
 html:not([data-theme='rose']) .riot-only,

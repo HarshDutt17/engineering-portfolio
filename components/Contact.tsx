@@ -4,12 +4,16 @@ import { FinaleScene } from './crew/Scenes';
 import { Em } from './Em';
 import { Lines } from './Lines';
 import { LocalClock } from './LocalClock';
+import { Plate } from './spider/Plate';
 import styles from './Contact.module.css';
 
 export function Contact() {
   const year = new Date().getFullYear();
   return (
     <section id="contact" className={`tone-night ${styles.section}`} data-tone="night" aria-labelledby="contact-title">
+      {/* Spider-Verse only: every dimension drawn back into the first. */}
+      <Plate name="union" className={styles.union} over="#contact-over" />
+      <span id="contact-over" className={`spider-only sv-over ${styles.over}`} aria-hidden="true" />
       <div className="wrap grid">
         <p className={`label ${styles.chapter}`} data-reveal="label">
           <span className="num">{chapterNo('contact')}</span> Contact

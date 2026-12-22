@@ -3,6 +3,8 @@ import { workPath } from '@/lib/seo';
 import { Diagram } from './Diagram';
 import { Relief } from './Relief';
 import { Rich } from './Rich';
+import { Plate } from './spider/Plate';
+import { WORLDS } from './spider/worlds';
 import styles from './CaseStudy.module.css';
 
 const showPending = process.env.NODE_ENV !== 'production';
@@ -64,6 +66,9 @@ export function CaseStudy({ cs, variant = 'summary' }: Props) {
       <span className={styles.rule} data-reveal="rule" aria-hidden="true" />
 
       {!full && <Relief cs={cs} />}
+      {/* Spider-Verse only: the case's own dimension, with what stands nearest in front of the title. */}
+      <Plate {...WORLDS[cs.layout].splash} className={styles.splash} over={`#${cs.id}-over`} />
+      <span id={`${cs.id}-over`} className={`spider-only sv-over ${styles.over}`} aria-hidden="true" />
 
       <header className={styles.opener}>
         <p className={`display num ${styles.no}`} aria-hidden="true" data-reveal>

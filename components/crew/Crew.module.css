@@ -669,102 +669,20 @@
   }
 }
 
-/* --- Spider-Verse: blue suits, red web-lined masks and chests -------------- */
 
-.spidey {
-  display: none;
-}
 
-:global(html[data-theme='spider']) .spidey {
-  display: inline;
-}
 
-.suitRed {
-  fill: #e8233a;
-  stroke: #07081a;
-  stroke-width: 0.5;
-}
 
-.suitWeb {
-  fill: none;
-  stroke: #07081a;
-  stroke-width: 0.35;
-  stroke-opacity: 0.75;
-}
 
-.suitWebRing {
-  fill: none;
-  stroke: #07081a;
-  stroke-width: 0.3;
-  stroke-opacity: 0.6;
-}
-
-.lens {
-  fill: #fff;
-  stroke: #07081a;
-  stroke-width: 0.6;
-}
-
-.emblem {
-  fill: #07081a;
-  stroke: #07081a;
-  stroke-width: 0.4;
-}
-
-:global(html[data-theme='spider']) .scene {
-  --ceramic-0: #6f9bff;
-  --ceramic-1: #2f63e0;
-  --ceramic-2: #173a8f;
-}
-
-/* Under the mask: no cap, no painted eyes. */
-:global(html[data-theme='spider']) [data-cap],
-:global(html[data-theme='spider']) .eyes {
-  display: none;
-}
-
-/* Gemini's visor keeps its own eyes over the mask. */
-:global(html[data-theme='spider']) .toy[data-who='gemini'] .eyes {
-  display: inline;
-}
-
-:global(html[data-theme='spider']) .shadow {
-  fill: rgb(0 0 0 / 0.55);
-}
-
-:global(html[data-theme='spider']) .status {
-  fill: var(--spider-blue);
-  stroke: #000;
-  stroke-width: 0.5;
-}
-
-:global(html[data-theme='spider']) .status[data-state='fault'] {
-  fill: var(--spider-red);
-}
-
-:global(html[data-theme='spider']) .link[data-broken] {
-  stroke: var(--spider-red);
-}
-
-:global(html[data-theme='spider']) .partTop {
-  fill: var(--spider-yellow);
-}
-
-:global(html[data-theme='spider']) .faceTop {
-  fill: var(--web);
-}
-
-:global(html[data-theme='spider']) .faceLeft {
-  fill: #c9cee6;
-}
-
-:global(html[data-theme='spider']) .faceRight {
-  fill: #8d94bd;
-}
 
 /* Figures belong where the art direction has a voice for them: Rose Riot's cut-outs
-   and Spider-Verse's climbers. Gallery, Dark and Gotham Noir are better quiet. The
+   Gallery, Dark and Gotham Noir are better quiet. The
    box is kept, so the layout around it does not change. */
 :global(html:is([data-theme='light'], [data-theme='dark'], [data-theme='gotham'])) .scene {
   visibility: hidden;
+}
+
+/* Spider-Verse has its own figure, drawn into its scenes. */
+:global(html[data-theme='spider']) .scene {
+  display: none;
 }

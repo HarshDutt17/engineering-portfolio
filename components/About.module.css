@@ -102,36 +102,6 @@
 }
 
 
-/* --- Spider-Verse: the pull quote as an origin-story caption --------------- */
-
-:global(html[data-theme='spider']) .pull {
-  position: relative;
-  padding: 2.4rem clamp(1rem, 3vw, 2.5rem) 1.6rem;
-  border: 3px solid #000;
-  background:
-    radial-gradient(circle, rgb(255 255 255 / 0.05) 0.8px, transparent 1.2px) 0 0 / 6px 6px,
-    linear-gradient(160deg, #1b2050, #0d0f2a);
-  box-shadow: 6px 6px 0 #000;
-  font-weight: 700;
-}
-
-:global(html[data-theme='spider']) .pull::before {
-  content: 'Origin story';
-  position: absolute;
-  left: -3px;
-  top: -3px;
-  padding: 0.3rem 0.7rem;
-  border: 2px solid #000;
-  background: var(--spider-yellow);
-  color: var(--navy);
-  font-family: var(--font-mono);
-  font-size: 0.68rem;
-  font-weight: 400;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-}
-
-
 /* --- Gallery: the artist's note ----------------------------------------------
    An italic pull quote with hanging marks, a drop cap, then the technical
    collection as five numbered disciplines and the distinctions as an
@@ -316,5 +286,174 @@
 @media (max-width: 760px) {
   .disciplines {
     grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* --- Spider-Verse: paper. Two cities, one hung above the other, open on the words; then the
+   disciplines, five printed strips that slide in from either side and lock. ------------------ */
+
+.jaws {
+  inset: 0 0 auto;
+  height: var(--jaws);
+  z-index: 1;
+}
+
+:global(html[data-theme='spider']) .section {
+  --jaws: clamp(46rem, 112vh, 70rem);
+  padding-top: 0;
+  padding-bottom: calc(var(--slant) + 7rem);
+}
+
+:global(html[data-theme='spider']) .chapter {
+  position: absolute;
+  z-index: 2;
+  top: calc(var(--slant) + 2.5rem);
+  left: max(var(--gutter), calc((100vw - var(--max)) / 2 + var(--gutter)));
+}
+
+:global(html[data-theme='spider']) .pull {
+  grid-column: 1 / -1;
+  display: grid;
+  align-content: center;
+  justify-content: center;
+  min-height: var(--jaws);
+  font-size: clamp(2.2rem, 1rem + 4.2vw, 5rem);
+  font-weight: 800;
+  letter-spacing: -0.055em;
+}
+
+:global(html[data-theme='spider']) .essay {
+  grid-column: 1 / 8;
+  margin-top: 2rem;
+}
+
+:global(html[data-theme='spider']) .lede {
+  font-family: var(--font-display);
+  font-size: var(--step-2);
+  font-weight: 640;
+  line-height: 1.18;
+  letter-spacing: -0.03em;
+  margin-bottom: 0.8rem;
+}
+
+:global(html[data-theme='spider']) .essay p:not(.lede) {
+  color: var(--fg);
+}
+
+:global(html[data-theme='spider']) .side {
+  margin-top: 2.4rem;
+}
+
+:global(html[data-theme='spider']) .workingSet {
+  display: none;
+}
+
+:global(html[data-theme='spider']) .notes {
+  border-top: 6px solid var(--fg);
+  color: var(--fg);
+}
+
+:global(html[data-theme='spider']) .collection {
+  margin-inline: calc(50% - 50vw);
+  margin-top: clamp(5rem, 9vw, 8rem);
+  overflow: clip;
+  padding-block: 3rem;
+}
+
+:global(html[data-theme='spider']) .subhead {
+  display: none;
+}
+
+:global(html[data-theme='spider']) .disciplines {
+  grid-template-columns: minmax(0, 1fr);
+  border: 0;
+}
+
+:global(html[data-theme='spider']) .disciplines li {
+  --go: calc(1 - var(--in, 1));
+  position: relative;
+  display: grid;
+  grid-template-columns: 3rem minmax(0, 4fr) minmax(0, 8fr);
+  align-items: center;
+  gap: var(--col-gap);
+  margin-inline: -3vw;
+  margin-top: -1px;
+  padding: 1.3rem calc(3vw + max(var(--gutter), (100vw - var(--max)) / 2 + var(--gutter)));
+  border: 0;
+  border-block: 4px solid var(--ink);
+  background-color: var(--strip);
+  color: var(--strip-ink);
+  translate: calc(var(--go) * var(--from)) 0;
+  rotate: calc(var(--go) * var(--tilt));
+  will-change: translate, rotate;
+}
+
+/* Each has a printed pattern of its own; closed up, they make one. */
+:global(html[data-theme='spider']) .disciplines li::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--print);
+  mask-image: linear-gradient(100deg, transparent 68%, #000);
+}
+
+:global(html[data-theme='spider']) .disciplines li > * {
+  position: relative;
+}
+
+:global(html[data-theme='spider']) .disciplines li:nth-child(1) { --strip: #101014; --strip-ink: #f1eee8; --from: -62vw; --tilt: 4deg; --print: repeating-linear-gradient(0deg, #e52b36 0 3px, transparent 3px 14px), repeating-linear-gradient(90deg, #e52b36 0 3px, transparent 3px 34px); }
+:global(html[data-theme='spider']) .disciplines li:nth-child(2) { --strip: #2865d8; --strip-ink: #fff; --from: 70vw; --tilt: -5deg; --print: radial-gradient(circle, #101014 34%, transparent 37%) 0 0 / 15px 15px; }
+:global(html[data-theme='spider']) .disciplines li:nth-child(3) { --strip: #f1eee8; --strip-ink: #101014; --from: -78vw; --tilt: 3deg; --print: repeating-radial-gradient(circle at 100% 50%, #101014 0 2px, transparent 2px 17px), repeating-conic-gradient(from 0deg at 100% 50%, #101014 0 0.7deg, transparent 0.7deg 15deg); }
+:global(html[data-theme='spider']) .disciplines li:nth-child(4) { --strip: #553b87; --strip-ink: #f1eee8; --from: 60vw; --tilt: -3deg; --print: repeating-linear-gradient(118deg, #101014 0 6px, transparent 6px 17px); }
+:global(html[data-theme='spider']) .disciplines li:nth-child(5) { --strip: #e52b36; --strip-ink: #101014; --from: -66vw; --tilt: 5deg; --print: radial-gradient(circle, #101014 28%, transparent 31%) 0 0 / 11px 11px, linear-gradient(90deg, transparent 80%, #101014); }
+
+:global(html[data-theme='spider']) .discNo {
+  color: inherit;
+  font-weight: 700;
+}
+
+:global(html[data-theme='spider']) .discName {
+  font-size: var(--step-3);
+  font-weight: 800;
+  font-style: italic;
+  line-height: 0.95;
+  letter-spacing: -0.055em;
+}
+
+:global(html[data-theme='spider']) .discItems {
+  max-width: 44ch;
+  color: inherit;
+  font-size: var(--step-1);
+  font-weight: 620;
+  line-height: 1.35;
+}
+
+@media (max-width: 760px) {
+  :global(html[data-theme='spider']) .section {
+    --jaws: 46rem;
+  }
+
+  :global(html[data-theme='spider']) .disciplines li {
+    grid-template-columns: 2rem minmax(0, 1fr);
+    gap: 0.3rem 0.8rem;
+  }
+
+  :global(html[data-theme='spider']) .discItems {
+    grid-column: 2;
+    font-size: var(--step-0);
+  }
+
+  :global(html[data-theme='spider']) .disciplines li::before {
+    mask-image: linear-gradient(100deg, transparent 74%, #000);
+  }
+}
+
+@media (max-width: 1100px) {
+  :global(html[data-theme='spider']) :is(.essay, .side) {
+    grid-column: 1 / -1;
+  }
+
+  :global(html[data-theme='spider']) .pull {
+    font-size: clamp(1.7rem, 0.6rem + 4.6vw, 4rem);
   }
 }

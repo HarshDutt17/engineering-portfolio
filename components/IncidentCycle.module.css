@@ -312,23 +312,56 @@
   }
 }
 
+/* --- Spider-Verse: knots in the web ------------------------------------------ */
 
-/* --- Spider-Verse: red where the signal is, blue once it's handled --------- */
-
-:global(html[data-theme='spider']) .arc {
-  stroke: var(--spider-blue);
+:global(html[data-theme='spider']) .construct :is(line, .guide, .spoke) {
+  display: none;
 }
 
-:global(html[data-theme='spider']) .stage[data-state='done'] .node {
-  fill: var(--spider-blue);
-  stroke: #000;
+:global(html[data-theme='spider']) .ring {
+  stroke: var(--ink);
+  stroke-width: 9;
+  opacity: 1;
+}
+
+:global(html[data-theme='spider']) .arc {
+  stroke: var(--spider-ink-red);
+  stroke-width: 5;
+}
+
+:global(html[data-theme='spider']) .node {
+  r: 9px;
+  fill: var(--web);
+  stroke: var(--ink);
+  stroke-width: 4;
 }
 
 :global(html[data-theme='spider']) .stage[data-state='active'] .node {
-  fill: var(--spider-red);
-  stroke: #000;
+  fill: var(--spider-ink-red);
+  stroke: var(--ink);
+}
+
+:global(html[data-theme='spider']) .stage[data-state='done'] .node {
+  fill: var(--web);
+  stroke: var(--ink);
+}
+
+:global(html[data-theme='spider']) :is(.name, .no, .centre) {
+  fill: var(--web);
+  stroke: var(--ink);
+  stroke-width: 7;
+  stroke-linejoin: round;
+  paint-order: stroke fill;
 }
 
 :global(html[data-theme='spider']) .name {
-  font-weight: 700;
+  font-size: 25px;
+  font-weight: 780;
+  letter-spacing: -0.035em;
+}
+
+:global(html[data-theme='spider']) .caption {
+  width: fit-content;
+  padding: 0.3rem 0.7rem;
+  background: var(--ink);
 }

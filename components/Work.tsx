@@ -2,6 +2,8 @@ import { chapterNo, sections, work, type CaseStudy as CaseStudyData } from '@/co
 import { CaseStudy } from './CaseStudy';
 import { Em } from './Em';
 import { Lines } from './Lines';
+import { Plate } from './spider/Plate';
+import { WORLDS } from './spider/worlds';
 import styles from './Work.module.css';
 
 /** A tiny, text-free schematic of a case study's diagram, used as the index hover preview. */
@@ -76,6 +78,8 @@ export function Work() {
                 </span>
                 <span className={styles.rowKicker}>{cs.kicker}</span>
                 <span className={`num ${styles.rowPeriod}`}>{cs.period.split(' · ')[0]}</span>
+                {/* Spider-Verse only: the case as a panel of the comic page. */}
+                <Plate {...WORLDS[cs.layout].cover} className={styles.cover} />
                 <span className={styles.preview}>
                   <Schematic cs={cs} />
                 </span>

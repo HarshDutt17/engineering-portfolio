@@ -301,46 +301,6 @@
 }
 
 
-/* --- Spider-Verse: the closing panel. The copy button is the web shooter. -- */
-
-:global(html[data-theme='spider']) .title {
-  font-weight: 800;
-}
-
-:global(html[data-theme='spider']) .address {
-  font-weight: 760;
-  letter-spacing: -0.05em;
-}
-
-:global(html[data-theme='spider']) .copy {
-  padding: 0.45rem 0.8rem;
-  border: 2px solid #000;
-  background: var(--spider-red);
-  color: var(--navy);
-  font-weight: 700;
-  box-shadow: 3px 3px 0 #000;
-}
-
-:global(html[data-theme='spider']) .copy:hover {
-  background: var(--spider-yellow);
-  color: var(--navy);
-}
-
-:global(html[data-theme='spider']) .copy::after {
-  content: ' · Shoot';
-  font-weight: 500;
-  opacity: 0.8;
-}
-
-:global(html[data-theme='spider']) .dot {
-  background: var(--spider-red);
-}
-
-@media (hover: hover) {
-  :global(html[data-theme='spider']) .address:hover {
-    color: var(--spider-yellow);
-  }
-}
 
 
 /* --- Gallery: the closing page, on espresso -------------------------------- */
@@ -386,4 +346,91 @@
   font-size: 1.4rem;
   letter-spacing: 0;
   color: var(--accent);
+}
+
+/* --- Spider-Verse: the dimensions close up into the city the book opened on. The title has
+   its sky; the ways to write are lettered on the wall below the ledge. ----------------------- */
+
+.union {
+  inset: 0 0 auto;
+  height: var(--scene);
+}
+
+:global(html[data-theme='spider']) .section {
+  --scene: clamp(46rem, 108vh, 68rem);
+  padding-top: calc(var(--slant) + 5.5rem);
+}
+
+:global(html[data-theme='spider']) .title {
+  min-height: calc(var(--scene) * 0.8 - var(--slant) - 9rem);
+}
+
+:global(html[data-theme='spider']) .title :global(.ln):nth-child(2) > span {
+  padding-left: 0;
+}
+
+:global(html[data-theme='spider']) .mail {
+  position: relative;
+  margin-top: 0;
+  grid-column: 1 / -1;
+  border-bottom: 6px solid var(--fg);
+}
+
+:global(html[data-theme='spider']) .address {
+  font-weight: 800;
+  font-style: italic;
+  letter-spacing: -0.055em;
+}
+
+:global(html[data-theme='spider']) .copy {
+  padding: 0.55rem 0.9rem;
+  background: var(--web);
+  color: var(--ink);
+  font-weight: 700;
+  box-shadow: 4px 4px 0 var(--spider-ink-red);
+}
+
+:global(html[data-theme='spider']) .copy:hover {
+  background: var(--spider-ink-red);
+  color: #fff;
+}
+
+:global(html[data-theme='spider']) .available {
+  grid-column: 1 / -1;
+  position: relative;
+  color: var(--fg);
+}
+
+:global(html[data-theme='spider']) .links {
+  grid-column: 1 / -1;
+  position: relative;
+}
+
+:global(html[data-theme='spider']) .links a {
+  border-top: 3px solid var(--fg);
+}
+
+:global(html[data-theme='spider']) .linkLabel {
+  font-weight: 760;
+  letter-spacing: -0.04em;
+}
+
+:global(html[data-theme='spider']) .alt {
+  grid-column: 1 / -1;
+}
+
+:global(html[data-theme='spider']) .footer {
+  margin-top: clamp(5rem, 9vw, 8rem);
+}
+
+:global(html[data-theme='spider']) .title {
+  -webkit-text-stroke: 0.09em var(--ink);
+  paint-order: stroke fill;
+  text-shadow: none;
+}
+
+@media (max-width: 760px) {
+  :global(html[data-theme='spider']) .section {
+    --scene: 44rem;
+  }
 }

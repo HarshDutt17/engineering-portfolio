@@ -16,7 +16,8 @@
     "tour": "node scripts/visual/tour.mjs",
     "shot": "node scripts/visual/shot.mjs",
     "visual:check": "node scripts/visual/check.mjs",
-    "poster": "node scripts/visual/poster.mjs"
+    "poster": "node scripts/visual/poster.mjs",
+    "plates": "node scripts/visual/plates.mjs"
   },
   "dependencies": {
     "gsap": "^3.15.1",

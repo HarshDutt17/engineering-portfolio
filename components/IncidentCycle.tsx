@@ -157,7 +157,7 @@ export function IncidentCycle({ className }: { className?: string }) {
         </g>
 
         {/* The loop, and the travelled part of it. */}
-        <path d={ring} className={styles.ring} />
+        <path d={ring} className={styles.ring} data-cycle="" />
         <path
           d={ring}
           className={styles.arc}

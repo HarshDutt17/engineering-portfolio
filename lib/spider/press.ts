@@ -45,6 +45,16 @@ export class Press {
     this.lean = l;
   }
 
+  /** Work in a place turned any way at all. */
+  turned(m: Matrix4, work: () => void) {
+    const [before, lean] = [this.m.clone(), this.lean];
+    this.m.multiply(m);
+    this.lean = 0;
+    work();
+    this.m.copy(before);
+    this.lean = lean;
+  }
+
   /** A new identity: two bytes, well spread. */
   private id(): [number, number] {
     this.count++;
@@ -150,6 +160,20 @@ export class Press {
         this.ink.setRGB(r, g, b);
         this.skin = Skin.plain;
       });
+    }
+  }
+
+  /** A disc facing the viewer: a drum lying on its side, from z0 forward to z1. */
+  dial(r: number, z0: number, z1: number, s1 = 1, sides = 40) {
+    this.turned(new Matrix4().makeRotationX(Math.PI / 2), () => this.drum(r, z0, z1, s1, sides));
+  }
+
+  /** A flight of steps climbing away from the viewer. */
+  steps(w0: number, w1: number, y0: number, y1: number, z0: number, z1: number, n: number) {
+    for (let i = 0; i < n; i++) {
+      const [a, b] = [i / n, (i + 1) / n];
+      const w = w0 + (w1 - w0) * a;
+      this.at(0, 0, z0 + (z1 - z0) * ((a + b) / 2), 0, () => this.box(w, Math.abs(z1 - z0) / n, y0 - 0.4, y0 + (y1 - y0) * b));
     }
   }
 

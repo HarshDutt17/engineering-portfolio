@@ -26,6 +26,7 @@ import {
 import type { Sculpture } from '../sculpture';
 import { createStage, type StageOptions, type StageScene } from '../three/stage';
 import { buildCity, FOCAL, HORIZON, LEDGE } from './city';
+import { aimLens } from './lens';
 import { PANELS, plateFragment, plateVertex, printFragment, printVertex, webFragment, webVertex } from './print';
 import { buildWebs } from './web';
 
@@ -51,7 +52,7 @@ function build(renderer: WebGLRenderer): StageScene {
   // --- The plates -----------------------------------------------------------------
   const scene = new Scene();
   const cityGeometry = buildCity();
-  const cityMaterial = new ShaderMaterial({ glslVersion: GLSL3, vertexShader: plateVertex, fragmentShader: plateFragment, side: DoubleSide, blending: NoBlending });
+  const cityMaterial = new ShaderMaterial({ glslVersion: GLSL3, vertexShader: plateVertex, fragmentShader: plateFragment, uniforms: { uLight: { value: new Vector3(0, 13, -34) }, uFall: { value: new Vector3(0, -1, 0) }, uDrain: { value: new Vector2(-5, 1) } }, side: DoubleSide, blending: NoBlending });
   scene.add(new Mesh(cityGeometry, cityMaterial));
   const uGust = { value: 0 };
   const webGeometry = buildWebs();
@@ -59,9 +60,10 @@ function build(renderer: WebGLRenderer): StageScene {
     glslVersion: GLSL3,
     vertexShader: webVertex,
     fragmentShader: webFragment,
-    uniforms: { uTime, uGust, uPixel, uSize, tPlate: { value: null as Texture | null } },
+    uniforms: { uTime, uGust, uPixel, uSize, uSplit: { value: 0 }, uFade: { value: 1 }, tPlate: { value: null as Texture | null } },
     side: DoubleSide,
     transparent: true,
+    premultipliedAlpha: true,
     depthTest: false,
     depthWrite: false,
   });
@@ -81,7 +83,7 @@ function build(renderer: WebGLRenderer): StageScene {
     uSize,
     uScale: uPixel,
     uOrigin: { value: new Vector2() },
-    uSun: { value: new Vector2() },
+    uSun: { value: new Vector3(0, 0, 212) },
     uTime,
     uGlitch: { value: 0 },
     uCorner: { value: corners },
@@ -100,6 +102,7 @@ function build(renderer: WebGLRenderer): StageScene {
   const camera = new PerspectiveCamera(60, 1, 0.5, 120);
   const size = { w: 1, h: 1, dpr: 1, scale: 1, x: 0, y: 0 };
   const PIVOT = LEDGE.d;
+  const sun = new Vector2();
   let lastPx = 0;
 
   return {
@@ -112,21 +115,14 @@ function build(renderer: WebGLRenderer): StageScene {
       const ex = f.px * 0.3 + Math.sin(t * 0.17) * 0.16 * f.speed;
       const ey = -f.py * 0.1 + Math.sin(t * 0.13) * 0.05 * f.speed + f.sp * 0.55;
       camera.position.set(ex, ey, 0);
-      const { w, h, scale } = size;
-      const focal = FOCAL * scale;
-      const slide = (e: number) => (e * focal) / PIVOT;
-      const cx = size.x + slide(ex);
-      const cy = size.y - slide(ey);
-      // An off-axis lens: the vanishing point sits at (cx, cy), and verticals stay true.
-      const [n, far] = [0.5, 120];
-      camera.projectionMatrix.makePerspective((-cx * n) / focal, ((w - cx) * n) / focal, (cy * n) / focal, (-(h - cy) * n) / focal, n, far);
-      camera.projectionMatrixInverse.copy(camera.projectionMatrix).invert();
+      aimLens(camera, size, FOCAL, PIVOT);
 
       const seen = (dx: number, y: number, d: number, out: Vector2) => {
         const k = PIVOT / d;
         return out.set(dx + (ex * FOCAL) / PIVOT * (1 - k), y - HORIZON - (ey * FOCAL) / PIVOT * (1 - k));
       };
-      seen(4, 392, 60, uniforms.uSun.value);
+      seen(4, 392, 60, sun);
+      uniforms.uSun.value.set(sun.x, sun.y, 212);
       uniforms.uOrigin.value.set(size.x * size.dpr, size.y * size.dpr);
       panels.forEach((p, i) => {
         const loose = 0.35 + 0.65 * f.speed + f.sp * 5;

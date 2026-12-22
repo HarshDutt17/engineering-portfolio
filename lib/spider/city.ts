@@ -14,18 +14,16 @@ export const HORIZON = 700;
 /** Where the parapet's top edge lands, and how far away it is. */
 export const LEDGE = { y: 752, d: 5.5 };
 
-export const INK = { blue: '#2f74f0', deep: '#1c3da8', red: '#e8233a', wine: '#8f1a3c', purple: '#6a45cf', paper: '#f1ece1', night: '#171b46' };
+/** The theme's inks (spider.css), with a deeper blue and a lighter purple for depth. */
+export const INK = { blue: '#2865d8', deep: '#1d459c', red: '#e52b36', wine: '#8f1a2c', purple: '#6a4aa8', paper: '#f1eee8', night: '#1a1a26' };
 
 /** A point of the drawing, in the world. */
 export const place = (dx: number, y: number, d: number) => new Vector3((dx * d) / FOCAL, ((HORIZON - y) * d) / FOCAL, -d);
 
 const STREET = -5;
 
-export function buildCity(): BufferGeometry {
-  const c = new Press();
-
-  const tank = (r: number, y: number) => {
-    // The New York water tower: legs, hoops, staves and a conical hat.
+/** The New York water tower: legs, hoops, staves and a conical hat. */
+export function waterTank(c: Press, r: number, y: number) {
     const legs = r * 1.5;
     const k = r * 0.72;
     c.paint(INK.night);
@@ -42,7 +40,25 @@ export function buildCity(): BufferGeometry {
     for (const t of [0.1, 0.36, 0.62, 0.88]) c.drum(r * (1.025 - 0.05 * t), y0 + h * t, y0 + h * t + r * 0.055, 1, 28);
     c.paint(INK.blue);
     c.drum(r * 1.12, y0 + h, y0 + h + r * 0.82, 0.03, 14, 1);
-  };
+}
+
+/** The one figure in the book: somebody in a long coat and a red scarf, for scale. */
+export function figure(c: Press, h: number) {
+  const u = h / 10;
+  c.paint(INK.night);
+  for (const s of [-1, 1]) c.at(s * 0.55 * u, 0, 0, 0, () => c.box(0.62 * u, 0.8 * u, 0, 3 * u, 0.9));
+  c.drum(1.75 * u, 1.9 * u, 7.4 * u, 0.62, 9);
+  c.drum(1.25 * u, 7.4 * u, 8 * u, 0.5, 9);
+  c.paint(INK.paper).drum(0.72 * u, 8.2 * u, 9.6 * u, 0.86, 10);
+  c.paint(INK.night).drum(0.82 * u, 9.1 * u, 10 * u, 0.55, 10);
+  c.paint(INK.red).drum(0.92 * u, 7.75 * u, 8.35 * u, 0.95, 10);
+  c.beam(new Vector3(0.4 * u, 7.9 * u, -0.6 * u), new Vector3(3 * u, 7 * u, -0.9 * u), 0.55 * u);
+  c.beam(new Vector3(3 * u, 7 * u, -0.9 * u), new Vector3(4.7 * u, 7.5 * u, -0.9 * u), 0.42 * u);
+}
+
+export function buildCity(someone = false): BufferGeometry {
+  const c = new Press();
+  const tank = (r: number, y: number) => waterTank(c, r, y);
 
   type Top = 'flat' | 'tank' | 'steps' | 'mast' | 'slant';
   const block = (dx0: number, dx1: number, top: number, d: number, deep: number, hex: string, skin: Skin, roof: Top = 'flat', seed = Math.abs(dx0 * 0.137) % 1) => {
@@ -153,6 +169,10 @@ export function buildCity(): BufferGeometry {
       c.drum(0.07, p.y - 0.5, p.y + 0.34 + dx * 0.0002, 1, 10);
       c.drum(0.12, p.y + 0.34, p.y + 0.4, 0.6, 10);
     });
+  }
+  if (someone) {
+    const spot = place(-150, 752, 5.75);
+    c.at(spot.x, 0, spot.z, 0.2, () => c.at(0, spot.y, 0, 0, () => figure(c, 0.72)));
   }
   return c.build();
 }

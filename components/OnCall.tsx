@@ -4,11 +4,14 @@ import { IncidentCycle } from './IncidentCycle';
 import { RepairScene } from './crew/Scenes';
 import { Lines } from './Lines';
 import { Rich } from './Rich';
+import { Plate } from './spider/Plate';
 import styles from './OnCall.module.css';
 
 export function OnCall() {
   return (
     <section id="on-call" className={`tone-night ${styles.section}`} data-tone="night" aria-labelledby="oncall-title">
+      {/* Spider-Verse only: the street, straight down, through a web hung on the incident cycle. */}
+      <Plate name="abyss" anchor="[data-cycle]" className={styles.abyss} />
       <div className="wrap grid">
         <p className={`label ${styles.chapter}`} data-reveal="label">
           <span className="num">{chapterNo('on-call')}</span> On Call

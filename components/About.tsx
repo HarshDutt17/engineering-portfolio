@@ -1,6 +1,7 @@
 import { about, achievements, chapterNo, sections, skills } from '@/content/portfolio';
 import { Em } from './Em';
 import { Lines } from './Lines';
+import { Plate } from './spider/Plate';
 import styles from './About.module.css';
 
 const copy = sections.about;
@@ -8,6 +9,8 @@ const copy = sections.about;
 export function About() {
   return (
     <section id="about" className={styles.section} aria-labelledby="about-title">
+      {/* Spider-Verse only: two cities, closed like teeth, that open on the quotation. */}
+      <Plate name="jaws" className={styles.jaws} />
       <div className="wrap grid">
         <p className={`label ${styles.chapter}`} data-reveal="label">
           <span className="num">{chapterNo('about')}</span> About
@@ -64,7 +67,7 @@ export function About() {
           </p>
           <ol className={styles.disciplines} data-mount="lattice">
             {skills.map((g, i) => (
-              <li key={g.name} data-reveal style={{ ['--i' as string]: i }}>
+              <li key={g.name} data-reveal data-strip="" style={{ ['--i' as string]: i }}>
                 <span className={`num ${styles.discNo}`}>{String(i + 1).padStart(2, '0')}</span>
                 <h3 className={styles.discName}>{g.name}</h3>
                 <p className={styles.discItems}>

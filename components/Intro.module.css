@@ -198,33 +198,33 @@
   background: var(--gold);
 }
 
+/* --- Spider-Verse: spoken from the ledge ------------------------------------- */
 
-/* --- Spider-Verse: a red comic button with an ink shadow ------------------- */
+:global(html[data-theme='spider']) .band {
+  padding-bottom: calc(var(--slant) + 5rem);
+}
+
+:global(html[data-theme='spider']) .lede {
+  font-weight: 640;
+  letter-spacing: -0.03em;
+  line-height: 1.16;
+}
 
 :global(html[data-theme='spider']) .primary {
-  border: 2px solid #000;
-  background: var(--spider-red);
-  color: var(--navy);
+  border: 2px solid var(--ink);
+  background: var(--web);
+  color: var(--ink);
   font-weight: 700;
-  box-shadow: 4px 4px 0 #000;
+  box-shadow: 5px 5px 0 var(--spider-ink-red);
   transition:
-    transform var(--dur-1) ease,
-    box-shadow var(--dur-1) ease,
-    background-color var(--dur-1) ease;
+    translate var(--dur-1) ease,
+    box-shadow var(--dur-1) ease;
 }
 
 @media (hover: hover) {
   :global(html[data-theme='spider']) .primary:hover {
-    background: var(--spider-yellow);
-    color: var(--navy);
-    box-shadow: 6px 6px 0 #000;
+    background: var(--web);
+    translate: -2px -2px;
+    box-shadow: 8px 8px 0 var(--spider-ink-red);
   }
-
-  :global(html[data-theme='spider']) .secondary:hover {
-    color: var(--spider-blue);
-  }
-}
-
-:global(html[data-theme='spider']) .dot {
-  background: var(--spider-red);
 }

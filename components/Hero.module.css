@@ -738,17 +738,17 @@
 
 :global(html[data-theme='spider']) .meta::after,
 :global(html[data-theme='spider']) .contents {
-  border-top-color: #262b52;
+  border-top-color: var(--rule);
 }
 
 @media (hover: hover) {
   :global(html[data-theme='spider']) .toc a:hover .tocNo {
-    color: var(--spider-yellow);
+    color: var(--web);
   }
 
   :global(html[data-theme='spider']) .toc a:hover .tocLabel {
     font-style: italic;
-    text-shadow: -2px 1px 0 rgb(232 35 58 / 0.8), 2px -1px 0 rgb(77 163 255 / 0.8);
+    text-shadow: -2px 1px 0 rgb(229 43 54 / 0.8), 2px -1px 0 rgb(77 163 255 / 0.8);
   }
 }
 
