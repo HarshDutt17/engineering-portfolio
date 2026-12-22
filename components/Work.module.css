@@ -1137,3 +1137,23 @@
     --cut: polygon(0 0, 100% 0, 100% 100%, 0 calc(100% - var(--k)));
   }
 }
+
+@media (min-width: 761px) and (max-width: 1100px) {
+  :global(html[data-theme='spider']) .rowTitle {
+    font-size: 1.75rem;
+  }
+
+  :global(html[data-theme='spider']) .index > li:nth-child(n) .row {
+    padding-inline: 1.6rem;
+  }
+
+  :global(html[data-theme='spider']) .index > li:nth-child(4) .row {
+    padding-left: 5.4rem;
+  }
+}
+
+@media (min-width: 761px) and (max-width: 1100px) {
+  :global(html[data-theme='spider']) .index > li:nth-child(2) .row {
+    padding-left: 3rem;
+  }
+}

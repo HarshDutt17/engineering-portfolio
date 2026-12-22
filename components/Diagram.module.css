@@ -677,3 +677,12 @@
   font-size: 0.95rem;
   font-style: italic;
 }
+
+/* On narrower plates the tags take a line of their own, clear of the drawing. */
+@media (max-width: 1100px) {
+  :global(html[data-theme='spider']) .stack {
+    position: static;
+    max-width: none;
+    padding: 0.8rem 1rem 0;
+  }
+}

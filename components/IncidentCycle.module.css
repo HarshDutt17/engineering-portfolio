@@ -365,3 +365,8 @@
   padding: 0.3rem 0.7rem;
   background: var(--ink);
 }
+
+/* Clear of the name's outline. */
+:global(html[data-theme='spider']) .no {
+  transform: translateY(-8px);
+}

@@ -502,6 +502,10 @@
   margin-top: 4rem;
 }
 
+:global(html[data-theme='spider']) .value {
+  font-variation-settings: 'opsz' 14;
+}
+
 @media (max-width: 1100px) {
   :global(html[data-theme='spider']) :is(.plate, .copy, .sequence, .safeguards) {
     grid-column: 1 / -1;

@@ -14,4 +14,5 @@ Needs `npm run dev` running and Chrome installed (`CHROME_PATH` to override). Ou
 | `npm run stills` | Re-render Dark's environment stills (shown on phones and without WebGL) |
 | `npm run poster -- --theme light --name counterpoise` | Re-render a theme's poster images |
 | `npm run plates` (`-- --only vault`) | Re-render the stills of Spider-Verse's drawings (shown without WebGL) |
+| `npm run text:check -- --theme spider --view mobile,tablet --path /` | Find text that is cut off, covered or off the screen |
 | `npm run check` | Types and lint |

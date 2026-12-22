@@ -137,3 +137,8 @@
 :global(html[data-theme='spider']) .listTitle {
   font-weight: 700;
 }
+
+/* Room for the slanted cut of the chapter below. */
+:global(html[data-theme='spider']) .more {
+  padding-bottom: calc(var(--slant) + 4rem);
+}

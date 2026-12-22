@@ -17,7 +17,8 @@
     "shot": "node scripts/visual/shot.mjs",
     "visual:check": "node scripts/visual/check.mjs",
     "poster": "node scripts/visual/poster.mjs",
-    "plates": "node scripts/visual/plates.mjs"
+    "plates": "node scripts/visual/plates.mjs",
+    "text:check": "node scripts/visual/text.mjs"
   },
   "dependencies": {
     "gsap": "^3.15.1",

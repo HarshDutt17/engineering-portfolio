@@ -67,7 +67,7 @@ html.gl:not(.sv-stills) .sv-plate picture {
 html[data-theme='spider'] :is(#ledger, #work, #on-call, #about, #contact, article[data-layout]) {
   position: relative;
   isolation: isolate;
-  margin-top: calc(-1 * var(--slant));
+  margin-top: var(--join, calc(-1 * var(--slant)));
   background: var(--bg);
   color: var(--fg);
   clip-path: polygon(0 var(--slant), 100% 0, 100% 100%, 0 100%);
@@ -134,7 +134,7 @@ html[data-theme='spider'] article[data-layout='split'] {
 
 /* A case study on a page of its own starts the page; nothing is above to cut into. */
 html[data-theme='spider'] article[data-variant='full'] {
-  margin-top: 3.5rem;
+  --join: 1.5rem;
 }
 
 /* --- Type: heavy, inked, printed slightly off-register --------------------- */
