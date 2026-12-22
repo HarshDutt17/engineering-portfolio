@@ -48,11 +48,6 @@ html[data-theme='dark'].gl [data-mount='lattice'] {
   margin-bottom: 44vh;
 }
 
-/* The finished sculpture stands here, between the links and the footer. */
-html[data-theme='dark'].gl [data-mount='ground'] {
-  margin-top: 84vh;
-}
-
 /* A datum line with a copper index mark, at the head of every chapter. */
 html[data-theme='dark'] main section[id] .wrap > .label:first-child {
   align-items: center;

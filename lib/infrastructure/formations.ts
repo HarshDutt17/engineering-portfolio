@@ -505,8 +505,13 @@ export function buildFormations(l: Layout): Piece[][] {
 
   // --- Contact ----------------------------------------------------------------------------------
   const whole = (ground: Mount) => {
-    const r = l.vh * 0.35 * k;
-    return compose([...sculpture(new Vector3(0, Y(ground.y - l.vh * 0.43), -r * 0.9), r)]);
+    // To the right, behind the closing words, running a little off the page; only its
+    // far edge is lit, so the links read over it. On a portrait page, centred.
+    const tall = l.vh > l.w;
+    const r = Math.min(l.vh * 0.5, l.w * (tall ? 0.42 : 0.36)) * k;
+    const c = new Vector3(tall ? 0 : X(l.w * 0.8), Y(ground.y - l.vh * 0.42), -r * 1.1);
+    if (tall) return compose(sculpture(c, r));
+    return compose(sculpture(c, r)).map((p) => ({ ...p, shade: c.x + r * 0.62 }));
   };
 
   // --- In page order ------------------------------------------------------------------------------
