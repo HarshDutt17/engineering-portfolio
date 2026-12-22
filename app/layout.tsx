@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from 'next';
-import { Caveat, Instrument_Sans, JetBrains_Mono, Newsreader } from 'next/font/google';
+import { Caveat, Instrument_Sans, JetBrains_Mono, Newsreader, Saira } from 'next/font/google';
 import { site } from '@/content/portfolio';
 import { Curtain } from '@/components/Curtain';
 import { Cursor } from '@/components/Cursor';
@@ -47,6 +47,14 @@ const caveat = Caveat({
   subsets: ['latin'],
   weight: ['500', '700'],
   variable: '--font-hand',
+  display: 'swap',
+  preload: false,
+});
+
+// Dark's display face: squared curves, as if milled. Not preloaded: only that theme uses it.
+const saira = Saira({
+  subsets: ['latin'],
+  variable: '--font-saira',
   display: 'swap',
   preload: false,
 });
@@ -114,7 +122,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html
       lang="en"
-      className={`${newsreader.variable} ${instrument.variable} ${jetbrains.variable} ${caveat.variable}`}
+      className={`${newsreader.variable} ${instrument.variable} ${jetbrains.variable} ${caveat.variable} ${saira.variable}`}
       suppressHydrationWarning
     >
       <head>

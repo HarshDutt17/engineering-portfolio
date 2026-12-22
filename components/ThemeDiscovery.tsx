@@ -147,6 +147,15 @@ export function ThemeDiscovery() {
   );
 }
 
+/** Each theme's own artwork: the still it shows before (or without) its live scene. */
+const ART: Record<ThemeId, string> = {
+  light: '/images/sculpture/counterpoise-520.webp',
+  dark: '/images/environment/whole.webp',
+  rose: '/images/sculpture/interlock-rose-520.webp',
+  gotham: '/images/sculpture/interlock-gotham-520.webp',
+  spider: '/images/sculpture/interlock-spider-520.webp',
+};
+
 /** A small cover for each theme: its paper, its type, its sculpture, one motif. */
 function Preview({ id, load }: { id: ThemeId; load: boolean }) {
   return (
@@ -169,7 +178,7 @@ function Preview({ id, load }: { id: ThemeId; load: boolean }) {
         // eslint-disable-next-line @next/next/no-img-element
         <img
           className={styles.sculpture}
-          src={`/images/sculpture/interlock-${id}-520.webp`}
+          src={ART[id]}
           alt=""
           width={260}
           height={260}

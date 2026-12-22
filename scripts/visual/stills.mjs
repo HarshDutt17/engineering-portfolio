@@ -1,5 +1,5 @@
 // Render Dark's environment at six places, in portrait, for devices without the
-// live scene (components/Environment.module.css). Run after changing the structure.
+// live scene (components/Environment.module.css). Run after changing the formations.
 //   npm run -s stills
 import { mkdirSync, statSync } from 'node:fs';
 import sharp from 'sharp';
@@ -9,7 +9,7 @@ const DIR = 'public/images/environment';
 // Element, and how far down it.
 const PLACES = {
   crown: ['body', 0],
-  terraces: ['#ledger', 0],
+  terraces: ['#ledger', -0.1],
   bay: ['#work', 0.02],
   oncall: ['#on-call', 0.02],
   wall: ['#about', 0.03],
@@ -17,13 +17,13 @@ const PLACES = {
 };
 
 mkdirSync(DIR, { recursive: true });
-const browser = await launch();
+const browser = await launch({ gpu: true });
 const { page } = await open(browser, { theme: 'dark', view: '1000x1700' });
 await sceneReady(page);
-// Leave out the parts fitted to this width's text: on a phone they would hold nothing.
+// Leave out what is fitted to this width's text: on a phone it would hold nothing.
 await page.evaluate(() => {
   const l = window.__layout;
-  window.__sculpture.rebuild({ ...l, mounts: l.mounts.filter((m) => ['aperture', 'wall', 'lattice', 'ground'].includes(m.kind)) });
+  window.__sculpture.rebuild({ ...l, mounts: l.mounts.filter((m) => !['plaque', 'sill', 'slab', 'loop'].includes(m.kind)) });
 });
 for (const [name, place] of Object.entries(PLACES)) {
   await page.evaluate(([selector, down]) => {

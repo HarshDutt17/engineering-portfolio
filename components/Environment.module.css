@@ -36,7 +36,8 @@
 .stills {
   position: fixed;
   inset: 0;
-  opacity: var(--light, 1);
+  /* Text runs right over these, so they stay quiet. */
+  opacity: calc(var(--light, 1) * 0.55);
 }
 
 .still {

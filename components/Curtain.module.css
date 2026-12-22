@@ -89,6 +89,12 @@
   line-height: 1;
 }
 
+:global(html[data-curtain='dark']) .letter {
+  font-family: var(--font-saira), sans-serif;
+  font-style: normal;
+  font-weight: 300;
+}
+
 .names {
   margin: 0;
   font-size: 0.72rem;

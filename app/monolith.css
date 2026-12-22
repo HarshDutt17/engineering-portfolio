@@ -6,6 +6,9 @@
    ========================================================================== */
 
 html[data-theme='dark'] {
+  --font-display: var(--font-saira), 'Bahnschrift', ui-sans-serif, system-ui, sans-serif;
+  /* Everything stands upright: emphasis is by copper and weight, never a slant. */
+  font-synthesis: none;
   --bg: #101112;
   --fg: #e5e2db;
   --fg-muted: #aeb0ac;
@@ -40,14 +43,14 @@ html[data-theme='dark'] #about {
   padding-top: clamp(16rem, 62vh, 38rem);
 }
 
-/* The frame under the skills needs room to stand in. */
+/* The clusters under the skills need room. */
 html[data-theme='dark'].gl [data-mount='lattice'] {
   margin-bottom: 44vh;
 }
 
-/* The ground gives the closing view its stage. */
+/* The finished sculpture stands here, between the links and the footer. */
 html[data-theme='dark'].gl [data-mount='ground'] {
-  margin-top: 34vh;
+  margin-top: 84vh;
 }
 
 /* A datum line with a copper index mark, at the head of every chapter. */

@@ -1,8 +1,8 @@
 /**
- * The survey. Elements that the structure holds are marked data-mount="…" in the
+ * The survey. Elements that the shards hold are marked data-mount="…" in the
  * markup; this measures them, in page pixels, and plans the camera's moves between
- * them. The world is then built to these measurements (world.ts), at one scale, so
- * structure and content are registered to each other and travel together.
+ * them. The formations are then built to these measurements (formations.ts), at one scale, so
+ * shards and content are registered to each other and travel together.
  */
 
 export type Rect = { x: number; y: number; w: number; h: number };
@@ -81,11 +81,8 @@ export type View = {
   offset: number;
   az: number;
   el: number;
-  /** 1: the page's own scale. Larger: standing further back. */
-  zoom: number;
-  /** Page height (px) that stays put on screen while the camera backs away. */
-  pin: number;
-  shift: number;
+  /** Slow idle movement of the camera, where no text has to line up. */
+  sway: number;
   /** How strongly the environment shows. */
   light: number;
 };
@@ -126,27 +123,19 @@ export function plan(l: Layout) {
   }
   keys.sort((a, b) => a.s - b.s);
 
-  const contact = l.sections.find((x) => x.id === 'contact');
-  const ground = l.mounts.find((m) => m.kind === 'ground');
-  const leave = contact ? contact.top - vh * 0.3 : max;
-
   return (scroll: number, still = false): Omit<View, 'offset'> => {
     let i = 0;
     while (i < keys.length - 2 && scroll >= keys[i + 1].s) i++;
     const a = keys[i];
     const b = keys[i + 1];
     const t = smooth(clamp((scroll - a.s) / Math.max(1, b.s - a.s)));
-    let back = clamp((scroll - leave) / Math.max(1, max - vh * 0.12 - leave));
-    // Without motion the last view is a cut, not a move.
-    back = still ? (back > 0.35 ? 1 : 0) : smooth(back);
+    const end = smooth(clamp((scroll - max + vh * 0.7) / (vh * 0.7)));
     return {
       scroll,
       vh,
-      az: still ? 0 : (a.az + (b.az - a.az) * t) * (1 - back) + back * 0.42,
-      el: still ? 0 : (a.el + (b.el - a.el) * t) * (1 - back) + back * 0.05,
-      zoom: Math.exp(back * Math.log(4.6)),
-      pin: ground ? ground.y : l.h,
-      shift: back * 0.5,
+      az: still ? 0 : a.az + (b.az - a.az) * t,
+      el: still ? 0 : a.el + (b.el - a.el) * t,
+      sway: still ? 0 : end * 0.2,
       light: a.light + (b.light - a.light) * t,
     };
   };

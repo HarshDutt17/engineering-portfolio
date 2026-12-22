@@ -7,6 +7,9 @@ const theme = a.theme ?? 'dark';
 const view = a.view ?? 'desktop';
 const STOPS = {
   hero: ['body', 0],
+  opening: ['body', 200],
+  broken: ['body', 400],
+  between: ['#ledger', -0.12],
   intro: ['section[aria-label="Introduction"]', 0],
   experience: ['#ledger', 0],
   'experience-body': ['#ledger', 0.55],
@@ -25,7 +28,8 @@ const STOPS = {
 };
 const only = a.only ? String(a.only).split(',') : Object.keys(STOPS);
 
-const browser = await launch();
+// --gpu: the machine's own GPU, faster than the software renderer.
+const browser = await launch({ gpu: !!a.gpu });
 const errors = [];
 const { page } = await open(browser, { theme, view, errors, capture: true });
 await sceneReady(page);
@@ -37,12 +41,19 @@ for (const name of only) {
   const [selector, down] = STOPS[name];
   await page.evaluate(([selector, down]) => {
     const n = document.querySelector(selector);
-    const y = selector === 'body' ? 0 : n.getBoundingClientRect().top + scrollY + n.getBoundingClientRect().height * down - innerHeight * 0.2;
+    const y = selector === 'body' ? down : n.getBoundingClientRect().top + scrollY + n.getBoundingClientRect().height * down - innerHeight * 0.2;
     window.scrollTo({ top: y, behavior: 'instant' });
   }, [selector, down]);
   await page.waitForTimeout(700);
   // Software rendering is far too slow to wait out the camera's glide: settle it.
-  await page.evaluate(() => window.__sculpture?.still());
+  await page.evaluate((dark) => {
+    const s = window.__sculpture;
+    if (dark) {
+      // A moving moment, not the resting pose.
+      s?.stop();
+      s?.seek(20);
+    } else s?.still();
+  }, theme === 'dark');
   await page.waitForTimeout(700);
   const file = ensure(`${OUT}/tour-${theme}-${view}-${name}.png`);
   await page.screenshot({ path: file });

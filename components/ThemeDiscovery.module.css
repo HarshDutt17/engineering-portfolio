@@ -129,6 +129,10 @@
     transform: translate(-50%, -50%) rotate(-8deg) scale(1.06);
   }
 
+  .card:is([data-t='light'], [data-t='dark']):is(:hover, :focus-visible) .sculpture {
+    transform: scale(1.05);
+  }
+
   .card:hover .name,
   .card:focus-visible .name {
     font-style: italic;
@@ -181,6 +185,26 @@
   z-index: 1;
 }
 
+/* Gallery and Dark are scenes, not cut-outs: they run to the cover's edges. */
+.cover[data-t='light'] .sculpture {
+  left: 0;
+  top: auto;
+  bottom: 0;
+  width: 100%;
+  transform: none;
+  -webkit-mask-image: linear-gradient(transparent, #000 14%);
+  mask-image: linear-gradient(transparent, #000 14%);
+}
+
+.cover[data-t='dark'] .sculpture {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 60%;
+  transform: none;
+}
+
 .mini {
   position: absolute;
   left: 9%;
@@ -209,14 +233,16 @@
 }
 
 .cover[data-t='dark'] {
-  background: #272622;
-  color: #f1eee7;
+  background: #101112;
+  color: #e5e2db;
 }
 .cover[data-t='dark'] .mini {
+  font-family: var(--font-saira), sans-serif;
+  font-synthesis: none;
   font-weight: 300;
 }
 .cover[data-t='dark'] .miniStop {
-  color: #c4836b;
+  color: #a17c5b;
 }
 
 .cover[data-t='rose'] {
@@ -464,6 +490,14 @@
   .sculpture {
     left: 70%;
     width: 50%;
+  }
+
+  .cover[data-t='light'] .sculpture {
+    left: auto;
+    right: 0;
+    width: 75%;
+    -webkit-mask-image: linear-gradient(to right, transparent, #000 14%);
+    mask-image: linear-gradient(to right, transparent, #000 14%);
   }
 
   .note {

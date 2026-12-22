@@ -27,10 +27,12 @@ export const CHROME = [
   '/usr/bin/google-chrome',
 ].find((p) => p && existsSync(p));
 
-export function launch({ webgl = true } = {}) {
+export function launch({ webgl = true, gpu = false } = {}) {
   return chromium.launch({
     executablePath: CHROME,
-    args: webgl
+    args: gpu
+      ? ['--ignore-gpu-blocklist', '--enable-gpu']
+      : webgl
       ? ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist', '--enable-webgl']
       : ['--disable-webgl', '--disable-3d-apis'],
   });
@@ -66,6 +68,10 @@ export async function open(browser, { theme = 'light', view = 'desktop', dsf = 1
   const page = await context.newPage();
   page.on('console', (m) => {
     if (m.type() === 'error' && !NOISE.test(m.text())) errors.push(m.text().slice(0, 200));
+  });
+  // A missing image is always an error (other 404s are filtered above as noise).
+  page.on('response', (r) => {
+    if (r.status() >= 400 && r.url().includes('/images/')) errors.push(`${r.status()} ${new URL(r.url()).pathname}`);
   });
   page.on('pageerror', (e) => errors.push(e.message.slice(0, 200)));
   await page.goto(`${BASE}/?theme=${theme}${capture ? '&capture' : ''}`, { waitUntil: 'load', timeout: 120_000 });

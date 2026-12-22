@@ -3,10 +3,13 @@
  * any failure. Writes .visual/themes.png with every theme side by side.
  *
  *   npm run visual:check
+ *   npm run visual:check -- --only switch|chooser|light|dark   (parts can run side by side)
  */
 
-import { launch, open, sceneReady, sculptureState, sheet, ensure, OUT, THEMES } from './lib.mjs';
+import { args, launch, open, sceneReady, sculptureState, sheet, ensure, OUT, THEMES } from './lib.mjs';
 
+const { only, gpu } = args(); // --gpu: the machine's own GPU, much faster
+const part = (name) => !only || only === name;
 let failed = 0;
 const check = (name, ok, detail = '') => {
   if (!ok) failed++;
@@ -21,9 +24,9 @@ const still = async (page) => {
   return a === (await read());
 };
 
-const browser = await launch();
+const browser = await launch({ gpu: !!gpu });
 
-{
+if (part('switch')) {
   const { page, context, errors } = await open(browser);
   await sceneReady(page);
   const shots = [];
@@ -53,7 +56,31 @@ const browser = await launch();
   await context.close();
 }
 
-for (const theme of ['light', 'dark']) {
+if (part('chooser')) {
+  // The first-visit chooser: every card has its picture.
+  const { page, context, errors } = await open(browser, { capture: false });
+  // Ask until the page is hydrated and answers.
+  await page.waitForFunction(() => {
+    window.dispatchEvent(new Event('themediscover'));
+    return document.querySelector('[role="dialog"][data-open] img');
+  }, null, { polling: 500, timeout: 30_000 });
+  await page.waitForTimeout(1000);
+  const blank = await page.evaluate(async () => {
+    const cards = [...document.querySelectorAll('[role="dialog"] button[data-t]')];
+    const bad = [];
+    for (const c of cards) {
+      c.scrollIntoView({ inline: 'center', block: 'nearest' });
+      const img = c.querySelector('img');
+      await img?.decode().catch(() => undefined);
+      if (!img?.naturalWidth) bad.push(c.dataset.t);
+    }
+    return cards.length ? bad : ['no cards'];
+  });
+  check('theme chooser: every card has its picture', !blank.length && !errors.length, [...blank, ...errors].join(' | '));
+  await context.close();
+}
+
+for (const theme of ['light', 'dark'].filter(part)) {
   const reduced = await open(browser, { theme, reducedMotion: 'reduce' });
   await sceneReady(reduced.page);
   check(`${theme}: reduced motion holds still`, await still(reduced.page));
@@ -69,9 +96,9 @@ for (const theme of ['light', 'dark']) {
 }
 await browser.close();
 
-{
+if (!only || part('light') || part('dark')) {
   const off = await launch({ webgl: false });
-  for (const theme of ['light', 'dark']) {
+  for (const theme of ['light', 'dark'].filter(part)) {
     const { page, context, errors } = await open(off, { theme });
     await page.waitForTimeout(4000);
     const s = await sculptureState(page);
@@ -81,5 +108,5 @@ await browser.close();
   await off.close();
 }
 
-console.log(failed ? `${failed} failed` : `all passed (${OUT}/themes.png)`);
+console.log(failed ? `${failed} failed` : `all passed${only ? `: ${only}` : ''} (${OUT}/themes.png)`);
 process.exit(failed ? 1 : 0);
